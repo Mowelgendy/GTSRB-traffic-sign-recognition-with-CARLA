@@ -14,6 +14,9 @@ Create issues one at a time, looking at each one first:
     python tools/create_issues.py --phase 1 --interactive
     python tools/create_issues.py --only M1-01 M1-02
 
+Each issue is assigned to the GitHub user written for its member in
+tools/team.json (leader issues go to Member 1).
+
 Safe to run again: existing labels are updated, and milestones and issues
 with the same title are skipped.
 """
@@ -21,6 +24,7 @@ import argparse
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 MILESTONES = {
     0: "Phase 0 Setup",
@@ -237,13 +241,30 @@ def gh(args, dry_run, capture=False):
     return result.stdout if capture else ""
 
 
-def show(issue):
+TEAM_FILE = Path(__file__).with_name("team.json")
+
+
+def load_team():
+    try:
+        return json.loads(TEAM_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def assignee_for(issue_id, team):
+    """Leader issues (L-xx) go to Member 1, because the leader is Member 1."""
+    key = "M1" if prefix(issue_id) == "L" else prefix(issue_id)
+    return (team.get(key) or "").strip()
+
+
+def show(issue, team):
     issue_id, phase, title, done, optional = issue
     labels = [LABEL_OF[prefix(issue_id)], f"phase-{phase}"] + (["optional"] if optional else [])
     print("=" * 70)
     print("Title:     ", issue_title(issue_id, title))
     print("Labels:    ", ", ".join(labels))
     print("Milestone: ", MILESTONES[phase])
+    print("Assignee:  ", assignee_for(issue_id, team) or "(nobody: fill tools/team.json)")
     print("-" * 70)
     print(issue_body(issue_id, phase, title, done, optional))
     print("=" * 70)
@@ -260,6 +281,7 @@ def main():
     args = ap.parse_args()
     repo_args = ["--repo", args.repo] if args.repo else []
 
+    team = load_team()
     selected = [i for i in ISSUES
                 if (not args.only or i[0] in args.only) and (args.phase is None or i[1] == args.phase)]
     if args.only:
@@ -300,7 +322,7 @@ def main():
         if full_title in existing_issues:
             print(f"skip (already exists): {full_title}")
             continue
-        show(issue)
+        show(issue, team)
         if args.dry_run and not args.interactive:
             continue
         if args.interactive:
@@ -314,9 +336,11 @@ def main():
             print("(dry run: nothing created)")
             continue
         labels = [LABEL_OF[prefix(issue_id)], f"phase-{phase}"] + (["optional"] if optional else [])
+        who = assignee_for(issue_id, team)
         gh(["issue", "create", "--title", full_title,
             "--body", issue_body(issue_id, phase, title, done, optional),
-            "--label", ",".join(labels), "--milestone", MILESTONES[phase]] + repo_args, False)
+            "--label", ",".join(labels), "--milestone", MILESTONES[phase]]
+           + (["--assignee", who] if who else []) + repo_args, False)
         created += 1
         print(f"created: {full_title}")
     print(f"Done. {created} issue(s) created.")
