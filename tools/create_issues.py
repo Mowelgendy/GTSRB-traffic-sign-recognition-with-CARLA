@@ -2,12 +2,19 @@
 """Create the labels, milestones and issues of the project on GitHub.
 
 Needs the GitHub CLI (https://cli.github.com), logged in with `gh auth login`.
-Run it once, from anywhere inside the cloned repository, by the leader:
+Run it from anywhere inside the cloned repository.
 
-    python tools/create_issues.py --dry-run    # only prints what it would do
-    python tools/create_issues.py              # creates everything
+See the issues without creating anything:
 
-Safe to run twice: existing labels are updated, and milestones and issues
+    python tools/create_issues.py --list
+    python tools/create_issues.py --only M1-01 --dry-run
+
+Create issues one at a time, looking at each one first:
+
+    python tools/create_issues.py --phase 1 --interactive
+    python tools/create_issues.py --only M1-01 M1-02
+
+Safe to run again: existing labels are updated, and milestones and issues
 with the same title are skipped.
 """
 import argparse
@@ -230,12 +237,43 @@ def gh(args, dry_run, capture=False):
     return result.stdout if capture else ""
 
 
+def show(issue):
+    issue_id, phase, title, done, optional = issue
+    labels = [LABEL_OF[prefix(issue_id)], f"phase-{phase}"] + (["optional"] if optional else [])
+    print("=" * 70)
+    print("Title:     ", issue_title(issue_id, title))
+    print("Labels:    ", ", ".join(labels))
+    print("Milestone: ", MILESTONES[phase])
+    print("-" * 70)
+    print(issue_body(issue_id, phase, title, done, optional))
+    print("=" * 70)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", help="OWNER/REPO (default: the repo of the current folder)")
-    ap.add_argument("--dry-run", action="store_true", help="print what would be created, change nothing")
+    ap.add_argument("--list", action="store_true", help="list all issues (id, phase, title) and stop")
+    ap.add_argument("--only", nargs="+", metavar="ID", help="only these issues, for example M1-01 L-05")
+    ap.add_argument("--phase", type=int, choices=sorted(MILESTONES), help="only the issues of this phase")
+    ap.add_argument("--interactive", action="store_true", help="show each issue and ask before creating it")
+    ap.add_argument("--dry-run", action="store_true", help="show the issues, create nothing on GitHub")
     args = ap.parse_args()
     repo_args = ["--repo", args.repo] if args.repo else []
+
+    selected = [i for i in ISSUES
+                if (not args.only or i[0] in args.only) and (args.phase is None or i[1] == args.phase)]
+    if args.only:
+        unknown = set(args.only) - {i[0] for i in ISSUES}
+        if unknown:
+            sys.exit(f"Unknown issue id(s): {', '.join(sorted(unknown))}")
+    if not selected:
+        sys.exit("No issue matches.")
+
+    if args.list:
+        for issue_id, phase, title, _done, optional in selected:
+            print(f"{issue_id:6} phase {phase}  {title}{'  (optional)' if optional else ''}")
+        print(f"{len(selected)} issues")
+        return
 
     if args.dry_run:
         repo = args.repo or "OWNER/REPO"
@@ -247,27 +285,41 @@ def main():
         existing_issues = {i["title"] for i in json.loads(out or "[]")}
 
     print(f"Repository: {repo}")
-    for name, color, desc in LABELS:
-        gh(["label", "create", name, "--color", color, "--description", desc, "--force"] + repo_args, args.dry_run)
-    for number, title in MILESTONES.items():
-        if title in existing_milestones:
-            print(f"skip milestone (exists): {title}")
-            continue
-        gh(["api", f"repos/{repo}/milestones", "-f", f"title={title}"], args.dry_run)
+    if not args.dry_run:
+        # labels and milestones are harmless and shared by all issues
+        for name, color, desc in LABELS:
+            gh(["label", "create", name, "--color", color, "--description", desc, "--force"] + repo_args, False)
+        for number, title in MILESTONES.items():
+            if title not in existing_milestones:
+                gh(["api", f"repos/{repo}/milestones", "-f", f"title={title}"], False)
 
     created = 0
-    for issue_id, phase, title, done, optional in ISSUES:
+    for issue in selected:
+        issue_id, phase, title, done, optional = issue
         full_title = issue_title(issue_id, title)
         if full_title in existing_issues:
-            print(f"skip issue (exists): {full_title}")
+            print(f"skip (already exists): {full_title}")
+            continue
+        show(issue)
+        if args.dry_run and not args.interactive:
+            continue
+        if args.interactive:
+            answer = input("Create this issue? [y] yes  [n] skip  [q] quit: ").strip().lower()
+            if answer == "q":
+                break
+            if answer != "y":
+                print("skipped")
+                continue
+        if args.dry_run:
+            print("(dry run: nothing created)")
             continue
         labels = [LABEL_OF[prefix(issue_id)], f"phase-{phase}"] + (["optional"] if optional else [])
         gh(["issue", "create", "--title", full_title,
             "--body", issue_body(issue_id, phase, title, done, optional),
-            "--label", ",".join(labels), "--milestone", MILESTONES[phase]] + repo_args, args.dry_run)
+            "--label", ",".join(labels), "--milestone", MILESTONES[phase]] + repo_args, False)
         created += 1
-        print(f"created issue: {full_title}")
-    print(f"Done. {created} issues {'would be ' if args.dry_run else ''}created.")
+        print(f"created: {full_title}")
+    print(f"Done. {created} issue(s) created.")
 
 
 if __name__ == "__main__":
