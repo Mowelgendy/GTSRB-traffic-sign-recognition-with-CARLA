@@ -1,0 +1,21 @@
+# data, weights, videos: shared through the drive, never committed
+data/
+*.pt
+*.pth
+*.onnx
+*.mp4
+classifier/runs/
+detector/runs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.env
+.ipynb_checkpoints/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

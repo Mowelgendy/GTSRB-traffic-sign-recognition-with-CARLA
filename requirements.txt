@@ -1,0 +1,10 @@
+# Members 1 and 2. CARLA has its own carla_sim/requirements.txt because its
+# Python package depends on the CARLA version and the Python version.
+torch
+torchvision
+ultralytics
+opencv-python
+numpy
+pandas
+scikit-learn
+matplotlib
