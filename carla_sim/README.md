@@ -22,6 +22,8 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `inspect_signs.py` | Counts the traffic signs of every town, checks which ones are visible and photographs them. |
 | `sign_inventory.csv` | Result: number of sign actors per map and type. |
 | `sign_visibility.csv` | Result: the same, plus the number that have a real sign plate. |
+| `collect.py` | Drives a car and saves labeled frames, sign crops and the CSV files. |
+| `check_dataset.py` | Checks the dataset and draws the labels on some frames. No server needed. |
 
 ## Install
 
@@ -101,13 +103,45 @@ No GTSRB class: `traffic.speed_limit.40`, `traffic.speed_limit.90`, `traffic.unk
 
 Limits found in the photos (up to 8 signs per type and map were checked):
 
-- US rectangles with the text SPEED LIMIT: 5 of the 7 speed limit 30 signs in Town03, and in Town05 2 of the 8 speed limit 30 and 2 of the 4 speed limit 60 signs. They have the same type id as the round ones. In Town04 the 8 + 8 signs checked are all round; the other 11 + 5 were not photographed.
+- US rectangles with the text SPEED LIMIT: 5 of the 7 speed limit 30 signs in Town03, and in Town05 2 of the 8 speed limit 30 and 2 of the 4 speed limit 60 signs. They have the same type id as the round ones. In Town04 the 8 + 8 signs checked are all round, but at least one of the other speed limit 60 signs is a rectangle (seen in the collected frames).
 - "Visible" means that a traffic-sign box of the map lies within 6 m of the actor. The one visible `traffic.unknown` in Town10HD is a wrong match (5.6 m away).
+- Some Town04 signs were placed twice on the same spot (seen for speed limit 90), so the counts can be slightly too high. `collect.py` labels such a pair once.
 - Town10HD has 142 more traffic-sign boxes without a sign actor, so CARLA gives no type for them.
+
+## Collect labeled frames
+
+One call is one driving run. Use another seed for every run. A run that stopped early continues with the same command.
+
+```powershell
+python -m carla_sim.collect --map Town04 --frames 120 --split train --seed 42
+python -m carla_sim.collect --map Town04 --frames 40 --split val --seed 43
+python -m carla_sim.collect --map Town05 --frames 40 --split test --seed 44
+python -m carla_sim.check_dataset
+```
+
+These commands made the phase 1 sample: 200 frames in clear weather, 20 of them without a sign, with 188 sign boxes and 136 crops (63 speed limit 30, 60 speed limit 60, 13 stop). All boxes were also checked by eye.
+
+**Which method worked for the sign boxes:** the first one of the plan. `world.get_level_bbs(carla.CityObjectLabel.TrafficSigns)` works in CARLA 0.9.16 and gives a tight box around the sign plate, without the pole. Each box is matched to the nearest sign actor for its type, projected into the image, and kept only if traffic-sign pixels of the segmentation camera cover at least 30% of it. The connected regions of the segmentation image were not needed.
+
+Choices:
+
+- The car drives on autopilot but is put down before one sign after the other, so that most frames show a sign.
+- Speed limits 40 and 90 get a detector label but no crop, because GTSRB has no such class.
+- US-style signs keep their class. `crops_extra.csv` gives the shape of every sign, so results can be split into round and rectangle.
+- The back of a sign is not labeled.
+
+Limit: a sign is usually narrower than 16 pixels beyond about 30 m, so only 4 of the 136 crops are farther than 30 m. The 30 to 60 m distance bin will stay almost empty with 1280 x 720 frames.
+
+## Planned for later
+
+- Phase 2, before the full dataset: look for more stop and yield signs in the additional CARLA maps with `inspect_signs.py`.
+- Phase 3: include the US-style signs when the models are fine-tuned on CARLA data, and report round and rectangular signs separately, before and after.
 
 ## Known problems
 
 - **The simulator stopped answering.** Once, loading Town01 did not finish within 60 seconds and the script stopped with `time-out of 60000ms while waiting for the simulator`. The next run could not connect at all. The cause was not found. What worked: close CARLA completely (end every `CarlaUE4` process in Task Manager), start it again, wait until the city is visible and rerun the script. Town01 then loaded in 11 seconds. `test_connection.py` now also waits longer, up to `--timeout` seconds (default 240) for the server and again for the map.
+
+- **`collect.py` ended without a message while cleaning up.** The probable cause is destroying cars that the traffic manager still drives. The cars now leave the autopilot first, and all files are written before the clean-up. It did not happen again.
 
 Good to know:
 
@@ -116,4 +150,4 @@ Good to know:
 
 ## Data
 
-The CARLA dataset is not in git. It goes in the `Carla data/` folder of the shared Drive: https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
+The CARLA dataset is not in git. The phase 1 sample is `carla_sample_200.zip` in the `Carla data/` folder of the shared Drive. Unzip it into `data/`; the format is described in `data/carla/README.md`. Link: https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
