@@ -109,6 +109,48 @@ def evaluate(weights: Path, args, device: str, experiment: str, extra_notes: str
     return metrics
 
 
+def plot_curves(results_csv: Path, out_png: Path, title: str = "") -> None:
+    """Loss and metric curves per epoch from ultralytics' results.csv.
+
+    Drawn here because ultralytics 8.4 saves its own plots as SVG only.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    with open(results_csv, newline="") as f:
+        rows = [{k.strip(): v for k, v in r.items()} for r in csv.DictReader(f)]
+    col = lambda name: [float(r[name]) for r in rows]
+    epoch = col("epoch")
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    for name, label in (("box_loss", "box"), ("cls_loss", "cls"), ("dfl_loss", "dfl")):
+        axes[0].plot(epoch, col(f"train/{name}"), label=f"train {label}")
+        axes[1].plot(epoch, col(f"val/{name}"), label=f"val {label}")
+    axes[0].set_title("training loss")
+    axes[1].set_title("validation loss")
+    # epoch 1 cls loss is huge before the new head settles; keep the scale readable
+    for ax in axes[:2]:
+        ys = [y for line in ax.get_lines() for y in line.get_ydata()[1:]]
+        if ys:
+            ax.set_ylim(0, max(ys) * 1.1)
+    for name, label in (("precision(B)", "precision"), ("recall(B)", "recall"),
+                        ("mAP50(B)", "mAP50"), ("mAP50-95(B)", "mAP50-95")):
+        axes[2].plot(epoch, col(f"metrics/{name}"), label=label)
+    axes[2].set_ylim(0, 1)
+    axes[2].set_title("validation metrics")
+    for ax in axes:
+        ax.set_xlabel("epoch")
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=8)
+    if title:
+        fig.suptitle(title)
+    fig.tight_layout()
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_png, dpi=110)
+    plt.close(fig)
+
+
 def train(args, device: str) -> tuple[Path, str]:
     from ultralytics import YOLO
 
@@ -131,10 +173,9 @@ def train(args, device: str) -> tuple[Path, str]:
     shutil.copy2(best, WEIGHTS_DIR / "best.pt")
     print(f"\nTraining took {minutes:.1f} min. Best weights: {best} -> {WEIGHTS_DIR / 'best.pt'}")
 
-    curves = save_dir / "results.png"
-    if curves.exists():
-        CURVES_FIG.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(curves, CURVES_FIG)
+    results_csv = save_dir / "results.csv"
+    if results_csv.exists():
+        plot_curves(results_csv, CURVES_FIG, title=f"{args.name} on GTSDB")
         print(f"Training curves: {CURVES_FIG}")
 
     notes = (f"model={args.model}; epochs={args.epochs}; batch={args.batch}; "
@@ -169,10 +210,16 @@ def main(argv: list[str] | None = None) -> None:
                         help="run name (default: yolo11n_960 style, from model and imgsz)")
     parser.add_argument("--eval-only", action="store_true",
                         help="skip training, evaluate --weights on the val split and write the CSV")
+    parser.add_argument("--plot-only", type=Path, default=None, metavar="RESULTS_CSV",
+                        help="only redraw report/figures/m2_train_curves.png from a run's results.csv")
     parser.add_argument("--weights", type=Path, default=WEIGHTS_DIR / "best.pt",
                         help="weights for --eval-only (default: detector/weights/best.pt)")
     args = parser.parse_args(argv)
 
+    if args.plot_only:
+        plot_curves(args.plot_only, CURVES_FIG, title=f"{args.plot_only.parent.name} on GTSDB")
+        print(f"Training curves: {CURVES_FIG}")
+        return
     if not args.data.exists():
         raise SystemExit(f"{args.data} not found. Run python -m detector.prepare_gtsdb first.")
     os.environ.setdefault("PYTHONHASHSEED", str(args.seed))

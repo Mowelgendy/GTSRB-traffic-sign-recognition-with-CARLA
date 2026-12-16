@@ -53,6 +53,7 @@ From the repo root, after `prepare_gtsdb`:
 python -m detector.train --epochs 1 --imgsz 320 --fraction 0.1 --name smoke   # 1-minute test
 python -m detector.train                                                      # full run
 python -m detector.train --eval-only                                          # evaluate weights/best.pt
+python -m detector.train --plot-only detector/runs/<name>/results.csv         # redraw the curves figure
 ```
 
 Defaults: `yolo11n.pt` (COCO-pretrained), `--imgsz 960`, `--epochs 50`, early stopping after 15 epochs without improvement, batch 16 on a GPU and 8 on a CPU, seed 42, deterministic. Each run goes to `detector/runs/<name>/` (not committed). After training, the best weights are copied to `detector/weights/best.pt`, the run is evaluated on the val split, and precision, recall, mAP50 and mAP50-95 are appended to `report/results/detector.csv`. The curves go to `report/figures/m2_train_curves.png`.
@@ -63,11 +64,18 @@ Assumptions: the "validation set" is the GTSDB val split above, which is also us
 
 ### Results (GTSDB val)
 
+Trained on a Colab Tesla T4: 15.6 minutes, batch 16, AdamW (picked by ultralytics), 4.3 ms inference per image on the T4. Full numbers in `report/results/detector.csv`, curves in `report/figures/m2_train_curves.png`. ultralytics' own plots (precision-recall curve, confusion matrix) are SVG files in the run folder `detector/runs/yolo11n_960/`, which is on the shared Drive with the weights.
+
+
 | Run | Model | imgsz | Epochs | Precision | Recall | mAP50 | mAP50-95 |
 |---|---|---|---|---|---|---|---|
-| (filled in after training) | | | | | | | |
+| `yolo11n_960` | YOLO11n (2.6 M parameters, COCO-pretrained) | 960 | 50 | 0.918 | 0.903 | 0.957 | 0.807 |
+
+The detector finds about 90% of the signs, and about 92% of its boxes are real signs. mAP50 passed 0.9 after 4 epochs and levelled off around 0.95 to 0.96 from about epoch 25, so more epochs would add little. Validation loss kept falling until the end, so there is no sign of overfitting.
 
 ## Weights
 
-`best.pt` is not committed. After training (M2-02) it goes in the shared Drive folder `Detector/`:
-https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
+Not committed. Download `best.pt` and put it in `detector/weights/best.pt`.
+
+- `best.pt` (run `yolo11n_960`, mAP50 0.957 on GTSDB val, 5.5 MB): https://drive.google.com/file/d/1OWtL-6RAf_zCYB21L58x1eE_HiHa_Uet/view?usp=drive_link
+- Shared Drive folder `Detector/` (also has `m2_run.zip`, the full run folder with ultralytics' plots): https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link

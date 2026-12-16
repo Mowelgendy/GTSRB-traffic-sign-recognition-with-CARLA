@@ -1,0 +1,5 @@
+experiment,train_set,test_set,metric,value,notes
+gtsdb_yolo11n_960,gtsdb_train,gtsdb_val,precision,0.9183,model=yolo11n.pt; epochs=50; batch=16; fraction=1.0; train_time_min=15.6; weights=detector/weights/best.pt; imgsz=960; device=Tesla T4
+gtsdb_yolo11n_960,gtsdb_train,gtsdb_val,recall,0.9025,model=yolo11n.pt; epochs=50; batch=16; fraction=1.0; train_time_min=15.6; weights=detector/weights/best.pt; imgsz=960; device=Tesla T4
+gtsdb_yolo11n_960,gtsdb_train,gtsdb_val,mAP50,0.957,model=yolo11n.pt; epochs=50; batch=16; fraction=1.0; train_time_min=15.6; weights=detector/weights/best.pt; imgsz=960; device=Tesla T4
+gtsdb_yolo11n_960,gtsdb_train,gtsdb_val,mAP50-95,0.8068,model=yolo11n.pt; epochs=50; batch=16; fraction=1.0; train_time_min=15.6; weights=detector/weights/best.pt; imgsz=960; device=Tesla T4
