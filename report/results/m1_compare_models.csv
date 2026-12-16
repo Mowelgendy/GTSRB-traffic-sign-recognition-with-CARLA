@@ -1,0 +1,4 @@
+run,model,optimizer,lr,batch,aug,params,best_val_acc,best_epoch,epochs_run,train_acc,sec_per_epoch
+opt_adam,smallcnn,adam,0.001,128,0.5,823051,99.73,10,15,99.74,16.9
+res18_pretrained,resnet18 (ImageNet),adam,0.001,128,0.5,11198571,99.48,19,20,99.88,15.3
+res18_scratch,resnet18 (scratch),adam,0.001,128,0.5,11198571,98.81,10,15,99.41,14.8

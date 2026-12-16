@@ -39,7 +39,7 @@ def load_model() -> None:
         )
     _device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ckpt = torch.load(WEIGHTS_PATH, map_location=_device)
-    model = build_model(ckpt["model_name"], dropout=ckpt.get("dropout", 0.3))
+    model = build_model(ckpt["model_name"], dropout=ckpt.get("dropout", 0.3), pretrained=False)
     model.load_state_dict(ckpt["state_dict"])
     _model = model.to(_device).eval()
 

@@ -1,0 +1,149 @@
+{
+  "name": "v2_noaug",
+  "config": {
+    "root": "D:\\CSE\\Codes and Github Repos\\GTSRB-traffic-sign-recognition-with-CARLA\\GTSRB-traffic-sign-recognition-with-CARLA\\data\\gtsrb",
+    "model": "smallcnn",
+    "optimizer": "adamw",
+    "epochs": 20,
+    "lr": 0.001,
+    "batch_size": 128,
+    "weight_decay": null,
+    "dropout": 0.3,
+    "label_smoothing": 0.1,
+    "patience": 5,
+    "weighted_loss": false,
+    "no_augment": true,
+    "aug_strength": 1.0,
+    "seed": 42,
+    "workers": 0,
+    "limit_per_class": 0,
+    "eval_test": false,
+    "name": "v2_noaug"
+  },
+  "device": "cuda",
+  "parameters": 823051,
+  "best_epoch": 8,
+  "best_val_acc": 0.9927203065134099,
+  "best_val_loss": 0.7583700795740004,
+  "epochs_run": 13,
+  "train_seconds": 133.83431005477905,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6497692352362574,
+      "train_acc": 0.7039739953472067,
+      "val_loss": 0.9430121635568554,
+      "val_acc": 0.9535121328224776,
+      "lr": 0.001,
+      "seconds": 11.05877685546875
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8363818892493045,
+      "train_acc": 0.9932757576723287,
+      "val_loss": 0.8186158930509331,
+      "val_acc": 0.9786717752234994,
+      "lr": 0.0009938441702975688,
+      "seconds": 10.186363458633423
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.785425752478282,
+      "train_acc": 0.9986296567768252,
+      "val_loss": 0.7803218713817621,
+      "val_acc": 0.9867177522349936,
+      "lr": 0.0009755282581475768,
+      "seconds": 10.171697616577148
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7686341557825207,
+      "train_acc": 0.9992670257178368,
+      "val_loss": 0.77903439911846,
+      "val_acc": 0.9849297573435505,
+      "lr": 0.0009455032620941839,
+      "seconds": 10.183524370193481
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7573429441610825,
+      "train_acc": 0.999776920870646,
+      "val_loss": 0.7654056236966208,
+      "val_acc": 0.9873563218390805,
+      "lr": 0.0009045084971874737,
+      "seconds": 10.232280015945435
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.7499913876084556,
+      "train_acc": 0.9998725262117977,
+      "val_loss": 0.7671702887058867,
+      "val_acc": 0.9862068965517241,
+      "lr": 0.0008535533905932737,
+      "seconds": 10.219065189361572
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.7457377873649599,
+      "train_acc": 0.9998725262117977,
+      "val_loss": 0.7590296301348456,
+      "val_acc": 0.9914431673052363,
+      "lr": 0.0007938926261462366,
+      "seconds": 10.289954423904419
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.74120262771899,
+      "train_acc": 0.9999681315529494,
+      "val_loss": 0.7583700795740004,
+      "val_acc": 0.9927203065134099,
+      "lr": 0.0007269952498697733,
+      "seconds": 10.294224739074707
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.7389737990383528,
+      "train_acc": 1.0,
+      "val_loss": 0.7523148620417901,
+      "val_acc": 0.990676883780332,
+      "lr": 0.0006545084971874737,
+      "seconds": 10.188493251800537
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.7361005325877206,
+      "train_acc": 1.0,
+      "val_loss": 0.7498140600449281,
+      "val_acc": 0.9922094508301404,
+      "lr": 0.0005782172325201155,
+      "seconds": 10.240937232971191
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.734024194153527,
+      "train_acc": 1.0,
+      "val_loss": 0.7444126476882214,
+      "val_acc": 0.9924648786717752,
+      "lr": 0.0005,
+      "seconds": 10.211097240447998
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.7318694924695827,
+      "train_acc": 1.0,
+      "val_loss": 0.7443721840969295,
+      "val_acc": 0.9915708812260536,
+      "lr": 0.0004217827674798847,
+      "seconds": 10.274235248565674
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.730311300358006,
+      "train_acc": 1.0,
+      "val_loss": 0.7462787452937695,
+      "val_acc": 0.991315453384419,
+      "lr": 0.00034549150281252633,
+      "seconds": 10.217530965805054
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+run,model,optimizer,lr,batch,aug,params,best_val_acc,best_epoch,epochs_run,train_acc,sec_per_epoch
+v2_aug50,smallcnn,adamw,0.001,128,0.5,823051,99.66,18,20,99.87,15.8
+opt_adam,smallcnn,adam,0.001,128,0.5,823051,99.73,10,15,99.74,16.9
+opt_rmsprop,smallcnn,rmsprop,0.001,128,0.5,823051,99.67,20,20,99.84,16.3
+opt_sgd,smallcnn,sgd,0.01,128,0.5,823051,99.55,9,14,99.68,16.3
