@@ -28,6 +28,13 @@ Assumptions (also listed in detector/README.md):
    image; boxes smaller than 1 pixel after clipping are dropped and reported.
 5. Images without signs get an empty label file (YOLO uses them as background).
 6. The output folder's images/ and labels/ are rebuilt from scratch on every run.
+7. Kaggle copy only: the Test labels do NOT use GTSRB ids. They use the position of the
+   class in the alphabetically sorted list of folder names "0", "1", "10", "11", ..., "9"
+   (a common Keras flow_from_directory artifact). Checked by eye on crops: Test "34" is
+   speed limit 70 (GTSRB 4), "28" is turn left ahead (34), "5" is yield (13), "32" is keep
+   right (38). The Train labels are real GTSRB ids. boxes_gtsrb.csv gets the corrected ids;
+   the detector is not affected (one class). --no-fix-kaggle-test-ids turns this off.
+   A class outside 0..42 (one box in Test/00862) keeps its box and gets class -1.
 """
 from __future__ import annotations
 
@@ -48,6 +55,9 @@ SEED = 42
 SPLITS = ("train", "val")
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".ppm", ".bmp"}
 OFFICIAL_TRAIN_COUNT = 600  # GTSDB benchmark: 00000-00599 train, 00600-00899 test
+# Kaggle Test label k -> GTSRB id: the k-th name in the string-sorted list "0".."42"
+KAGGLE_TEST_TO_GTSRB = [int(n) for n in sorted(str(i) for i in range(43))]
+FIX_KAGGLE_TEST_IDS = True
 
 
 @dataclass
@@ -92,6 +102,14 @@ def load_kaggle(root: Path) -> list[Sample]:
                     if len(parts) != 5:
                         raise ValueError(f"{label}:{line_no}: expected 5 values, got {line!r}")
                     cls = int(float(parts[0]))
+                    if not 0 <= cls < len(KAGGLE_TEST_TO_GTSRB):
+                        # e.g. Test/labels/00862.txt has class 100: keep the box (it is
+                        # still a sign for the detector), mark the class unknown (-1)
+                        print(f"  note: {label.name} line {line_no}: class {cls} is not a "
+                              "GTSRB id; box kept, class set to -1")
+                        cls = -1
+                    elif folder == "Test" and FIX_KAGGLE_TEST_IDS:
+                        cls = KAGGLE_TEST_TO_GTSRB[cls]
                     cx, cy, bw, bh = (float(v) for v in parts[1:])
                     s.boxes.append((cls, (cx - bw / 2) * w, (cy - bh / 2) * h,
                                     (cx + bw / 2) * w, (cy + bh / 2) * h))
@@ -142,7 +160,8 @@ def load_gtsdb(gtsdb_dir: Path) -> tuple[list[Sample], str]:
                  "or set DATA_ROOT.")
     root = find_kaggle_root(gtsdb_dir)
     if root is not None:
-        return load_kaggle(root), f"Kaggle layout at {root} (official Train/Test split)"
+        note = ", Test class ids remapped to GTSRB ids" if FIX_KAGGLE_TEST_IDS else ""
+        return load_kaggle(root), f"Kaggle layout at {root} (official Train/Test split{note})"
     gt_files = sorted(gtsdb_dir.rglob("gt.txt"))
     if gt_files:
         return load_official(gt_files[0]), f"official layout, {gt_files[0]}"
@@ -328,10 +347,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--figure", type=Path, default=Path("report/figures/m2_gtsdb_check.png"),
                         help="check figure (default: report/figures/m2_gtsdb_check.png)")
     parser.add_argument("--seed", type=int, default=SEED, help="random seed (fixed to 42)")
+    parser.add_argument("--no-fix-kaggle-test-ids", action="store_true",
+                        help="keep the Kaggle Test class ids as they are (see assumption 7)")
     args = parser.parse_args(argv)
     if args.seed != SEED:
         print(f"Note: the project fixes the seed to {SEED}; using {args.seed} as asked.")
     globals()["SEED"] = args.seed
+    globals()["FIX_KAGGLE_TEST_IDS"] = not args.no_fix_kaggle_test_ids
     random.seed(args.seed)
     np.random.seed(args.seed)
 

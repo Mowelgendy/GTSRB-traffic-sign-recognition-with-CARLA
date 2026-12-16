@@ -10,6 +10,8 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `data_gtsdb.yaml` | M2-01 | Dataset file for ultralytics. Paths are relative to the repo root. |
 | `splits/gtsdb_{train,val}.txt` | M2-01 | Image names in each split, so everyone uses the same split. |
 | `train.py` | M2-02 | Trains a small YOLO model on GTSDB, copies the best weights to `weights/best.pt`, writes val metrics to `report/results/detector.csv`. |
+| `infer.py` | M2-03 | `detect(frame)`: YOLO boxes with score >= 0.40 as `Box` objects, best first. |
+| `pipeline.py` | M2-03 | `run_pipeline(frame)`: detect, crop with 10% margin, classify, keep confidence >= 0.50. Also a check command for one image. |
 | `train_colab.ipynb` | M2-02 | The same training on a free Colab GPU, for machines without an NVIDIA GPU. |
 
 ## Data setup
@@ -35,6 +37,7 @@ Set `DATA_ROOT` to use a data folder other than `./data`.
 - Image sizes are read from the files. Boxes are clipped to the image; boxes that are empty after clipping are dropped and counted.
 - Images without signs get an empty label file, which YOLO uses as background.
 - All 43 GTSRB classes become one class, `sign` (id 0). The original class stays in `boxes_gtsrb.csv`.
+- **Kaggle copy bug, fixed by the script:** the Kaggle `Test` labels do not use GTSRB ids but the class's position in the alphabetically sorted names "0", "1", "10", ..., "9" (Test "34" is speed limit 70 = GTSRB 4, "28" is turn left ahead = 34, "5" is yield = 13; checked by eye on crops). The `Train` labels are correct. `boxes_gtsrb.csv` gets the corrected ids. The detector itself is not affected, since it has one class.
 
 ### Dataset counts (Kaggle copy)
 
@@ -72,6 +75,30 @@ Trained on a Colab Tesla T4: 15.6 minutes, batch 16, AdamW (picked by ultralytic
 | `yolo11n_960` | YOLO11n (2.6 M parameters, COCO-pretrained) | 960 | 50 | 0.918 | 0.903 | 0.957 | 0.807 |
 
 The detector finds about 90% of the signs, and about 92% of its boxes are real signs. mAP50 passed 0.9 after 4 epochs and levelled off around 0.95 to 0.96 from about epoch 25, so more epochs would add little. Validation loss kept falling until the end, so there is no sign of overfitting.
+
+## Detect and pipeline (M2-03)
+
+```python
+from detector.infer import detect          # detect(frame) -> list[Box]
+from detector.pipeline import run_pipeline  # run_pipeline(frame) -> list[Detection]
+```
+
+Frames are uint8 RGB arrays (H, W, 3). Both load their weights on the first call and return `[]` when there is no sign.
+
+```
+python -m detector.pipeline                                   # GTSDB val image 00785, auto classifier
+python -m detector.pipeline --classifier dummy                # with the dummy classifier
+python -m detector.pipeline --image <path> --out <png>
+```
+
+The check prints each detection with its sign name and saves `report/figures/m2_pipeline_check.png` (red: pipeline output, green: ground truth).
+
+Assumptions:
+- ultralytics reads numpy images as BGR, so `detect` flips the RGB frame first.
+- Inference runs at the training image size (960). `DETECTOR_WEIGHTS` can point to other weights, e.g. `best_carla.pt`.
+- Boxes are clipped to the frame and rounded to whole pixels.
+- `run_pipeline` uses `classifier.infer` when `classifier/weights/best.pt` exists, otherwise `common.dummies` (override: `PIPELINE_CLASSIFIER=real|dummy` or `set_classifier()`).
+- Crops go to the classifier at full resolution with the 10% margin; the classifier resizes to 64 x 64 itself, after any enhancement (see `common/utils.py`).
 
 ## Weights
 
