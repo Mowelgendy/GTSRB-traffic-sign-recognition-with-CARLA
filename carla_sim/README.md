@@ -19,6 +19,9 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 |---|---|
 | `requirements.txt` | Python packages for the CARLA environment. |
 | `test_connection.py` | Connects to the server, loads a map, spawns a car, ticks, prints its location and destroys it. |
+| `inspect_signs.py` | Counts the traffic signs of every town, checks which ones are visible and photographs them. |
+| `sign_inventory.csv` | Result: number of sign actors per map and type. |
+| `sign_visibility.csv` | Result: the same, plus the number that have a real sign plate. |
 
 ## Install
 
@@ -61,6 +64,46 @@ python -m carla_sim.test_connection
 ```
 
 A Tesla Model 3 is visible in the CARLA window for about 10 seconds, and the last line printed is `TEST PASSED`. Options: `--map`, `--vehicle`, `--ticks`, `--seed`, `--host`, `--port`, `--timeout`.
+
+## Traffic signs and chosen maps
+
+Main map: **Town04**. Second map: **Town05**, because Town04 has no visible stop sign.
+
+List the signs again (about 5 minutes, server running):
+
+```powershell
+python -m carla_sim.inspect_signs
+```
+
+Many CARLA sign actors are invisible: they mark a place on the road and have no sign plate. Only 8 of the 64 `traffic.stop` actors and 1 of the 5 `traffic.yield` actors have one. The choice of maps therefore uses the **visible** signs (`sign_visibility.csv`), not the number of actors (`sign_inventory.csv`).
+
+Visible signs that overlap GTSRB:
+
+| Map | Speed limit 30 | Speed limit 60 | Stop | Yield | Total |
+|---|---|---|---|---|---|
+| Town01 | 11 | 5 | 0 | 0 | 16 |
+| Town02 | 12 | 7 | 0 | 0 | 19 |
+| Town03 | 7 | 2 | 0 | 0 | 9 |
+| **Town04** | 19 | 13 | 0 | 0 | **32** |
+| **Town05** | 8 | 4 | 5 | 0 | **17** |
+| Town10HD | 0 | 0 | 3 | 1 | 4 |
+
+Overlapping classes, also filled in `common/class_map.csv`:
+
+| GTSRB id | Name | CARLA type id | Looks like the GTSRB sign? |
+|---|---|---|---|
+| 1 | Speed limit 30 | `traffic.speed_limit.30` | Yes when round. Some are white US rectangles (see below). |
+| 3 | Speed limit 60 | `traffic.speed_limit.60` | Yes when round. Some are white US rectangles (see below). |
+| 13 | Yield | `traffic.yield` | Partly: US version with the word YIELD. Only one visible sign in all maps. |
+| 14 | Stop | `traffic.stop` | Yes |
+
+No GTSRB class: `traffic.speed_limit.40`, `traffic.speed_limit.90`, `traffic.unknown`.
+
+Limits found in the photos (up to 8 signs per type and map were checked):
+
+- US rectangles with the text SPEED LIMIT: 5 of the 7 speed limit 30 signs in Town03, and in Town05 2 of the 8 speed limit 30 and 2 of the 4 speed limit 60 signs. They have the same type id as the round ones. In Town04 the 8 + 8 signs checked are all round; the other 11 + 5 were not photographed.
+- "Visible" means that a traffic-sign box of the map lies within 6 m of the actor. The one visible `traffic.unknown` in Town10HD is a wrong match (5.6 m away).
+- Town10HD has 142 more traffic-sign boxes without a sign actor, so CARLA gives no type for them.
 
 ## Known problems
 
