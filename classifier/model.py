@@ -56,13 +56,14 @@ class SmallCNN(nn.Module):
         return self.head(self.pool(x))
 
 
-def build_model(name: str = "smallcnn", num_classes: int = NUM_CLASSES, dropout: float = 0.3) -> nn.Module:
+def build_model(name: str = "smallcnn", num_classes: int = NUM_CLASSES, dropout: float = 0.3,
+                pretrained: bool = True) -> nn.Module:
     if name == "smallcnn":
         return SmallCNN(num_classes, dropout)
     if name == "resnet18":
         from torchvision import models
 
-        net = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+        net = models.resnet18(weights=models.ResNet18_Weights.DEFAULT if pretrained else None)
         net.fc = nn.Sequential(nn.Dropout(dropout), nn.Linear(net.fc.in_features, num_classes))
         return nn.Sequential(Normalize(), net)
     raise ValueError(f"unknown model '{name}' (use smallcnn or resnet18)")
