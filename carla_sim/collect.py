@@ -1,0 +1,547 @@
+"""Drive a car in CARLA and save labeled camera frames (issue M3-03).
+
+Start the CARLA server first, then run from the repository root:
+
+    python -m carla_sim.collect --map Town04 --frames 120 --split train --seed 42
+    python -m carla_sim.collect --map Town05 --frames 40 --split test --seed 44
+
+One call is one driving run, called <map>_<weather>_s<seed>. If a run was stopped early,
+the same command continues it until it has --frames frames. Nothing is ever deleted.
+
+Output under --out (never committed):
+
+    images/<split>/*.png    RGB frames, 1280 x 720
+    labels/<split>/*.txt    YOLO labels, one line per sign: 0 cx cy w h (0..1)
+    crops/<gtsrb_id>/*.png  sign crops with the shared 10% margin
+    frames.csv, crops_index.csv, crops_extra.csv, data_carla.yaml, README.md
+
+How a sign is labeled: every sign actor that has a plate (a traffic-sign box of the map, see
+inspect_signs.py) and lies 5 to 60 m ahead is projected into the image. It is kept if it faces
+the camera, is at least 16 pixels wide, lies inside the frame and is visible in the segmentation
+image.
+
+Assumptions:
+- Signs without a GTSRB class (speed limits 40 and 90) get a detector label but no crop.
+- The car drives on autopilot, but it is put down before one sign after the other, so that
+  most frames show a sign and every sign type gets its turn. It ignores traffic lights.
+- Only a few frames without a sign are kept (--max-empty).
+- A sign that is cut by the frame edge is kept if at least 75% of its box is inside.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import faulthandler
+import itertools
+import math
+import os
+import queue
+import random
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from carla_sim.inspect_signs import CLASS_MAP_PATH, FRONT_YAW, find_signs, match_plates
+from carla_sim.test_connection import FIXED_DELTA, connect, load_map
+from common.interface import Box
+from common.utils import crop_with_margin
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_OUT = Path(os.environ.get("DATA_ROOT", REPO_ROOT / "data")) / "carla"
+
+FRAME_COLUMNS = ["image", "run_id", "map", "weather", "split"]
+CROP_COLUMNS = ["crop_path", "image", "class_id", "distance_m", "weather", "box_x", "box_y", "box_w", "box_h"]
+EXTRA_COLUMNS = ["crop_path", "type_id", "shape", "visible_fraction"]
+
+WIDTH, HEIGHT, FOV = 1280, 720, 90.0
+FOCAL = WIDTH / (2.0 * math.tan(math.radians(FOV / 2.0)))
+CAMERA_X, CAMERA_Z = 2.0, 1.5     # metres: front of the car, windscreen height
+SAVE_EVERY = 10                   # ticks between two frames
+MIN_AHEAD, MAX_AHEAD = 5.0, 60.0  # metres in front of the camera
+MIN_WIDTH = 16                    # pixels
+MIN_INSIDE = 0.75                 # part of the box that must be inside the frame
+MIN_VISIBLE = 0.30                # part of the box covered by traffic-sign pixels (a full triangle has 0.5)
+MIN_FACING = 0.20                 # cosine between the plate's front and the direction to the camera
+SAME_PLACE = 0.5                  # metres: two equal signs closer than this are one sign placed twice
+MIN_MOVED = 1.0                   # metres between two saved frames, so a waiting car adds no copies
+EGO_SPEED = 30.0                  # km/h
+SETTLE_TICKS = 10                 # ticks without saving after the car was put somewhere else
+MAX_LEG_TICKS = 400               # 20 simulated seconds per sign
+TICKS_PER_FRAME_LIMIT = 300       # gives up if it needs more ticks than this per wanted frame
+
+
+def weather_presets(carla) -> dict:
+    """The short names written in the CSVs, and the CARLA weather behind them."""
+    fog = carla.WeatherParameters(cloudiness=60.0, sun_altitude_angle=45.0, fog_density=60.0, fog_distance=10.0)
+    return {"clear": carla.WeatherParameters.ClearNoon, "rain": carla.WeatherParameters.HardRainNoon,
+            "fog": fog, "night": carla.WeatherParameters.ClearNight}
+
+
+def parse_args() -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--map", default="Town04", help="map to drive in (default: Town04)")
+    ap.add_argument("--frames", type=int, default=200, help="frames in this run (default: 200)")
+    ap.add_argument("--weather", choices=["clear", "rain", "fog", "night"], default="clear")
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output folder (default: data/carla)")
+    ap.add_argument("--seed", type=int, default=42, help="use another seed for every run (default: 42)")
+    ap.add_argument("--split", choices=["train", "val", "test"], default="train",
+                    help="split of the whole run (default: train)")
+    ap.add_argument("--traffic", type=int, default=20, help="other cars on the road (default: 20)")
+    ap.add_argument("--max-empty", type=float, default=0.10,
+                    help="largest share of frames without a sign (default: 0.10)")
+    ap.add_argument("--host", default="localhost", help="server address (default: localhost)")
+    ap.add_argument("--port", type=int, default=2000, help="server port (default: 2000)")
+    ap.add_argument("--timeout", type=float, default=240.0,
+                    help="longest wait in seconds for the server, and for the map to load (default: 240)")
+    args = ap.parse_args()
+    if args.frames < 1:
+        ap.error("--frames must be at least 1")
+    return args
+
+
+# ---------------------------------------------------------------- geometry
+def direction(yaw_degrees: float) -> np.ndarray:
+    return np.array([math.cos(math.radians(yaw_degrees)), math.sin(math.radians(yaw_degrees))])
+
+
+class Sign:
+    """A sign with a plate: what it is, where it is and which way it faces."""
+
+    def __init__(self, carla, actor, box, class_ids: dict[str, int]):
+        self.type_id = actor.type_id
+        self.class_id = class_ids.get(actor.type_id)  # None: no GTSRB class
+        self.center = np.array([box.location.x, box.location.y, box.location.z])
+        self.corners = np.array([[v.x, v.y, v.z] for v in box.get_world_vertices(carla.Transform())])
+        e = box.extent
+        self.front = direction(actor.get_transform().rotation.yaw + FRONT_YAW)
+        if min(e.x, e.y) < 0.5 * max(e.x, e.y):  # a thin box shows the exact angle of the plate
+            normal = direction(box.rotation.yaw + (0.0 if e.x < e.y else 90.0))
+            self.front = normal if normal @ self.front >= 0 else -normal
+        self.shape = self._shape(e.z / max(e.x, e.y, 1e-6))
+
+    def _shape(self, height_to_width: float) -> str:
+        if self.type_id == "traffic.stop":
+            return "octagon"
+        if self.type_id == "traffic.yield":
+            return "triangle"
+        return "rectangle" if height_to_width > 1.12 else "round"
+
+
+def without_doubles(signs: list[Sign]) -> list[Sign]:
+    """Town04 has signs that were placed twice on the same spot. Keep one, or they get two labels."""
+    kept: list[Sign] = []
+    for sign in signs:
+        if not any(sign.type_id == k.type_id and np.linalg.norm(sign.center - k.center) < SAME_PLACE for k in kept):
+            kept.append(sign)
+    return kept
+
+
+def project(points: np.ndarray, world_to_camera: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """World points (N, 3) -> pixels (N, 2) and the distance ahead (N,). CARLA: x ahead, y right, z up."""
+    cam = (world_to_camera @ np.c_[points, np.ones(len(points))].T).T
+    ahead = cam[:, 0]
+    safe = np.where(ahead > 0.1, ahead, np.nan)
+    return np.c_[WIDTH / 2 + FOCAL * cam[:, 1] / safe, HEIGHT / 2 - FOCAL * cam[:, 2] / safe], ahead
+
+
+def label_sign(sign: Sign, world_to_camera: np.ndarray, camera_xyz: np.ndarray, sign_mask: np.ndarray):
+    """Returns (Box, distance in metres, visible part) or None if the sign must not be labeled."""
+    _, ahead = project(sign.center[None], world_to_camera)
+    if not MIN_AHEAD <= ahead[0] <= MAX_AHEAD:
+        return None
+    to_camera = camera_xyz - sign.center
+    if sign.front @ to_camera[:2] < MIN_FACING * np.linalg.norm(to_camera[:2]):
+        return None
+    pixels, _ = project(sign.corners, world_to_camera)
+    if np.isnan(pixels).any():
+        return None
+    (left, top), (right, bottom) = pixels.min(axis=0), pixels.max(axis=0)
+    x0, y0 = max(0, round(left)), max(0, round(top))
+    x1, y1 = min(WIDTH, round(right)), min(HEIGHT, round(bottom))
+    if x1 - x0 < MIN_WIDTH or y1 <= y0:
+        return None
+    if (x1 - x0) * (y1 - y0) < MIN_INSIDE * (right - left) * (bottom - top):
+        return None
+    visible = float(sign_mask[y0:y1, x0:x1].mean())
+    if visible < MIN_VISIBLE:
+        return None
+    return Box(x=x0, y=y0, w=x1 - x0, h=y1 - y0, score=1.0), float(np.linalg.norm(to_camera)), visible
+
+
+# ---------------------------------------------------------------- files
+def read_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def append_rows(path: Path, columns: list[str], rows: list[dict]) -> None:
+    is_new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
+        if is_new:
+            writer.writeheader()
+        writer.writerows(rows)
+
+
+def write_png(path: Path, rgb: np.ndarray) -> None:
+    import cv2
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(path), cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)):
+        raise OSError(f"could not write {path}")
+
+
+class Writer:
+    """Writes one frame with everything that belongs to it."""
+
+    def __init__(self, args: argparse.Namespace):
+        self.args, self.out = args, args.out
+        self.run_id = f"{args.map}_{args.weather}_s{args.seed}"
+        earlier = [r for r in read_csv(self.out / "frames.csv") if r["run_id"] == self.run_id]
+        if any(r["split"] != args.split for r in earlier):
+            sys.exit(f"Run {self.run_id} is already in split '{earlier[0]['split']}'. Use another --seed.")
+        self.saved = len(earlier)
+        self.empty = sum(1 for r in earlier if not self._label_path(r["image"]).read_text().strip())
+        self.counts: Counter = Counter()
+
+    def _label_path(self, image: str) -> Path:
+        return (self.out / image.replace("images/", "labels/", 1)).with_suffix(".txt")
+
+    def wants_empty(self) -> bool:
+        return self.empty < int(self.args.max_empty * self.args.frames)
+
+    def save(self, rgb: np.ndarray, labels: list) -> None:
+        """labels: list of (Sign, Box, distance, visible part)."""
+        stem = f"{self.run_id}_{self.saved:05d}"
+        image = f"images/{self.args.split}/{stem}.png"
+        write_png(self.out / image, rgb)
+
+        lines, crops, extra = [], [], []
+        for number, (sign, box, distance, visible) in enumerate(labels):
+            lines.append(f"0 {(box.x + box.w / 2) / WIDTH:.6f} {(box.y + box.h / 2) / HEIGHT:.6f} "
+                         f"{box.w / WIDTH:.6f} {box.h / HEIGHT:.6f}\n")
+            self.counts[sign.type_id] += 1
+            if sign.class_id is None:
+                continue
+            crop_path = f"crops/{sign.class_id}/{stem}_{number}.png"
+            write_png(self.out / crop_path, crop_with_margin(rgb, box))
+            crops.append({"crop_path": crop_path, "image": image, "class_id": sign.class_id,
+                          "distance_m": f"{distance:.1f}", "weather": self.args.weather,
+                          "box_x": box.x, "box_y": box.y, "box_w": box.w, "box_h": box.h})
+            extra.append({"crop_path": crop_path, "type_id": sign.type_id, "shape": sign.shape,
+                          "visible_fraction": f"{visible:.2f}"})
+        label_path = self._label_path(image)
+        label_path.parent.mkdir(parents=True, exist_ok=True)
+        label_path.write_text("".join(lines), newline="\n")
+        append_rows(self.out / "crops_index.csv", CROP_COLUMNS, crops)
+        append_rows(self.out / "crops_extra.csv", EXTRA_COLUMNS, extra)
+        # Last, so that a frame listed here is always complete.
+        append_rows(self.out / "frames.csv", FRAME_COLUMNS,
+                    [{"image": image, "run_id": self.run_id, "map": self.args.map,
+                      "weather": self.args.weather, "split": self.args.split}])
+        self.saved += 1
+        self.empty += not labels
+
+
+DATASET_README = """# CARLA traffic sign dataset
+
+Collected with `carla_sim/collect.py` in CARLA 0.9.16 (simulated images, automatic labels).
+Unzip it into `data/`, so that this file is `data/carla/README.md` in the repository.
+
+| Path | Content |
+|---|---|
+| `images/<split>/*.png` | RGB frames, 1280 x 720, camera at the front of the car, 90 degree field of view |
+| `labels/<split>/*.txt` | YOLO labels, same name as the image. One line per sign: `0 cx cy w h`, divided by image width and height. Empty file: no sign |
+| `crops/<gtsrb_id>/*.png` | Sign crops with 10% margin. The folder name is the GTSRB class id |
+| `frames.csv` | `image,run_id,map,weather,split` |
+| `crops_index.csv` | `crop_path,image,class_id,distance_m,weather,box_x,box_y,box_w,box_h`. Box in pixels, without margin, origin top-left |
+| `crops_extra.csv` | `crop_path,type_id,shape,visible_fraction`. `shape` is round, rectangle, octagon or triangle |
+| `data_carla.yaml` | For YOLO training: `data=data/carla/data_carla.yaml` |
+
+All paths in the CSV files start from this folder.
+
+Good to know:
+
+- The detector has one class, `sign` (id 0). Speed limits 40 and 90 are labeled for the detector but have no crop, because GTSRB has no such class.
+- `shape` = rectangle marks US speed limit signs (white rectangle with the text SPEED LIMIT). They carry the same class id as the round German-style ones. Stop and yield are US signs too.
+- A sign is labeled if it is 5 to 60 m ahead, faces the camera, is at least 16 pixels wide and is not hidden. Smaller signs and backs of signs are visible in some frames without a label.
+- Splits are made by driving run (`run_id`), never by frame. Train only on `train`.
+- `crops/` holds the crops of all splits. The split of a crop is in its `image` path in `crops_index.csv`, for example `images/train/...`.
+"""
+
+
+def write_dataset_files(out: Path) -> None:
+    (out / "README.md").write_text(DATASET_README, encoding="utf-8", newline="\n")
+    splits = {row["split"] for row in read_csv(out / "frames.csv")}
+    lines = ["# No 'path' on purpose: YOLO then starts from the folder of this file.\n"]
+    lines += [f"{split}: images/{split}\n" for split in ("train", "val", "test") if split in splits]
+    (out / "data_carla.yaml").write_text("".join(lines) + "names:\n  0: sign\n", encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------- driving
+def load_class_ids() -> dict[str, int]:
+    """CARLA type id -> GTSRB id, from common/class_map.csv."""
+    return {r["carla_blueprint"]: int(r["gtsrb_id"]) for r in read_csv(CLASS_MAP_PATH) if r["carla_blueprint"]}
+
+
+def sign_order(signs: list[Sign], rng: random.Random):
+    """Endless order of signs to drive to: each GTSRB type in turn, then one sign of another type."""
+    groups = defaultdict(list)
+    for sign in signs:
+        groups[sign.type_id].append(sign)
+    for group in groups.values():
+        rng.shuffle(group)
+    wanted = [itertools.cycle(g) for _, g in sorted(groups.items()) if g[0].class_id is not None]
+    others = itertools.cycle([s for s in signs if s.class_id is None] or [None])
+    while True:
+        for group in wanted:
+            yield next(group)
+        other = next(others)
+        if other is not None:
+            yield other
+
+
+def start_before(carla, world_map, sign: Sign, rng: random.Random):
+    """A place on the road 20 to 45 m before the sign, driving towards it, or None."""
+    side = np.array([-sign.front[1], sign.front[0]])
+    for back in (rng.uniform(30.0, 45.0), 28.0, 22.0):
+        for offset in (0.0, 4.0, -4.0, 8.0, -8.0):
+            x, y = sign.center[:2] + sign.front * back + side * offset
+            waypoint = world_map.get_waypoint(carla.Location(x=float(x), y=float(y), z=float(sign.center[2] - 2.0)))
+            if waypoint is None or waypoint.is_junction:
+                continue
+            spot = waypoint.transform
+            ahead = direction(spot.rotation.yaw)
+            to_sign = sign.center[:2] - np.array([spot.location.x, spot.location.y])
+            if (ahead @ sign.front < -0.7 and ahead @ to_sign > 15.0
+                    and abs(spot.location.z - sign.center[2]) < 6.0):
+                return carla.Transform(carla.Location(x=spot.location.x, y=spot.location.y, z=spot.location.z + 0.5),
+                                       spot.rotation)
+    return None
+
+
+def spawn_camera(carla, world, blueprint_id: str, ego):
+    blueprint = world.get_blueprint_library().find(blueprint_id)
+    for key, value in (("image_size_x", WIDTH), ("image_size_y", HEIGHT), ("fov", FOV)):
+        blueprint.set_attribute(key, str(value))
+    camera = world.spawn_actor(blueprint, carla.Transform(carla.Location(x=CAMERA_X, z=CAMERA_Z)), attach_to=ego)
+    images: queue.Queue = queue.Queue()
+    camera.listen(images.put)
+    return camera, images
+
+
+def image_of(images: queue.Queue, frame: int):
+    while True:
+        image = images.get(timeout=30.0)
+        if image.frame >= frame:
+            return image
+
+
+def spawn_traffic(world, traffic_manager, count: int, rng: random.Random) -> list:
+    blueprints = [b for b in sorted(world.get_blueprint_library().filter("vehicle.*"), key=lambda b: b.id)
+                  if b.has_attribute("number_of_wheels") and int(b.get_attribute("number_of_wheels")) == 4]
+    spawn_points = world.get_map().get_spawn_points()
+    rng.shuffle(spawn_points)
+    cars = []
+    for spawn_point in spawn_points:
+        if len(cars) >= count:
+            break
+        car = world.try_spawn_actor(rng.choice(blueprints), spawn_point)
+        if car is not None:
+            car.set_autopilot(True, traffic_manager.get_port())
+            cars.append(car)
+    return cars
+
+
+def drive(carla, world, args, writer: Writer, signs: list[Sign], ego, cars: list, rgb_images, seg_images, rng) -> None:
+    """The main loop: go to a sign, drive past it, save every 10th tick, go to the next sign."""
+    world_map, spectator = world.get_map(), world.get_spectator()
+    sign_tag = int(carla.CityObjectLabel.TrafficSigns)
+    order = sign_order(signs, rng)
+    target, leg_ticks, last_saved, unreachable = None, 0, None, set()
+
+    for tick in range(1, args.frames * TICKS_PER_FRAME_LIMIT + 1):
+        if writer.saved >= args.frames:
+            return
+        if target is None:
+            for sign in itertools.islice(order, 10 * len(signs)):
+                start = start_before(carla, world_map, sign, rng)
+                if start is None:
+                    unreachable.add(id(sign))
+                elif all(car.get_location().distance(start.location) > 10.0 for car in cars):
+                    target, leg_ticks, last_saved = sign, 0, None
+                    ego.set_transform(start)
+                    forward = start.get_forward_vector()
+                    speed = EGO_SPEED / 3.6
+                    ego.set_target_velocity(carla.Vector3D(forward.x * speed, forward.y * speed, 0.0))
+                    break
+            else:
+                raise RuntimeError("no sign of this map can be reached by road")
+
+        frame = world.tick()
+        rgb_image, seg_image = image_of(rgb_images, frame), image_of(seg_images, frame)
+        leg_ticks += 1
+        camera = rgb_image.transform
+        position = np.array([camera.location.x, camera.location.y, camera.location.z])
+        passed = direction(camera.rotation.yaw) @ (target.center - position)[:2] < -5.0
+        if leg_ticks % SAVE_EVERY == 0:
+            spectator.set_transform(camera)
+
+        if leg_ticks > SETTLE_TICKS and leg_ticks % SAVE_EVERY == 0:
+            moved = last_saved is None or np.linalg.norm(position - last_saved) >= MIN_MOVED
+            if moved:
+                # raw_data is BGRA. The segmentation camera keeps the class tag in the red channel.
+                tags = np.frombuffer(seg_image.raw_data, np.uint8).reshape(HEIGHT, WIDTH, 4)[:, :, 2]
+                mask = tags == sign_tag
+                world_to_camera = np.array(camera.get_inverse_matrix())
+                found = [(s, label_sign(s, world_to_camera, position, mask)) for s in signs]
+                labels = [(s, *label) for s, label in found if label is not None]
+                if labels or writer.wants_empty():
+                    bgra = np.frombuffer(rgb_image.raw_data, np.uint8).reshape(HEIGHT, WIDTH, 4)
+                    writer.save(bgra[:, :, 2::-1].copy(), labels)
+                    last_saved = position
+                    if writer.saved % 10 == 0 or writer.saved == args.frames:
+                        print(f"  {writer.saved}/{args.frames} frames, signs so far: {sum(writer.counts.values())}")
+        if passed or leg_ticks >= MAX_LEG_TICKS:
+            target = None
+    raise RuntimeError(f"only {writer.saved} of {args.frames} frames after {tick} ticks "
+                       f"({len(unreachable)} signs could not be reached by road)")
+
+
+def run(args: argparse.Namespace) -> None:
+    import carla  # imported here so that --help works without CARLA installed
+
+    writer = Writer(args)
+    print(f"Run {writer.run_id}, split {args.split}, output {args.out}")
+    if writer.saved >= args.frames:
+        print(f"This run already has {writer.saved} frames. Use another --seed for a new run.")
+        return
+    if writer.saved:
+        print(f"Continuing: {writer.saved} frames exist.")
+    # The frames already saved change the seed, so a continued run does not repeat its first frames.
+    rng = random.Random(args.seed + 1000 * writer.saved)
+
+    client, world = load_map(carla, connect(carla, args), args)
+    settings = world.get_settings()
+    if settings.synchronous_mode:  # left over from a script that was killed
+        settings.synchronous_mode = False
+        world.apply_settings(settings)
+    world.wait_for_tick(30.0)
+    leftovers = [a for a in world.get_actors() if a.type_id.startswith(("vehicle.", "sensor."))]
+    for actor in leftovers:  # from a script that was killed
+        actor.destroy()
+
+    actors = find_signs(world)
+    plates = match_plates(actors, list(world.get_level_bbs(carla.CityObjectLabel.TrafficSigns)))
+    class_ids = load_class_ids()
+    if not class_ids:
+        sys.exit("The carla_blueprint column of common/class_map.csv is empty. Pull the latest version.")
+    signs = [Sign(carla, a, plates[a.id][0], class_ids) for a in actors
+             if a.id in plates and a.type_id != "traffic.unknown"]
+    found, signs = len(signs), without_doubles(signs)
+    print(f"Signs with a plate: {len(signs)} ({found - len(signs)} doubles left out)")
+    if not signs:
+        sys.exit(f"{args.map} has no visible signs.")
+
+    traffic_manager = client.get_trafficmanager()
+    spawned, sensors = [], []
+    try:
+        settings = world.get_settings()
+        settings.synchronous_mode = True
+        settings.fixed_delta_seconds = FIXED_DELTA
+        world.apply_settings(settings)
+        traffic_manager.set_synchronous_mode(True)
+        traffic_manager.set_random_device_seed(args.seed)
+        world.set_weather(weather_presets(carla)[args.weather])
+
+        ego_blueprint = world.get_blueprint_library().find("vehicle.tesla.model3")
+        ego_blueprint.set_attribute("role_name", "hero")
+        for spawn_point in world.get_map().get_spawn_points():
+            ego = world.try_spawn_actor(ego_blueprint, spawn_point)
+            if ego is not None:
+                break
+        else:
+            raise RuntimeError("could not spawn the car")
+        spawned.append(ego)
+        ego.set_autopilot(True, traffic_manager.get_port())
+        traffic_manager.ignore_lights_percentage(ego, 100.0)
+        traffic_manager.ignore_signs_percentage(ego, 100.0)
+        traffic_manager.auto_lane_change(ego, False)
+        traffic_manager.set_desired_speed(ego, EGO_SPEED)
+        cars = spawn_traffic(world, traffic_manager, args.traffic, rng)
+        spawned += cars
+        print(f"Cars in traffic: {len(cars)}")
+
+        rgb_camera, rgb_images = spawn_camera(carla, world, "sensor.camera.rgb", ego)
+        sensors.append(rgb_camera)
+        seg_camera, seg_images = spawn_camera(carla, world, "sensor.camera.semantic_segmentation", ego)
+        sensors.append(seg_camera)
+        drive(carla, world, args, writer, signs, ego, cars, rgb_images, seg_images, rng)
+        print_summary(writer, class_ids)
+    finally:
+        if writer.saved:
+            write_dataset_files(args.out)
+        print("Cleaning up the simulator...", flush=True)
+        clean_up(carla, client, world, traffic_manager, sensors, spawned)
+
+
+def print_summary(writer: Writer, class_ids: dict[str, int]) -> None:
+    print("\nSigns labeled in this call:")
+    for type_id, count in sorted(writer.counts.items()):
+        note = f"GTSRB {class_ids[type_id]}" if type_id in class_ids else "detector only"
+        print(f"  {type_id:28} {count:5d}   {note}")
+    print(f"Frames in this run: {writer.saved}, without a sign: {writer.empty}", flush=True)
+
+
+def clean_up(carla, client, world, traffic_manager, sensors: list, cars: list) -> None:
+    """Remove everything this script added and give the server its own clock back.
+
+    The order matters: destroying cars that the traffic manager still drives can end the whole
+    Python process without a message. So the cars leave the autopilot first.
+    """
+    client.set_timeout(20.0)  # do not wait for minutes if the server is gone
+    try:
+        for sensor in sensors:
+            sensor.stop()
+        for car in cars:
+            car.set_autopilot(False, traffic_manager.get_port())
+        if world.get_settings().synchronous_mode:
+            for _ in range(5):
+                world.tick()
+        traffic_manager.set_synchronous_mode(False)
+        settings = world.get_settings()
+        settings.synchronous_mode = False
+        settings.fixed_delta_seconds = None
+        world.apply_settings(settings)
+        client.apply_batch_sync([carla.command.DestroyActor(a.id) for a in sensors + cars], False)
+    except RuntimeError as err:
+        print(f"WARNING: clean-up failed ({err}). Restart CARLA before the next run.")
+
+
+def main() -> None:
+    args = parse_args()
+    faulthandler.enable()  # shows where the process died if the CARLA library crashes
+    try:
+        import cv2  # noqa: F401  (checked before driving, not after the first frame)
+
+        run(args)
+    except ImportError as err:
+        sys.exit(f"Missing package ({err}).\nActivate the CARLA environment, then: "
+                 "python -m pip install -r carla_sim/requirements.txt")
+    except KeyboardInterrupt:
+        sys.exit("Stopped by the user. Run the same command again to continue.")
+    except queue.Empty:
+        sys.exit("STOPPED: no camera image arrived for 30 s.\nThe saved frames are complete. Restart CARLA and "
+                 "run the same command again to continue.")
+    except RuntimeError as err:
+        sys.exit(f"STOPPED: {err}\nThe saved frames are complete. Restart CARLA and run the same command "
+                 "again to continue.")
+    print("DONE: the run is complete.")
+
+
+if __name__ == "__main__":
+    main()

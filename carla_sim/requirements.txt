@@ -1,0 +1,4 @@
+# Member 3 only. Python 3.12. The carla version must equal the server version.
+carla==0.9.16
+numpy
+opencv-python
