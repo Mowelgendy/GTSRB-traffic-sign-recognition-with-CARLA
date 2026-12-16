@@ -13,6 +13,7 @@ Names a traffic sign from a crop. Input: RGB crop, any size. Output: GTSRB class
 | `splits/` | The train, validation and test lists, so everyone uses the same split. |
 | `ablation_report.py` | Builds the augmentation ablation table and figure from the run files (M1-04). |
 | `compare_report.py` | Builds a comparison table and figure for any group of finished runs (M1-05). |
+| `evaluate.py` | Accuracy, per-class scores, confusion matrix and error pictures on validation or test (M1-06). The test split needs `--final`. |
 
 ## Data setup
 
@@ -37,7 +38,7 @@ NVIDIA GPU: the default `pip install torch` on Windows gives the CPU build. Inst
 | `v2_aug100` | 823,051 | 1.0 | 99.58% | 10 (early stop at 15) |
 | `v2_aug50` (**selected**) | 823,051 | 0.5 | **99.66%** | 18 / 20 |
 
-The first model underfit: its head averaged the whole image into 128 numbers and lost where features sit in the sign. The second model keeps a 4 x 4 grid and uses two convolutions per block. The gap between `v2_aug100` and `v2_aug50` is about 6 images of 7,830, which is noise. Test-set accuracy is measured once, at the end.
+The first model underfit: its head averaged the whole image into 128 numbers and lost where features sit in the sign. The second model keeps a 4 x 4 grid and uses two convolutions per block. The gap between `v2_aug100` and `v2_aug50` is about 6 images of 7,830, which is noise. Test-set accuracy was measured once, at the end (see M1-06 below).
 
 Curves and metrics: `report/figures/m1_curves_*.png`, `report/results/m1_*.json`.
 
@@ -95,6 +96,24 @@ All four are within 0.18 points (about 14 images), so the differences are small 
 Our SmallCNN is better than ResNet-18 with 14 times fewer parameters. Seconds per epoch are similar because the epoch time is mostly image loading and augmentation, so they say nothing about inference speed. ResNet-18 is built for 224 px images; our crops are 64 px, which may be why it does worse (a guess, not tested).
 
 **Final model:** SmallCNN, Adam, lr 1e-3, augmentation 0.5 (run `opt_adam`, 99.73% validation). It has the highest validation accuracy. The gain over the earlier AdamW model is about 5 images, so both are equally good in practice; the test set in M1-06 gives the real number.
+
+### Test-set evaluation (M1-06)
+
+Final model (`opt_adam`: SmallCNN, Adam, lr 1e-3, augmentation 0.5), run once on the official GTSRB test set (12,630 images) with `python -m classifier.evaluate --split test --final`. Nothing was changed after this run. A dry run on the validation set first gave 99.73%, the same as training, which confirmed the script.
+
+| Split | Images | Accuracy | Errors | Macro F1 |
+|---|---|---|---|---|
+| Validation | 7,830 | 99.73% | 21 | 0.9952 |
+| **Test** | 12,630 | **99.67%** | 42 | 0.9955 |
+
+Files: `report/results/m1_test.json`, `report/results/m1_per_class_test.csv`, `report/figures/m1_confusion_test.png`, `m1_per_class_test.png`, `m1_errors_test.png`.
+
+- Test accuracy is 0.06 points below validation, so choosing the model on validation did not inflate the result.
+- The most frequent mistakes are between signs that look alike: General caution against Traffic signals (6), Speed limit 60 against 80 (5), End of speed limit 80 against End of no passing by vehicles over 3.5 tons (5), and Priority road against No vehicles (7).
+- In `m1_errors_test.png` the picture itself is often the problem. The Priority road mistakes are over-exposed photos where the sign is a white diamond with no yellow left; the End of speed limit 80 mistakes are almost black; the Speed limit 60 and 50 mistakes have blurry or dark digits. The General caution mistakes are clear triangles, but the thin "!" looks like the dots of Traffic signals at 64 x 64 pixels. In most cases a person would also struggle.
+- Confidence is a useful signal: the mean confidence is 0.87 when the answer is right and 0.34 when it is wrong. With the pipeline threshold of 0.50, 32 of the 42 errors are rejected and 10 are not.
+- The cost of that threshold: 3.0% of all test images fall below 0.50 and would be rejected, including some correct ones.
+- GTSRB test images are clear photographs. CARLA crops are smaller and blurrier, so this accuracy is an upper bound for the live demo; M1-07 and M1-08 measure the real drop.
 
 ## Weights
 
