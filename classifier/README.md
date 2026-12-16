@@ -45,4 +45,6 @@ Curves and metrics: `report/figures/m1_curves_*.png`, `report/results/m1_*.json`
 
 Shared Drive folder: https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
 
-File: `best.pt` (run `v2_aug50`, 99.66% validation accuracy).
+File: `Classifier/best.pt` inside that folder (run `v2_aug50`, 99.66% validation accuracy, about 3.2 MB).
+
+The same Drive folder also has `Detector/` (Member 2) and `Carla data/` (Member 3).
