@@ -1,0 +1,7 @@
+# GTSDB in YOLO format, one class. Written by detector/prepare_gtsdb.py.
+# Paths are relative to the repository root: run training from there.
+path: data/gtsdb_yolo
+train: images/train
+val: images/val
+names:
+  0: sign
