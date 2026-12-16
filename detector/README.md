@@ -9,6 +9,8 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `prepare_gtsdb.py` | M2-01 | Converts GTSDB to YOLO format with one class `sign`, writes `data_gtsdb.yaml`, the split lists and a check figure. |
 | `data_gtsdb.yaml` | M2-01 | Dataset file for ultralytics. Paths are relative to the repo root. |
 | `splits/gtsdb_{train,val}.txt` | M2-01 | Image names in each split, so everyone uses the same split. |
+| `train.py` | M2-02 | Trains a small YOLO model on GTSDB, copies the best weights to `weights/best.pt`, writes val metrics to `report/results/detector.csv`. |
+| `train_colab.ipynb` | M2-02 | The same training on a free Colab GPU, for machines without an NVIDIA GPU. |
 
 ## Data setup
 
@@ -42,6 +44,28 @@ Set `DATA_ROOT` to use a data folder other than `./data`.
 | val | 300 | 300 | 361 | 65 | 16 / 37 / 124 |
 
 Signs are small (median about 38 px wide in 1360 x 800 frames), which is why training uses a larger image size than 640.
+
+## Train (M2-02)
+
+From the repo root, after `prepare_gtsdb`:
+
+```
+python -m detector.train --epochs 1 --imgsz 320 --fraction 0.1 --name smoke   # 1-minute test
+python -m detector.train                                                      # full run
+python -m detector.train --eval-only                                          # evaluate weights/best.pt
+```
+
+Defaults: `yolo11n.pt` (COCO-pretrained), `--imgsz 960`, `--epochs 50`, early stopping after 15 epochs without improvement, batch 16 on a GPU and 8 on a CPU, seed 42, deterministic. Each run goes to `detector/runs/<name>/` (not committed). After training, the best weights are copied to `detector/weights/best.pt`, the run is evaluated on the val split, and precision, recall, mAP50 and mAP50-95 are appended to `report/results/detector.csv`. The curves go to `report/figures/m2_train_curves.png`.
+
+No NVIDIA GPU: open `detector/train_colab.ipynb` in Colab (instructions inside), then download `best.pt` into `detector/weights/` and run `--eval-only` locally to write the CSV.
+
+Assumptions: the "validation set" is the GTSDB val split above, which is also used to pick the best epoch, so the numbers are slightly optimistic. Precision and recall are at the confidence with the best F1 (ultralytics default); mAP50 is at IoU 0.5.
+
+### Results (GTSDB val)
+
+| Run | Model | imgsz | Epochs | Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|---|---|---|
+| (filled in after training) | | | | | | | |
 
 ## Weights
 
