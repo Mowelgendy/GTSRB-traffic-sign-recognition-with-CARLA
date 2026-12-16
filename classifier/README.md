@@ -11,6 +11,7 @@ Names a traffic sign from a crop. Input: RGB crop, any size. Output: GTSRB class
 | `model.py` | `SmallCNN`: 3 blocks of (2 x conv, BatchNorm, ReLU, max-pool), a 4 x 4 grid, a hidden layer, dropout, 43 outputs. Mean and std normalization is inside the model. |
 | `train.py` | Training loop. Saves `best.pt`, `metrics.json`, `curves.png` in `classifier/runs/<name>/`. |
 | `splits/` | The train, validation and test lists, so everyone uses the same split. |
+| `ablation_report.py` | Builds the augmentation ablation table and figure from the run files (M1-04). |
 
 ## Data setup
 
@@ -38,6 +39,24 @@ NVIDIA GPU: the default `pip install torch` on Windows gives the CPU build. Inst
 The first model underfit: its head averaged the whole image into 128 numbers and lost where features sit in the sign. The second model keeps a 4 x 4 grid and uses two convolutions per block. The gap between `v2_aug100` and `v2_aug50` is about 6 images of 7,830, which is noise. Test-set accuracy is measured once, at the end.
 
 Curves and metrics: `report/figures/m1_curves_*.png`, `report/results/m1_*.json`.
+
+### Augmentation ablation (M1-04)
+
+Same model, seed 42, 20 epochs, validation set only. Only `--aug-strength` changed. Early stopping can end a run before epoch 20. Table and figure come from `python -m classifier.ablation_report` (`report/results/m1_aug_ablation.csv`, `report/figures/m1_aug_ablation.png`).
+
+| Strength | Val acc (%) | Best epoch | Train acc (%) | Gap |
+|---|---|---|---|---|
+| 0.0 (none) | 99.27 | 8 | 100.0 | 0.72 |
+| 0.25 | 99.51 | 18 | 99.99 | 0.48 |
+| 0.5 | 99.66 | 18 | 99.87 | 0.21 |
+| 1.0 | 99.58 | 10 | 98.82 | -0.76 |
+| 1.5 | 99.63 | 20 | 97.40 | -2.23 |
+
+- Without augmentation the model reaches 100% train accuracy by epoch 8 and stops improving: it overfits the training tracks. Validation is 0.4 points lower than at strength 0.5.
+- Strength 0.5 gives the best validation accuracy and the smallest gap, so it is the selected model.
+- Strengths 0.5, 1.0 and 1.5 differ by less than 0.1 points (about 8 images), which is within the noise of a single seed, so we do not rank them.
+- Strong augmentation lowers train accuracy (97.4% at 1.5) because the training images become harder. The 1.5 run was still improving at epoch 20.
+- GTSRB validation is easy, so it cannot show the full value of stronger augmentation. We test it again on CARLA crops in M1-07 and M1-08.
 
 ## Weights
 
