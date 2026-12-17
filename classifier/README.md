@@ -115,6 +115,24 @@ Files: `report/results/m1_test.json`, `report/results/m1_per_class_test.csv`, `r
 - The cost of that threshold: 3.0% of all test images fall below 0.50 and would be rejected, including some correct ones.
 - GTSRB test images are clear photographs. CARLA crops are smaller and blurrier, so this accuracy is an upper bound for the live demo; M1-07 and M1-08 measure the real drop.
 
+### Extra: frame check and enhancement (`preprocess/`)
+
+`preprocess/enhance.py` checks a frame first (mean brightness, and contrast as the 95th minus the 5th percentile of grey). A good frame passes through untouched; a dark frame gets a gamma curve and a flat one a capped contrast stretch. `detector/pipeline.py` can run it before the detector (`--enhance`, `set_enhancement(True)`, or `PIPELINE_ENHANCE=on`; **off by default**). `python -m classifier.evaluate --enhance` classifies each image through the check, and also without it for the images it changes, so it counts what the step fixed and what it broke.
+
+Validation set, final model (baseline 99.73%, 7,830 images). The thresholds are the mean grey below which an image counts as dark and the contrast below which it counts as flat:
+
+| Dark / flat | Images changed | Fixed | Broken | Accuracy (%) |
+|---|---|---|---|---|
+| 60 / 80 | 3,594 (46%) | 5 | 19 | 99.55 |
+| 40 / 50 | 2,238 (29%) | 4 | 18 | 99.55 |
+| 30 / 30 | 1,400 (18%) | 2 | 14 | 99.58 |
+| 20 / 20 | 578 (7%) | 1 | 6 | 99.67 |
+
+- On GTSRB the enhancement never helps: at every threshold it breaks more images than it fixes. Stricter thresholds only touch fewer images.
+- The classifier is already 99.3% accurate on the dark images before enhancement (it trained with darkening augmentation), so there is little to fix.
+- The new mistakes are mostly Yield, Go straight or right and Turn left ahead predicted as Roundabout mandatory. A likely reason is that strong brightening amplifies noise and colour shifts in tiny crops (not confirmed).
+- Decision: leave it off. It is tested again on CARLA crops in M1-07, where night and rain frames are much darker than GTSRB.
+
 ## Weights
 
 `best.pt` is not committed. Download it from the shared Drive and put it in `classifier/weights/best.pt`.

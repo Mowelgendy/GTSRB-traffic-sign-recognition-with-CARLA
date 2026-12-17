@@ -20,6 +20,10 @@ Assumptions (also in detector/README.md):
    classify_batch (the real one does); otherwise one by one.
 4. Detections keep the detector's box and score, and are returned in the detector's
    order (highest detector score first).
+5. Optional first step (off by default): preprocess.enhance checks the whole frame and
+   enhances it only if it is too dark or too flat; a good frame is passed on untouched.
+   Switch it with set_enhancement(True), --enhance, or PIPELINE_ENHANCE = on.
+   `last_enhancement` holds the measurements and steps of the latest frame.
 """
 from __future__ import annotations
 
@@ -41,6 +45,15 @@ CLASS_MAP = Path(__file__).resolve().parents[1] / "common" / "class_map.csv"
 _classifier_mode = os.environ.get("PIPELINE_CLASSIFIER", "auto")
 _classify_batch: Callable[[list[np.ndarray]], list[tuple[int, float]]] | None = None
 classifier_name = ""
+
+_enhance_on = os.environ.get("PIPELINE_ENHANCE", "off").lower() in ("on", "1", "true")
+last_enhancement: dict = {}
+
+
+def set_enhancement(on: bool = True) -> None:
+    """Turn the frame check and enhancement (preprocess.enhance) on or off."""
+    global _enhance_on
+    _enhance_on = bool(on)
 
 
 def set_classifier(mode: str = "auto") -> None:
@@ -69,6 +82,10 @@ def _load_classifier() -> None:
 
 def run_pipeline(frame: np.ndarray) -> list[Detection]:
     """detect, crop, classify. Returns detections above both thresholds."""
+    global last_enhancement
+    if _enhance_on:
+        from preprocess.enhance import enhance_frame
+        frame, last_enhancement = enhance_frame(np.asarray(frame))
     boxes = detect(frame)
     if not boxes:
         return []
@@ -133,6 +150,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=Path("report/figures/m2_pipeline_check.png"),
                         help="annotated output (default: report/figures/m2_pipeline_check.png)")
     parser.add_argument("--seed", type=int, default=42, help="random seed (default: 42)")
+    parser.add_argument("--enhance", action="store_true",
+                        help="check the frame first and enhance it if it is too dark or flat")
     args = parser.parse_args(argv)
 
     import random
@@ -141,6 +160,7 @@ def main(argv: list[str] | None = None) -> None:
     import cv2
 
     set_classifier(args.classifier)
+    set_enhancement(args.enhance or _enhance_on)
     frame = _read_rgb(args.image)
     h, w = frame.shape[:2]
 
@@ -151,6 +171,9 @@ def main(argv: list[str] | None = None) -> None:
     detections = run_pipeline(frame)
     names = class_names()
     gt = _ground_truth(args.image, w, h)
+    if _enhance_on:
+        print(f"Frame check: {last_enhancement.get('applied') or 'frame is fine, untouched'} "
+              f"(exposure {last_enhancement.get('exposure')}, contrast {last_enhancement.get('contrast')})")
     print(f"\n{args.image}: {w}x{h}, classifier = {classifier_name}")
     print(f"detect(): {len(boxes)} boxes with score >= threshold; "
           f"run_pipeline(): {len(detections)} detections; ground truth: {len(gt)} signs")
