@@ -74,7 +74,10 @@ def make_optimizer(name: str, params, lr: float, weight_decay: float | None):
         return torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay if weight_decay is not None else 1e-2)
     if name == "rmsprop":
         return torch.optim.RMSprop(params, lr=lr, weight_decay=weight_decay if weight_decay is not None else 1e-4)
-    raise ValueError(f"unknown optimizer '{name}' (adam, adamw, rmsprop)")
+    if name == "sgd":
+        return torch.optim.SGD(params, lr=lr, momentum=0.9, nesterov=True,
+                               weight_decay=weight_decay if weight_decay is not None else 1e-4)
+    raise ValueError(f"unknown optimizer '{name}' (adam, adamw, rmsprop, sgd)")
 
 
 def run_epoch(model, loader, criterion, device, optimizer=None, scaler=None, use_amp=False):
@@ -123,7 +126,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Train the GTSRB classifier.")
     p.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     p.add_argument("--model", default="smallcnn", choices=["smallcnn", "resnet18"])
-    p.add_argument("--optimizer", default="adamw", choices=["adam", "adamw", "rmsprop"])
+    p.add_argument("--optimizer", default="adamw", choices=["adam", "adamw", "rmsprop", "sgd"])
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--batch-size", type=int, default=128)
@@ -134,6 +137,7 @@ def main() -> None:
     p.add_argument("--weighted-loss", action="store_true", help="weight classes by inverse frequency")
     p.add_argument("--no-augment", action="store_true")
     p.add_argument("--aug-strength", type=float, default=1.0, help="scale of the augmentation, 0 = none, 1 = full")
+    p.add_argument("--no-pretrained", action="store_true", help="resnet18 only: start from random weights, not ImageNet")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--workers", type=int, default=0)
     p.add_argument("--limit-per-class", type=int, default=0, help="debug: use only N images per class")
@@ -167,7 +171,7 @@ def main() -> None:
     val_loader = DataLoader(val_ds, 512, num_workers=args.workers, pin_memory=use_amp)
 
     # model, loss, optimizer, schedule
-    model = build_model(args.model, dropout=args.dropout).to(device)
+    model = build_model(args.model, dropout=args.dropout, pretrained=not args.no_pretrained).to(device)
     weight = None
     if args.weighted_loss:
         counts = np.bincount(y_train, minlength=NUM_CLASSES).clip(min=1)

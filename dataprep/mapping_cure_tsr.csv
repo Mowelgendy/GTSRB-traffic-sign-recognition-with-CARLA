@@ -1,0 +1,15 @@
+cure_code,cure_name,gtsrb_id,role,confidence,note
+01,speed_limit,,detector_only,n/a,value not in file name so no single GTSRB id; excluded from classifier accuracy (like speed limits 40 and 90)
+02,goods_vehicles,16,mapped,medium,truck pictogram; GTSRB 15 No vehicles is the only other candidate
+03,no_overtaking,9,mapped,high,two cars; no Real_Test images exist for this sign
+04,no_stopping,,excluded,n/a,no GTSRB class
+05,no_parking,,excluded,n/a,no GTSRB class
+06,stop,14,mapped,high,
+07,bicycle,,excluded,n/a,ambiguous; revisit only if new classes are added
+08,hump,22,mapped,medium,bump in a triangle; GTSRB 22 Bumpy road
+09,no_left,,excluded,n/a,no GTSRB class
+10,no_right,,excluded,n/a,no GTSRB class
+11,priority_to,,excluded,n/a,ambiguous; revisit only if new classes are added
+12,no_entry,17,mapped,high,
+13,yield,13,mapped,high,
+14,parking,,excluded,n/a,no GTSRB class
