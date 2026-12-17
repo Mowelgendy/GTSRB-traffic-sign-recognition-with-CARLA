@@ -1,0 +1,53 @@
+{
+  "source": "cure_unreal",
+  "split": "test",
+  "weights": "classifier\\runs\\ft_aug_only\\best.pt",
+  "images": 40579,
+  "base_images": 3689,
+  "accuracy_all": 0.6196308435397619,
+  "accuracy_no_challenge": 0.8099756031444836,
+  "mean_conf_correct": 0.488680035035288,
+  "mean_conf_wrong": 0.18010037076953048,
+  "top_confusions": [
+    {
+      "true": "Vehicles over 3.5 tons prohibited",
+      "pred": "No passing",
+      "count": 2320
+    },
+    {
+      "true": "Stop",
+      "pred": "General caution",
+      "count": 1254
+    },
+    {
+      "true": "Stop",
+      "pred": "Yield",
+      "count": 1119
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "General caution",
+      "count": 1085
+    },
+    {
+      "true": "Stop",
+      "pred": "No entry",
+      "count": 1045
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "No vehicles",
+      "count": 758
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "Traffic signals",
+      "count": 685
+    },
+    {
+      "true": "Stop",
+      "pred": "Speed limit 30",
+      "count": 428
+    }
+  ]
+}

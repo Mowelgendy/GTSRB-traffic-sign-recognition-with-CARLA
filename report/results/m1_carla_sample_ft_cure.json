@@ -1,0 +1,139 @@
+{
+  "crops": 136,
+  "accuracy": 0.5955882352941176,
+  "by_class_id_shape": [
+    {
+      "class_id": 1,
+      "shape": "round",
+      "n": 63,
+      "accuracy": 1.0,
+      "mean_conf": 0.8675,
+      "coverage": 1.0
+    },
+    {
+      "class_id": 3,
+      "shape": "rectangle",
+      "n": 18,
+      "accuracy": 0.0,
+      "mean_conf": 0.1802,
+      "coverage": 0.0
+    },
+    {
+      "class_id": 3,
+      "shape": "round",
+      "n": 42,
+      "accuracy": 0.119,
+      "mean_conf": 0.2665,
+      "coverage": 0.0
+    },
+    {
+      "class_id": 14,
+      "shape": "octagon",
+      "n": 13,
+      "accuracy": 1.0,
+      "mean_conf": 0.8939,
+      "coverage": 1.0
+    }
+  ],
+  "by_shape": [
+    {
+      "shape": "octagon",
+      "n": 13,
+      "accuracy": 1.0,
+      "mean_conf": 0.8939,
+      "coverage": 1.0
+    },
+    {
+      "shape": "rectangle",
+      "n": 18,
+      "accuracy": 0.0,
+      "mean_conf": 0.1802,
+      "coverage": 0.0
+    },
+    {
+      "shape": "round",
+      "n": 105,
+      "accuracy": 0.6476,
+      "mean_conf": 0.6271,
+      "coverage": 0.6
+    }
+  ],
+  "by_split": [
+    {
+      "split": "test",
+      "n": 28,
+      "accuracy": 0.6071,
+      "mean_conf": 0.6373,
+      "coverage": 0.6071
+    },
+    {
+      "split": "train",
+      "n": 78,
+      "accuracy": 0.5897,
+      "mean_conf": 0.5814,
+      "coverage": 0.5513
+    },
+    {
+      "split": "val",
+      "n": 30,
+      "accuracy": 0.6,
+      "mean_conf": 0.5839,
+      "coverage": 0.5333
+    }
+  ],
+  "by_dist_bin": [
+    {
+      "dist_bin": "<10 m",
+      "n": 19,
+      "accuracy": 0.4737,
+      "mean_conf": 0.5414,
+      "coverage": 0.4737
+    },
+    {
+      "dist_bin": "10-20 m",
+      "n": 58,
+      "accuracy": 0.5172,
+      "mean_conf": 0.584,
+      "coverage": 0.5172
+    },
+    {
+      "dist_bin": "20-30 m",
+      "n": 55,
+      "accuracy": 0.6909,
+      "mean_conf": 0.6031,
+      "coverage": 0.6
+    },
+    {
+      "dist_bin": ">30 m",
+      "n": 4,
+      "accuracy": 1.0,
+      "mean_conf": 0.8456,
+      "coverage": 1.0
+    }
+  ],
+  "by_size_bin": [
+    {
+      "size_bin": "12-24 px",
+      "n": 59,
+      "accuracy": 0.661,
+      "mean_conf": 0.5866,
+      "coverage": 0.5763
+    },
+    {
+      "size_bin": ">24 px",
+      "n": 77,
+      "accuracy": 0.5455,
+      "mean_conf": 0.5987,
+      "coverage": 0.5455
+    }
+  ],
+  "by_weather": [
+    {
+      "weather": "clear",
+      "n": 136,
+      "accuracy": 0.5956,
+      "mean_conf": 0.5935,
+      "coverage": 0.5588
+    }
+  ]
+}
