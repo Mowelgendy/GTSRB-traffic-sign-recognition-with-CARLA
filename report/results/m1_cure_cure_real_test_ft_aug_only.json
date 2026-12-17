@@ -1,0 +1,53 @@
+{
+  "source": "cure_real",
+  "split": "test",
+  "weights": "classifier\\runs\\ft_aug_only\\best.pt",
+  "images": 31293,
+  "base_images": 513,
+  "accuracy_all": 0.7118205349439172,
+  "accuracy_no_challenge": 0.8927875243664717,
+  "mean_conf_correct": 0.6075309975992148,
+  "mean_conf_wrong": 0.16123425050575205,
+  "top_confusions": [
+    {
+      "true": "Yield",
+      "pred": "Keep right",
+      "count": 1189
+    },
+    {
+      "true": "Vehicles over 3.5 tons prohibited",
+      "pred": "Keep right",
+      "count": 739
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "General caution",
+      "count": 613
+    },
+    {
+      "true": "Vehicles over 3.5 tons prohibited",
+      "pred": "Priority road",
+      "count": 534
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "Road work",
+      "count": 490
+    },
+    {
+      "true": "Vehicles over 3.5 tons prohibited",
+      "pred": "Yield",
+      "count": 314
+    },
+    {
+      "true": "Yield",
+      "pred": "General caution",
+      "count": 227
+    },
+    {
+      "true": "Vehicles over 3.5 tons prohibited",
+      "pred": "No passing",
+      "count": 221
+    }
+  ]
+}

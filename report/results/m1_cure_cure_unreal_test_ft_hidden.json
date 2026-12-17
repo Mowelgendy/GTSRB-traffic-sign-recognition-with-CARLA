@@ -1,0 +1,53 @@
+{
+  "source": "cure_unreal",
+  "split": "test",
+  "weights": "classifier\\runs\\ft_hidden\\best.pt",
+  "images": 40579,
+  "base_images": 3689,
+  "accuracy_all": 0.9621479090169792,
+  "accuracy_no_challenge": 0.9959338574139334,
+  "mean_conf_correct": 0.8368043063641025,
+  "mean_conf_wrong": 0.3228807790534726,
+  "top_confusions": [
+    {
+      "true": "Stop",
+      "pred": "Yield",
+      "count": 419
+    },
+    {
+      "true": "Stop",
+      "pred": "No entry",
+      "count": 221
+    },
+    {
+      "true": "No passing",
+      "pred": "Vehicles over 3.5 tons prohibited",
+      "count": 191
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "Yield",
+      "count": 106
+    },
+    {
+      "true": "Stop",
+      "pred": "Bumpy road",
+      "count": 92
+    },
+    {
+      "true": "Stop",
+      "pred": "Vehicles over 3.5 tons prohibited",
+      "count": 65
+    },
+    {
+      "true": "No entry",
+      "pred": "Yield",
+      "count": 56
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "Stop",
+      "count": 55
+    }
+  ]
+}

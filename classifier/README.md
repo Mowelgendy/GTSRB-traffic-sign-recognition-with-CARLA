@@ -124,3 +124,7 @@ Shared Drive folder: https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451
 File: `Classifier/best.pt` inside that folder (run `opt_adam`: Adam, lr 1e-3, augmentation 0.5, 99.73% validation accuracy, about 3.2 MB).
 
 The same Drive folder also has `Detector/` (Member 2) and `Carla data/` (Member 3).
+
+## Extra: CURE-TSR and fine-tuning
+
+Scripts and results are described in [`dataprep/README.md`](../dataprep/README.md). Short version: fine-tuning on CURE-TSR (`classifier/finetune.py`) raises accuracy under blur, rain and darkness on the CURE test sets from 70 % to 93 % (Real) and from 61 % to 99 % (Unreal), but it does not fix CARLA's speed limits. The official model is still `opt_adam`.

@@ -1,0 +1,53 @@
+{
+  "source": "cure_unreal",
+  "split": "test",
+  "weights": "classifier\\runs\\ft_cure_plain\\best.pt",
+  "images": 40579,
+  "base_images": 3689,
+  "accuracy_all": 0.988171221567806,
+  "accuracy_no_challenge": 0.9953917050691244,
+  "mean_conf_correct": 0.8967184871390572,
+  "mean_conf_wrong": 0.4940013711961607,
+  "top_confusions": [
+    {
+      "true": "Stop",
+      "pred": "No entry",
+      "count": 176
+    },
+    {
+      "true": "Vehicles over 3.5 tons prohibited",
+      "pred": "No passing",
+      "count": 163
+    },
+    {
+      "true": "No passing",
+      "pred": "Vehicles over 3.5 tons prohibited",
+      "count": 34
+    },
+    {
+      "true": "No entry",
+      "pred": "Stop",
+      "count": 33
+    },
+    {
+      "true": "Stop",
+      "pred": "Bumpy road",
+      "count": 23
+    },
+    {
+      "true": "Bumpy road",
+      "pred": "Stop",
+      "count": 10
+    },
+    {
+      "true": "Stop",
+      "pred": "Yield",
+      "count": 9
+    },
+    {
+      "true": "Yield",
+      "pred": "No passing",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+class_id,sign_name,images,bases,accuracy,accuracy_no_challenge,class_name
+9,no_overtaking,4807,437,0.8053,0.8879,No passing
+13,yield,6699,609,0.9481,0.9984,Yield
+14,stop,12430,1130,0.5759,0.9088,Stop
+16,goods_vehicles,6149,559,0.2688,0.4472,Vehicles over 3.5 tons prohibited
+17,no_entry,2585,235,0.7741,0.9787,No entry
+22,hump,7909,719,0.4604,0.7274,Bumpy road
