@@ -14,6 +14,7 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `pipeline.py` | M2-03 | `run_pipeline(frame)`: detect, crop with 10% margin, classify, keep confidence >= 0.50. Also a check command for one image. |
 | `train_colab.ipynb` | M2-02 | The same training on a free Colab GPU, for machines without an NVIDIA GPU. |
 | `experiments.py` | M2-04 | Six detector runs (image size, model size, augmentation), one table and one figure. Resumable. |
+| `evaluate.py` | M2-05 | PR curve and confusion at the threshold, recall by box size and sign class, threshold sweep, 12 failure cases, CARLA zero-shot. |
 | `experiments_colab.ipynb` | M2-04 | Runs `experiments.py` on Colab and keeps the results on Google Drive. |
 
 ## Data setup
@@ -134,6 +135,67 @@ All numbers are on GTSDB val, which ultralytics also uses to pick the best epoch
 Recall comes first, because the classifier can reject a false box but a missed sign is lost. Its recall (0.933) is tied with the no-mosaic run (0.939; the gap is 2 signs, well inside the noise) and clearly above the baseline sizes. On everything else it is the best run: highest precision (0.956), mAP50 (0.975) and mAP50-95 (0.845). The stronger brightness, saturation and scale changes should also help most on CARLA, whose lighting and rendering differ from GTSDB. It keeps the small, fast network: about 4 frames per second on a 2-thread CPU and well over real time on any GPU. If a CPU-only live demo is too slow, run it with `n960` weights as a fallback and say so in the report.
 
 `detect()` reads the image size from the weights, so it runs the new model at 1280 without code changes.
+
+## Evaluation (M2-05)
+
+```
+python -m detector.evaluate --weights detector/weights/best.pt    # a few minutes on a CPU
+python -m detector.evaluate --reuse                               # redraw from saved predictions
+```
+
+Final detector (`n1280_strongaug`) on GTSDB val (300 images, 361 signs), boxes matched at IoU >= 0.5, classes from the corrected ids in `boxes_gtsrb.csv`. Results: `report/results/detector_eval*.csv`. Figures: `report/figures/m2_eval_pr_curve.png`, `m2_eval_recall_size_class.png`, `m2_eval_failures.png`.
+
+**At the shared threshold 0.40:** TP 266, FP 2, FN 95, so precision 0.993 and recall 0.737. AP50 = 0.973 (own 101-point computation; ultralytics gives 0.975).
+
+**The threshold is the main problem, not the detector.** 92 of the 95 missed signs were found, only with a score below 0.40. This model gives lower scores than the M2-02 baseline (the median score of a correct box is 0.59), so 0.40 throws most of its recall away:
+
+| Threshold | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| 0.05 | 344 | 34 | 17 | 0.910 | 0.953 | 0.931 |
+| **0.10** | 341 | 22 | 20 | 0.939 | **0.945** | **0.942** |
+| 0.15 | 331 | 16 | 30 | 0.954 | 0.917 | 0.935 |
+| 0.25 | 315 | 7 | 46 | 0.978 | 0.873 | 0.922 |
+| 0.40 (current) | 266 | 2 | 95 | 0.993 | 0.737 | 0.846 |
+
+**Recommendation: lower `DETECTION_THRESHOLD` in `common/interface.py` from 0.40 to 0.10.** It has the best F1 and recall 0.945. Recall matters most, and the classifier's own 0.50 threshold can still reject false boxes. `common/` is shared, so the change is proposed to the team lead instead of made here; the end-to-end evaluation should confirm it.
+
+**Recall by box size and class.** At 0.40, recall is 0.63 for small signs (under 32 px, 72/115), 0.76 for medium (144/189) and 0.88 for large (50/57). By class it is uneven: Yield 0.48 (15/31), Stop 0.60 (6/10), speed limit 120 0.30 (3/10) and 70 0.68 (25/37), but 30, 50 and 60 are at 0.86 to 1.00. Almost all of this goes away at 0.10: small 107/115, medium 182/189, large 52/57, Yield 29/31, Stop 10/10, speed limit 120 10/10, speed limit 70 36/37.
+
+**The 12 failure cases** (`m2_eval_failures.png`; missed signs at 0.40, false boxes by score):
+
+| Case | What it is | Likely cause |
+|---|---|---|
+| M1 | End of no passing by trucks, 35 px, best score 0.01 | Very dark frame (shadow or underpass); the sign is barely visible even to a person. |
+| M2 | Traffic signals, 49 px, 0.10 | Upper sign of a stack, in front of bright, busy foliage; the 50 sign below it was found. |
+| M3 | General caution, 44 px, 0.11 | Upper sign of a stack, backlit against a grey sky, low contrast. |
+| M4 | Priority road, 49 px, 0.39 | Upper sign of a stack; found at 0.39, just under the threshold. |
+| M5 | Speed limit 120, 46 px, 0.13 | Upper sign of a stack, backlit; speed limit 120 is rare in the training set. |
+| M6 | No passing for trucks, 28 px, 0.33 | Small and dark against a dark background. |
+| F1 | Score 0.44 | A real blue round sign at the edge of the frame, cut off; not one of the 43 labelled classes. |
+| F2 | Score 0.41 | A yellow direction sign: sign-like, not one of the 43 classes. |
+| F3 | Score 0.36 | Sun glare: a bright round blob in a tree. A true false alarm. |
+| F4 | Score 0.35 | A blue square sign (pedestrian area or parking): a real sign, not in the 43 classes. |
+| F5 | Score 0.34 | A red and white curve chevron: sign-like, not in the 43 classes. |
+| F6 | Score 0.32 | A "no stopping" sign (red cross on blue): a real sign, not in the 43 classes. |
+
+**Where the final detector fails (summary)**
+1. Most misses are confident enough to find but score below 0.40: 92 of 95 missed signs have a box with IoU >= 0.5 and a lower score.
+2. Lowering the threshold to 0.10 raises recall from 0.737 to 0.945 and lowers precision only from 0.993 to 0.939.
+3. Small signs are the hardest: recall 0.63 under 32 px against 0.88 over 64 px at 0.40, and 0.93 against 0.91 at 0.10.
+4. The upper sign of a stacked pair is missed more often (4 of the 6 sampled misses); the lower sign is usually found.
+5. Low contrast hurts: dark frames, backlit signs and bright foliage behind the sign.
+6. Yield, Stop and speed limit 120 have the lowest recall at 0.40 (0.48, 0.60, 0.30); at 0.10 they reach 0.94, 1.00, 1.00.
+7. Five of the six top false boxes are real traffic signs outside the 43 GTSRB classes (blue signs, chevrons, no stopping); only one (sun glare) has no sign at all.
+8. So false boxes reach the classifier as real but unknown signs, and its 0.50 confidence threshold has to reject them; the end-to-end evaluation must check how often it does not.
+
+**CARLA sample, zero-shot (the "before" for M2-07).** Same weights, never trained on CARLA, ultralytics validation (precision and recall at the confidence with the best F1, not at 0.40):
+
+| Split | Precision | Recall | mAP50 | mAP50-95 | Reference in issue M2-05 |
+|---|---|---|---|---|---|
+| CARLA train (120 frames, 113 signs) | 0.975 | 0.823 | 0.847 | 0.625 | mAP50 0.862, recall 0.823 |
+| CARLA val (40 frames, 39 signs) | 0.991 | 0.744 | 0.775 | 0.528 | mAP50 0.798, recall 0.716 |
+
+The reference numbers were measured earlier, most likely with the 960 baseline. The final detector is within 0.02 mAP50 of them, with recall the same or higher. It is already precise on CARLA (0.98 to 0.99) but misses about a quarter of the signs on CARLA val, against 6% on GTSDB at 0.10. That gap is what fine-tuning on CARLA (M2-07) should close. The CARLA test split was not used.
 
 ## Weights
 
