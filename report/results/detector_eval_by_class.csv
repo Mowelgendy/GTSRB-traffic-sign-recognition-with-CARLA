@@ -1,0 +1,40 @@
+gtsrb_id,name,n,found,recall
+-1,unknown (broken label),1,1,1.0
+1,Speed limit 30,31,28,0.9032
+2,Speed limit 50,22,19,0.8636
+3,Speed limit 60,10,10,1.0
+4,Speed limit 70,37,25,0.6757
+5,Speed limit 80,16,13,0.8125
+6,End of speed limit 80,2,1,0.5
+7,Speed limit 100,3,2,0.6667
+8,Speed limit 120,10,3,0.3
+9,No passing,9,9,1.0
+10,No passing for vehicles over 3.5 tons,17,8,0.4706
+11,Right-of-way at next intersection,11,11,1.0
+12,Priority road,31,28,0.9032
+13,Yield,31,15,0.4839
+14,Stop,10,6,0.6
+15,No vehicles,5,4,0.8
+16,Vehicles over 3.5 tons prohibited,1,1,1.0
+17,No entry,4,0,0.0
+18,General caution,11,7,0.6364
+22,Bumpy road,4,4,1.0
+23,Slippery road,7,7,1.0
+24,Road narrows on the right,3,3,1.0
+25,Road work,10,7,0.7
+26,Traffic signals,7,4,0.5714
+28,Children crossing,5,3,0.6
+29,Bicycles crossing,1,1,1.0
+30,Beware of ice or snow,2,2,1.0
+31,Wild animals crossing,1,1,1.0
+32,End of all speed and passing limits,5,3,0.6
+33,Turn right ahead,3,3,1.0
+34,Turn left ahead,3,1,0.3333
+35,Ahead only,5,4,0.8
+36,Go straight or right,1,1,1.0
+37,Go straight or left,1,1,1.0
+38,Keep right,31,26,0.8387
+39,Keep left,2,1,0.5
+40,Roundabout mandatory,3,1,0.3333
+41,End of no passing,1,0,0.0
+42,End of no passing by vehicles over 3.5 tons,4,2,0.5

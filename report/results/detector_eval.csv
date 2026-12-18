@@ -1,0 +1,34 @@
+experiment,train_set,test_set,metric,value,notes
+m2-05_eval_best,gtsdb_train,gtsdb_val,AP50_own,0.9732,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4; 101-point AP"
+m2-05_eval_best,gtsdb_train,gtsdb_val,precision@0.4,0.9925,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4"
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4,0.7368,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4"
+m2-05_eval_best,gtsdb_train,gtsdb_val,f1@0.4,0.8458,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4"
+m2-05_eval_best,gtsdb_train,gtsdb_val,tp@0.4,266,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4"
+m2-05_eval_best,gtsdb_train,gtsdb_val,fp@0.4,2,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4"
+m2-05_eval_best,gtsdb_train,gtsdb_val,fn@0.4,95,"weights detector/weights/best.pt, imgsz 1280, IoU 0.5, threshold 0.4"
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 small (<32 px),0.6261,72/115 signs; size = sqrt(w*h)
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 medium (32-64 px),0.7619,144/189 signs; size = sqrt(w*h)
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 large (>64 px),0.8772,50/57 signs; size = sqrt(w*h)
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Yield,0.4839,15/31 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Stop,0.6,6/10 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 30,0.9032,28/31 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 50,0.8636,19/22 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 60,1.0,10/10 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 70,0.6757,25/37 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 80,0.8125,13/16 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 100,0.6667,2/3 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 Speed limit 120,0.3,3/10 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 all speed limits,0.7752,100/129 signs; corrected GTSRB ids
+m2-05_eval_best,gtsdb_train,gtsdb_val,recall@0.4 all other classes,0.7579,144/190 signs; corrected GTSRB ids
+m2-05_carla_reference,gtsdb_train,carla_train,mAP50,0.862,zero-shot reference numbers given in issue M2-05 (measured earlier)
+m2-05_carla_reference,gtsdb_train,carla_train,recall,0.823,zero-shot reference numbers given in issue M2-05 (measured earlier)
+m2-05_carla_reference,gtsdb_train,carla_val,mAP50,0.798,zero-shot reference numbers given in issue M2-05 (measured earlier)
+m2-05_carla_reference,gtsdb_train,carla_val,recall,0.716,zero-shot reference numbers given in issue M2-05 (measured earlier)
+m2-05_eval_best,gtsdb_train,carla_train,precision,0.9751,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_train,recall,0.823,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_train,mAP50,0.8472,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_train,mAP50-95,0.6245,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_val,precision,0.9906,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_val,recall,0.7436,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_val,mAP50,0.7753,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
+m2-05_eval_best,gtsdb_train,carla_val,mAP50-95,0.5278,"zero-shot (no CARLA training); weights detector/weights/best.pt, imgsz 1280"
