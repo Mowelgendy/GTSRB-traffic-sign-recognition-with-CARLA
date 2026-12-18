@@ -1,0 +1,183 @@
+{
+  "crops": 1317,
+  "accuracy": 0.5132877752467729,
+  "by_class_id_shape": [
+    {
+      "class_id": 1,
+      "shape": "rectangle",
+      "n": 256,
+      "accuracy": 0.3945,
+      "mean_conf": 0.1539,
+      "coverage": 0.0
+    },
+    {
+      "class_id": 1,
+      "shape": "round",
+      "n": 161,
+      "accuracy": 0.9503,
+      "mean_conf": 0.8016,
+      "coverage": 0.913
+    },
+    {
+      "class_id": 3,
+      "shape": "rectangle",
+      "n": 247,
+      "accuracy": 0.0,
+      "mean_conf": 0.1738,
+      "coverage": 0.004
+    },
+    {
+      "class_id": 3,
+      "shape": "round",
+      "n": 235,
+      "accuracy": 0.0213,
+      "mean_conf": 0.2431,
+      "coverage": 0.0
+    },
+    {
+      "class_id": 13,
+      "shape": "triangle",
+      "n": 153,
+      "accuracy": 0.9935,
+      "mean_conf": 0.8766,
+      "coverage": 0.9869
+    },
+    {
+      "class_id": 14,
+      "shape": "octagon",
+      "n": 265,
+      "accuracy": 1.0,
+      "mean_conf": 0.9061,
+      "coverage": 1.0
+    }
+  ],
+  "by_shape": [
+    {
+      "shape": "octagon",
+      "n": 265,
+      "accuracy": 1.0,
+      "mean_conf": 0.9061,
+      "coverage": 1.0
+    },
+    {
+      "shape": "rectangle",
+      "n": 503,
+      "accuracy": 0.2008,
+      "mean_conf": 0.1637,
+      "coverage": 0.002
+    },
+    {
+      "shape": "round",
+      "n": 396,
+      "accuracy": 0.399,
+      "mean_conf": 0.4702,
+      "coverage": 0.3712
+    },
+    {
+      "shape": "triangle",
+      "n": 153,
+      "accuracy": 0.9935,
+      "mean_conf": 0.8766,
+      "coverage": 0.9869
+    }
+  ],
+  "by_split": [
+    {
+      "split": "train",
+      "n": 1070,
+      "accuracy": 0.5009,
+      "mean_conf": 0.4746,
+      "coverage": 0.4112
+    },
+    {
+      "split": "val",
+      "n": 247,
+      "accuracy": 0.5668,
+      "mean_conf": 0.5464,
+      "coverage": 0.502
+    }
+  ],
+  "by_dist_bin": [
+    {
+      "dist_bin": "<10 m",
+      "n": 212,
+      "accuracy": 0.4245,
+      "mean_conf": 0.4539,
+      "coverage": 0.3915
+    },
+    {
+      "dist_bin": "10-20 m",
+      "n": 616,
+      "accuracy": 0.5341,
+      "mean_conf": 0.4838,
+      "coverage": 0.4075
+    },
+    {
+      "dist_bin": "20-30 m",
+      "n": 416,
+      "accuracy": 0.4808,
+      "mean_conf": 0.4713,
+      "coverage": 0.4207
+    },
+    {
+      "dist_bin": ">30 m",
+      "n": 73,
+      "accuracy": 0.7808,
+      "mean_conf": 0.7181,
+      "coverage": 0.7534
+    }
+  ],
+  "by_size_bin": [
+    {
+      "size_bin": "12-24 px",
+      "n": 517,
+      "accuracy": 0.4545,
+      "mean_conf": 0.4386,
+      "coverage": 0.3772
+    },
+    {
+      "size_bin": ">24 px",
+      "n": 800,
+      "accuracy": 0.5512,
+      "mean_conf": 0.52,
+      "coverage": 0.4612
+    }
+  ],
+  "by_weather": [
+    {
+      "weather": "clear",
+      "n": 269,
+      "accuracy": 0.4981,
+      "mean_conf": 0.4923,
+      "coverage": 0.4312
+    },
+    {
+      "weather": "cloudy",
+      "n": 265,
+      "accuracy": 0.5245,
+      "mean_conf": 0.4531,
+      "coverage": 0.3887
+    },
+    {
+      "weather": "dusk",
+      "n": 266,
+      "accuracy": 0.4925,
+      "mean_conf": 0.4732,
+      "coverage": 0.4173
+    },
+    {
+      "weather": "night",
+      "n": 251,
+      "accuracy": 0.5259,
+      "mean_conf": 0.5119,
+      "coverage": 0.4343
+    },
+    {
+      "weather": "rain",
+      "n": 266,
+      "accuracy": 0.5263,
+      "mean_conf": 0.5109,
+      "coverage": 0.4699
+    }
+  ]
+}

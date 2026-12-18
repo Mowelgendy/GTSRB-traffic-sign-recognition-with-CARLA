@@ -1,0 +1,153 @@
+{
+  "crops": 274,
+  "accuracy": 0.9197080291970803,
+  "by_class_id_shape": [
+    {
+      "class_id": 1,
+      "shape": "rectangle",
+      "n": 52,
+      "accuracy": 0.9808,
+      "mean_conf": 0.9081,
+      "coverage": 0.9808
+    },
+    {
+      "class_id": 2,
+      "shape": "rectangle",
+      "n": 71,
+      "accuracy": 0.7042,
+      "mean_conf": 0.3395,
+      "coverage": 0.0563
+    },
+    {
+      "class_id": 13,
+      "shape": "triangle",
+      "n": 78,
+      "accuracy": 1.0,
+      "mean_conf": 0.8976,
+      "coverage": 0.9872
+    },
+    {
+      "class_id": 14,
+      "shape": "octagon",
+      "n": 73,
+      "accuracy": 1.0,
+      "mean_conf": 0.9012,
+      "coverage": 1.0
+    }
+  ],
+  "by_shape": [
+    {
+      "shape": "octagon",
+      "n": 73,
+      "accuracy": 1.0,
+      "mean_conf": 0.9012,
+      "coverage": 1.0
+    },
+    {
+      "shape": "rectangle",
+      "n": 123,
+      "accuracy": 0.8211,
+      "mean_conf": 0.5799,
+      "coverage": 0.4472
+    },
+    {
+      "shape": "triangle",
+      "n": 78,
+      "accuracy": 1.0,
+      "mean_conf": 0.8976,
+      "coverage": 0.9872
+    }
+  ],
+  "by_split": [
+    {
+      "split": "test",
+      "n": 274,
+      "accuracy": 0.9197,
+      "mean_conf": 0.7559,
+      "coverage": 0.7482
+    }
+  ],
+  "by_dist_bin": [
+    {
+      "dist_bin": "<10 m",
+      "n": 60,
+      "accuracy": 0.95,
+      "mean_conf": 0.7779,
+      "coverage": 0.8
+    },
+    {
+      "dist_bin": "10-20 m",
+      "n": 138,
+      "accuracy": 0.9348,
+      "mean_conf": 0.7385,
+      "coverage": 0.7174
+    },
+    {
+      "dist_bin": "20-30 m",
+      "n": 68,
+      "accuracy": 0.8529,
+      "mean_conf": 0.7527,
+      "coverage": 0.7353
+    },
+    {
+      "dist_bin": ">30 m",
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_conf": 0.9191,
+      "coverage": 1.0
+    }
+  ],
+  "by_size_bin": [
+    {
+      "size_bin": "12-24 px",
+      "n": 81,
+      "accuracy": 0.8642,
+      "mean_conf": 0.7107,
+      "coverage": 0.6543
+    },
+    {
+      "size_bin": ">24 px",
+      "n": 193,
+      "accuracy": 0.943,
+      "mean_conf": 0.7749,
+      "coverage": 0.7876
+    }
+  ],
+  "by_weather": [
+    {
+      "weather": "clear",
+      "n": 54,
+      "accuracy": 0.8889,
+      "mean_conf": 0.7493,
+      "coverage": 0.7407
+    },
+    {
+      "weather": "cloudy",
+      "n": 57,
+      "accuracy": 0.9474,
+      "mean_conf": 0.7864,
+      "coverage": 0.807
+    },
+    {
+      "weather": "dusk",
+      "n": 54,
+      "accuracy": 0.9074,
+      "mean_conf": 0.7708,
+      "coverage": 0.7593
+    },
+    {
+      "weather": "night",
+      "n": 54,
+      "accuracy": 0.8889,
+      "mean_conf": 0.7171,
+      "coverage": 0.7037
+    },
+    {
+      "weather": "rain",
+      "n": 55,
+      "accuracy": 0.9636,
+      "mean_conf": 0.7544,
+      "coverage": 0.7273
+    }
+  ]
+}

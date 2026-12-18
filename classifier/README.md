@@ -121,10 +121,89 @@ Files: `report/results/m1_test.json`, `report/results/m1_per_class_test.csv`, `r
 
 Shared Drive folder: https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
 
-File: `Classifier/best.pt` inside that folder (run `opt_adam`: Adam, lr 1e-3, augmentation 0.5, 99.73% validation accuracy, about 3.2 MB).
+Files in `Classifier/`, both about 3.3 MB:
+
+| File | Model | Use |
+|---|---|---|
+| `best_carla.pt` | `ft_carla_cure_synth` (fine-tuned for CARLA, see below) | **Final classifier for the pipeline and the live demo.** Save it as `classifier/weights/best.pt`. |
+| `best.pt` | `opt_adam` (GTSRB only, 99.73% validation) | Reference for the GTSRB-only numbers (M1-06). Keep it as `classifier/weights/best_gtsrb.pt` if you want to compare. |
 
 The same Drive folder also has `Detector/` (Member 2) and `Carla data/` (Member 3).
 
-## Extra: CURE-TSR and fine-tuning
+## Extra: CURE-TSR, CARLA crops and the final classifier
 
-Scripts and results are described in [`dataprep/README.md`](../dataprep/README.md). Short version: fine-tuning on CURE-TSR (`classifier/finetune.py`) raises accuracy under blur, rain and darkness on the CURE test sets from 70 % to 93 % (Real) and from 61 % to 99 % (Unreal), but it does not fix CARLA's speed limits. The official model is still `opt_adam`.
+Scripts and CURE-TSR results are in [`dataprep/README.md`](../dataprep/README.md). This section is the result: the classifier that goes into the CARLA pipeline.
+
+### What was done
+
+`opt_adam` (99.73% on GTSRB) was fine-tuned, not retrained: Adam, learning rate 1e-4, batch 128, 10 epochs, label smoothing 0.1, augmentation 0.5, seed 42 (`classifier/finetune.py`). Training data of the final model:
+
+| Source | Images | Why |
+|---|---|---|
+| GTSRB train | 31,379 | keep what the model already knows |
+| CURE-TSR (Real and Unreal) | 12,333 | blur, rain, darkness (clean + 2 random challenge versions per base image) |
+| CARLA train crops (full dataset, Member 3) | 1,070 (repeated 3 times) | CARLA's own signs: round and rectangular speed limits, stop, yield |
+| Synthetic rectangular speed limit plates | 1,600 | CARLA has real rectangular plates only for 30 and 60; these show every number (20, 30, 50, 60, 70, 80, 100, 120) on the same plate style, so the number has to be read (`dataprep/synth_plates.py`, training only) |
+
+Rules: a checkpoint is saved only if GTSRB validation stays at or above 99%; the CARLA test split, the CURE test sets and the GTSRB test set are never read during training; the best epoch is chosen on validation only (epoch 10 here).
+
+### Why a fine-tune was needed
+
+On CARLA crops (train and val, 1,317 crops) the GTSRB-only model got 52%. Stop and yield were fine (100% and 99%), but round speed limit 60 was read as 50 and the white rectangular US plates (more than half of CARLA's speed limit crops) were wrong almost every time (rectangular 60: 0.4%). Detector and classifier cannot fix this on GTSRB data alone because GTSRB has no such plates.
+
+### Results
+
+**CARLA test split** (Town15, 274 crops, a town that is in no other split; it has only rectangular speed limits, no speed limit 60 and no round signs):
+
+| Class (crops) | `opt_adam` | `ft_cure_plain` (CURE only) | `ft_carla_cure` | **`ft_carla_cure_synth` (final)** |
+|---|---|---|---|---|
+| Stop (73) | 94.5% | 100% | 100% | **100%** |
+| Yield (78, indicative) | 98.7% | 100% | 100% | **100%** |
+| Speed limit 30, rectangle (52) | 34.6% | 61.5% | 100% | **98.1%** |
+| Speed limit 50, rectangle (71) | 1.4% | 9.9% | 0% | **70.4%** |
+| All (274) | 60.2% | 69.3% | 74.1% | **92.0%** |
+
+Without class 2 the final model gets 202 of 203 (99.5%), in every weather type.
+
+**New town, no test data used** (train on the CARLA crops of the other towns, validate on the held-out town; `finetune.py --carla-holdout`):
+
+| Held-out town (crops) | `opt_adam` before | CARLA only | CARLA + CURE | CARLA + CURE + plates |
+|---|---|---|---|---|
+| Town04: round 30, round 60, rectangular 60 (337) | 53.4% | 98.2% | 97.9% | 97.9% |
+| Town05: mixed speed limits, stop (381) | 43.6% | 99.7% | 99.7% | 99.7% |
+
+The normal CARLA validation split (247 crops) reaches 99.6%, but it shares towns with train, so the same sign plates appear in both; the held-out towns are the honest number.
+
+**GTSRB** (the model must not forget what it had):
+
+| Split | `opt_adam` | Final |
+|---|---|---|
+| Validation (7,830) | 99.73% (21 errors) | 99.63% (29 errors) |
+| Test (12,630) | 99.67% (42 errors) | 99.47% (67 errors) |
+| Wrong answers with confidence 0.50 or more (test) | 10 | 5 |
+
+The 25 extra test errors are concentrated in two small classes: End of no passing for heavy vehicles (0 to 13 errors, 90 images) and End of speed limit 80 (5 to 16 errors, 150 images). The extra data has none of these signs; this is the likely reason, but it was not tested. With the pipeline threshold of 0.50 the final model makes fewer confident mistakes (5 against 10).
+
+**CURE-TSR, validation split** (not the test sets, which were already scored five times): `opt_adam` 72.9% (Real) and 61.2% (Unreal); final 96.7% and 99.2%.
+
+Files: `report/results/ft_carla_cure_synth/` (GTSRB val and test evaluation, and `carla_eval/` with the CARLA crop evaluations of every model above) and `report/figures/ft_carla_cure_synth/`. Training runs and curves are in `classifier/runs/` (not committed).
+
+### Limits, stated openly
+
+- **Speed limit 50 is only partly solved.** The final model is right for 70% of the real rectangular 50s, but with low confidence (median 0.33 for the correct ones). With the pipeline threshold of 0.50 only 4 of 71 would be accepted. Class 2 exists in CARLA only in Town15 (10 physical signs, test split), so it has no real training examples; only the synthetic plates and GTSRB teach it.
+- **The test split was looked at once per candidate** (`opt_adam`, `ft_cure_plain`, `ft_carla_cure`, final) to compare them. The synthetic plates were added after the test showed that class 2 failed, so the class 2 result is not a fully blind number. The other classes were never tuned on the test crops.
+- **The CARLA test split covers only four classes** (30 rectangular, 50 rectangular, stop, yield). Round speed limits and speed limit 60 are checked on validation and on the held-out towns only.
+- **The GTSRB test set was used twice** (M1-06 for `opt_adam`, and once for the final model as a confirmation). The model was chosen on validation, CURE and CARLA data, not on those numbers.
+- **Sample sizes are small:** yield has 78 test crops (under 100, indicative) and CARLA validation has 247.
+- **Crops come from automatic labels** in a simulator; signs smaller than 16 px are not labelled, so very distant signs are not measured.
+
+### Reproduce
+
+```
+python -m dataprep.synth_plates --out ../datasets/synth/plates_seed42.npz
+python -m classifier.finetune --name ft_carla_cure_synth --carla ../datasets/carla_full --cure-raw ../datasets/CURE-TSR_raw --synth ../datasets/synth/plates_seed42.npz --p-blur 0 --p-small 0
+python -m classifier.evaluate --weights classifier/runs/ft_carla_cure_synth/best.pt --split test --final --results-dir report/results/ft_carla_cure_synth --figures-dir report/figures/ft_carla_cure_synth
+python -m dataprep.eval_carla --carla ../datasets/carla_full --weights classifier/runs/ft_carla_cure_synth/best.pt --tag final
+```
+
+The last command reads all splits; for the test split look at it only once, after the model is chosen. CARLA dataset reference: zip MD5 `DEC3873ED5AF939D6ADF80B94C4AA15F` (2,100 frames, 1,591 crops).
