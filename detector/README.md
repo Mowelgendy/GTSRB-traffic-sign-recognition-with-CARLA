@@ -15,6 +15,7 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `train_colab.ipynb` | M2-02 | The same training on a free Colab GPU, for machines without an NVIDIA GPU. |
 | `experiments.py` | M2-04 | Six detector runs (image size, model size, augmentation), one table and one figure. Resumable. |
 | `evaluate.py` | M2-05 | PR curve and confusion at the threshold, recall by box size and sign class, threshold sweep, 12 failure cases, CARLA zero-shot. |
+| `pipeline_eval.py` | M2-06 | End-to-end evaluation of detect, crop, classify on GTSDB: where signs are lost, threshold sweep, unknown signs, two classifiers, speed. |
 | `experiments_colab.ipynb` | M2-04 | Runs `experiments.py` on Colab and keeps the results on Google Drive. |
 
 ## Data setup
@@ -196,6 +197,83 @@ Final detector (`n1280_strongaug`) on GTSDB val (300 images, 361 signs), boxes m
 | CARLA val (40 frames, 39 signs) | 0.991 | 0.744 | 0.775 | 0.528 | mAP50 0.798, recall 0.716 |
 
 The reference numbers were measured earlier, most likely with the 960 baseline. The final detector is within 0.02 mAP50 of them, with recall the same or higher. It is already precise on CARLA (0.98 to 0.99) but misses about a quarter of the signs on CARLA val, against 6% on GTSDB at 0.10. That gap is what fine-tuning on CARLA (M2-07) should close. The CARLA test split was not used.
+
+## End-to-end pipeline evaluation (M2-06)
+
+```
+python -m detector.pipeline_eval                    # a few minutes on a CPU
+python -m detector.pipeline_eval --det-thresholds 0.10 0.15 0.25 0.40 --cls-thresholds 0.35 0.50 0.65
+python -m detector.pipeline_eval --reuse            # reuse saved detections and classifications
+```
+
+The whole pipeline, as `run_pipeline` runs it (same box conversion, `crop_with_margin` and `classify_batch`), on the GTSDB val images that contain signs: 235 images, 360 signs with a known class (the box with the broken label is left out). A sign counts as **correct** if a kept box matches it (IoU >= 0.5) and the classifier names the right class with confidence at or above its threshold. A **false alarm** is any pipeline output that is not a correct sign: a box on no sign, or a wrong class. The thresholds are arguments of the script; `common/interface.py` was not changed. Results: `report/results/m2_pipeline_eval*.csv`. Figures: `report/figures/m2_pipeline_eval.png`, `m2_pipeline_eval_falseboxes.png`.
+
+**Classifier weights used** (from the shared Drive folder `Classifier/`, downloaded on 18 December 2026):
+
+| Local file | Drive file | Size |
+|---|---|---|
+| `classifier/weights/best.pt` | `best_carla.pt` (run `ft_carla_cure_synth`, final classifier) | 3,308,629 bytes |
+| `classifier/weights/best_gtsrb.pt` | `best.pt` (run `opt_adam`, GTSRB only) | 3,308,309 bytes |
+
+**Main table: current defaults (detection 0.40, classification 0.50), final classifier**
+
+| Group | Signs | Correct | End-to-end | Missed by detector | Rejected by classifier | Wrong class |
+|---|---|---|---|---|---|---|
+| Stop | 10 | 6 | 0.600 | 4 | 0 | 0 |
+| Yield | 31 | 15 | 0.484 | 16 | 0 | 0 |
+| Speed limit 30 | 31 | 28 | 0.903 | 3 | 0 | 0 |
+| Speed limit 50 | 22 | 19 | 0.864 | 3 | 0 | 0 |
+| Speed limit 60 | 10 | 9 | 0.900 | 0 | 0 | 1 |
+| Speed limit 70 | 37 | 25 | 0.676 | 12 | 0 | 0 |
+| Speed limit 80 | 16 | 13 | 0.812 | 3 | 0 | 0 |
+| Speed limit 100 | 3 | 2 | 0.667 | 1 | 0 | 0 |
+| Speed limit 120 | 10 | 3 | 0.300 | 7 | 0 | 0 |
+| All other classes | 190 | 141 | 0.742 | 46 | 3 | 0 |
+| **All signs** | **360** | **261** | **0.725** | **95** | **3** | **1** |
+
+At the defaults, 95 of the 99 lost signs are lost at the detector and only 4 at the classifier. The classifier is not the bottleneck on GTSDB.
+
+**Threshold sweep, final classifier** (end-to-end rate / false alarms per image; 235 images):
+
+| Detection \ classification | 0.35 | 0.50 | 0.65 |
+|---|---|---|---|
+| 0.10 | 0.936 / 0.026 | **0.931 / 0.013** | 0.922 / 0.013 |
+| 0.15 | 0.908 / 0.021 | 0.903 / 0.013 | 0.894 / 0.013 |
+| 0.25 | 0.864 / 0.017 | 0.858 / 0.013 | 0.853 / 0.013 |
+| 0.40 | 0.728 / 0.013 | 0.725 / 0.013 | 0.722 / 0.013 |
+
+With classification 0.50, lowering the detection threshold from 0.40 to 0.10 raises the end-to-end rate from 0.725 to **0.931** (335 of 360 signs) and **does not add a single false alarm**: there are 3 in total on 235 images at every detection threshold (1 unknown sign and 2 wrong classes on real signs). With 0.10 / 0.50, Stop, speed limit 30, 100 and 120 are all 100%, Yield 0.935, and all speed limits 0.969.
+
+**Unknown signs (question from Member 1).** These are false boxes: a detection that matches no ground-truth sign. The classifier rejects almost all of them:
+
+| Detection threshold | False boxes | Confidence >= 0.50 | Per image |
+|---|---|---|---|
+| 0.10 | 19 | 1 | 0.004 |
+| 0.15 | 13 | 1 | 0.004 |
+| 0.25 | 6 | 1 | 0.004 |
+| 0.40 | 2 | 1 | 0.004 |
+
+The same for both classifiers. The only false box that gets through is a yellow direction arrow in 00654, which the classifier calls "Priority road" with 0.68 (the GTSRB priority road sign is a yellow diamond). The other 11 of the 12 most confident false boxes stay below 0.44 (`m2_pipeline_eval_falseboxes.png`). They are:
+- real signs outside the 43 classes: blue cycle path, pedestrian crossing, no stopping, chevron, bus stop
+- the back of a sign
+- sun glare
+- a bright patch of sky
+- a house gable
+
+**Two classifiers.** On GTSDB, the final classifier (`best_carla.pt`) and the GTSRB-only one (`best_gtsrb.pt`) are within 0.3 points of each other everywhere: 0.931 against 0.928 end-to-end at 0.10 / 0.50, and 0.725 against 0.725 at the defaults. The CARLA fine-tuning did not cost anything on German photos.
+
+**Speed** (`report/results/m2_pipeline_eval_speed.csv`): on the laptop CPU (Intel i7-1355U, 12 threads, no GPU), median per image over 30 images:
+- detect: 219 ms
+- crop: 0.3 ms
+- classify: 9 ms
+- **total: 230 ms**, about 4.3 frames per second
+
+The detector at 1280 px is 95% of the time. No GPU was available for a GPU measurement.
+
+**Threshold recommendation (for Member 1 to decide):**
+- **`DETECTION_THRESHOLD = 0.10`** (now 0.40): end-to-end rate 0.725 → 0.931 on GTSDB, with the same 0.013 false alarms per image.
+- **`CLASSIFICATION_THRESHOLD` stays 0.50.** 0.35 adds only 2 correct signs but doubles the false alarms (3 → 6). 0.65 loses 3 signs and removes no false alarm.
+- Caveat: GTSDB val also picked the detector's best epoch, so the detector numbers are slightly optimistic. The CARLA test split should confirm the choice.
 
 ## Weights
 
