@@ -26,6 +26,7 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `check_dataset.py` | Checks the dataset and draws the labels on some frames. No server needed. |
 | `collect_all.py` | Runs every planned drive of the full dataset (M3-04), one after another. |
 | `dataset_report.py` | Tables, figure and marking columns of the dataset report (M3-05). No server needed. |
+| `live_demo.py` | Live test: drives, runs the sign pipeline on every frame, shows and records it (M3-06). |
 
 ## Install
 
@@ -262,6 +263,34 @@ Both are planned for the next phase as a small separate supplementary set (opt-i
 
 - **Speed limit 40 against 90.** The current data has no crops of these signs and does not record which box is a 40, a 90 or an untyped plate, so they are reported only as one group.
 - **Signs under 12 px.** The current data has no labels under 16 px, so "too small" is 0.
+
+## Live test (M3-06)
+
+```powershell
+python -m carla_sim.live_demo                          # dummy models, Town15, clear, 60 simulated seconds
+python -m carla_sim.live_demo --weather night --seconds 30
+python -m carla_sim.live_demo --models real            # phase 3: the real detector and classifier
+python -m carla_sim.live_demo --help
+```
+
+The car drives on the traffic manager's autopilot through the test town, obeys traffic lights and shares the road with 20 other cars. Every camera frame (1280 x 720, as in the dataset) goes through `run_pipeline`; the boxes are drawn with the sign name and the confidence, shown in a window ("CARLA live demo", press q to stop) and written to a video. The simulation runs in synchronous mode at 20 steps per simulated second, so the video plays at real speed whatever the speed of the computer.
+
+- `--models dummy` (default) calls `common.dummies.run_pipeline`: one fixed box in the middle with a random class. It tests everything around the models.
+- `--models real` calls `detector.pipeline.run_pipeline` (Member 2) with the real classifier (Member 1). It needs `torch`, `ultralytics`, `detector/weights/best.pt` and `classifier/weights/best.pt` (Drive folders `Detector` and `Classifier`) and stops with a list of what is missing. Nothing in `common/` is changed.
+- Night uses the dataset setting: headlights, high beams and camera exposure +4.
+
+Outputs: `data/videos/live_<models>_<map>_<weather>_s<seed>.mp4` (not in git), `report/results/m3_live_<models>_<map>_<weather>_s<seed>.csv` (one row per frame: frame, simulated and wall time, number of detections, each class with its confidence, pipeline and loop milliseconds) and one row per run in `report/results/m3_live_fps.csv`.
+
+**Speed with the dummy models** (60 s run, 1,200 frames, this laptop: RTX 4060 Laptop GPU, Ryzen AI 9 HX 370, CARLA in Epic quality at 1280 x 720):
+
+| | Result |
+|---|---|
+| Pipeline (`run_pipeline` alone) | 0.1 ms per frame |
+| Whole loop (CARLA, pipeline, drawing, window, video) | **13.2 FPS** (target 10) |
+
+The target is met. With the dummies almost all of the time is CARLA rendering the frame, plus drawing and writing the video. The real detector (YOLO at 960 px) and classifier run on the same GPU as CARLA, so the loop will be slower in phase 3: it stays at 10 FPS or more only if the two models together take less than about 25 ms per frame. If not, the options are a lower CARLA quality (`-quality-level=Low`), no window (`--no-show`) or a smaller detector input.
+
+Test video (60 s, dummy models): `live_dummy_Town15_clear_s42.mp4` in the Drive folder `Carla data`. Link: https://drive.google.com/file/d/1GcsbRtEqH_3VxuKxQyr9m48KY0fncHll/view?usp=drive_link
 
 ## Planned for later
 
