@@ -13,6 +13,8 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `infer.py` | M2-03 | `detect(frame)`: YOLO boxes with score >= 0.40 as `Box` objects, best first. |
 | `pipeline.py` | M2-03 | `run_pipeline(frame)`: detect, crop with 10% margin, classify, keep confidence >= 0.50. Also a check command for one image. |
 | `train_colab.ipynb` | M2-02 | The same training on a free Colab GPU, for machines without an NVIDIA GPU. |
+| `experiments.py` | M2-04 | Six detector runs (image size, model size, augmentation), one table and one figure. Resumable. |
+| `experiments_colab.ipynb` | M2-04 | Runs `experiments.py` on Colab and keeps the results on Google Drive. |
 
 ## Data setup
 
@@ -100,9 +102,45 @@ Assumptions:
 - `run_pipeline` uses `classifier.infer` when `classifier/weights/best.pt` exists, otherwise `common.dummies` (override: `PIPELINE_CLASSIFIER=real|dummy` or `set_classifier()`).
 - Crops go to the classifier at full resolution with the 10% margin; the classifier resizes to 64 x 64 itself, after any enhancement (see `common/utils.py`).
 
+## Experiments (M2-04)
+
+```
+python -m detector.experiments              # all 6 runs on a GPU (about 2.5 h on a Colab T4)
+python -m detector.experiments --smoke      # 1 epoch on 10% of the data, checks the flow
+python -m detector.experiments --report-only
+```
+
+Same seed (42), same 50 epochs (no early stopping), same split and COCO-pretrained start for every run. Table: `report/results/detector_experiments.csv`. Figure: `report/figures/m2_detector_experiments.png`.
+
+| Setting | Model | imgsz | Augmentation | Precision | Recall | mAP50 | mAP50-95 | Train min (T4) | CPU ms / image |
+|---|---|---|---|---|---|---|---|---|---|
+| `n640` | YOLO11n | 640 | baseline | 0.895 | 0.854 | 0.921 | 0.730 | 12.8 | 65 |
+| `n960` | YOLO11n | 960 | baseline | 0.951 | 0.878 | 0.957 | 0.814 | 18.3 | 140 |
+| `n1280` | YOLO11n | 1280 | baseline | 0.921 | 0.909 | 0.956 | 0.824 | 27.5 | 288 |
+| `s1280` | YOLO11s | 1280 | baseline | 0.940 | 0.911 | 0.960 | 0.833 | 34.6 | 719 |
+| `n1280_nomosaic` | YOLO11n | 1280 | mosaic off | 0.918 | **0.939** | 0.972 | 0.827 | 24.9 | 244 |
+| **`n1280_strongaug`** | YOLO11n | 1280 | scale 0.9, HSV 0.03 / 0.9 / 0.6 | **0.956** | 0.933 | **0.975** | **0.845** | 27.1 | 235 |
+
+All numbers are on GTSDB val, which ultralytics also uses to pick the best epoch, so they are slightly optimistic. CPU time is the median of 30 single images (batch 1) on the Colab CPU (2 threads); a laptop CPU is faster but ranks the runs the same.
+
+**How much is noise.** `n960` here and the M2-02 baseline (`yolo11n_960`) have the same settings, yet recall is 0.878 against 0.903 (M2-02 cached images in RAM, which ultralytics warns is not deterministic). So differences in recall below about 0.02 to 0.03 (7 to 10 of 361 signs) should not be read as real. The CPU times of the three YOLO11n runs at 1280 (235 to 288 ms) differ for the same reason: same network, noisy shared CPU.
+
+**What matters**
+- **Image size matters most.** Recall rises from 0.854 (640) to 0.878 (960) to 0.909 (1280), and mAP50-95 from 0.730 to 0.824. GTSDB signs are small (median 38 px in a 1360 px frame) and shrink further at 640. The cost: CPU time roughly doubles with each step.
+- **A bigger model does not pay off.** YOLO11s at 1280 gains 0.002 recall and 0.009 mAP50-95 over YOLO11n, within the noise, and is about 2.5 times slower on the CPU (719 against 288 ms).
+- **Augmentation helps at 1280.** Turning mosaic off and stronger scale and colour augmentation both raise recall to about 0.93 to 0.94 and mAP50 to about 0.97.
+
+**Final choice: `n1280_strongaug` (YOLO11n, 1280 px, stronger scale and HSV augmentation).**
+Recall comes first, because the classifier can reject a false box but a missed sign is lost. Its recall (0.933) is tied with the no-mosaic run (0.939; the gap is 2 signs, well inside the noise) and clearly above the baseline sizes. On everything else it is the best run: highest precision (0.956), mAP50 (0.975) and mAP50-95 (0.845). The stronger brightness, saturation and scale changes should also help most on CARLA, whose lighting and rendering differ from GTSDB. It keeps the small, fast network: about 4 frames per second on a 2-thread CPU and well over real time on any GPU. If a CPU-only live demo is too slow, run it with `n960` weights as a fallback and say so in the report.
+
+`detect()` reads the image size from the weights, so it runs the new model at 1280 without code changes.
+
 ## Weights
 
-Not committed. Download `best.pt` and put it in `detector/weights/best.pt`.
+Not committed. Download the file and save it as `detector/weights/best.pt` (that is the name `detect()` loads).
 
-- `best.pt` (run `yolo11n_960`, mAP50 0.957 on GTSDB val, 5.5 MB): https://drive.google.com/file/d/1OWtL-6RAf_zCYB21L58x1eE_HiHa_Uet/view?usp=drive_link
-- Shared Drive folder `Detector/` (also has `m2_run.zip`, the full run folder with ultralytics' plots): https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
+- **Current detector: `best_n1280.pt` on the Drive** (run `n1280_strongaug` from M2-04, YOLO11n at 1280, recall 0.933 and mAP50 0.975 on GTSDB val): https://drive.google.com/file/d/1bZlh6mHKKEbvy3IZxlXcZVs-D3odIFdk/view?usp=drive_link
+- Previous baseline: `best.pt` on the Drive (run `yolo11n_960` from M2-02, mAP50 0.957). Kept for comparison: https://drive.google.com/file/d/1OWtL-6RAf_zCYB21L58x1eE_HiHa_Uet/view?usp=drive_link
+- Shared Drive folder `Detector/` (also has `m2_run.zip` and `m2_experiments.zip` with the run folders, curves and each run's weights): https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
+
+Note: on the Drive the new file is called `best_n1280.pt` and the old one is still `best.pt`, because files in the shared folder cannot be renamed from a member's account. Always use the link above for the current model.
