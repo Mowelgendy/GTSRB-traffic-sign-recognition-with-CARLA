@@ -1,0 +1,2 @@
+device,images,detect_ms,crop_ms,classify_ms,total_ms
+"CPU (Intel64 Family 6 Model 186 Stepping 3, GenuineIntel, 12 threads)",30,218.8,0.34,9.0,230.0

@@ -1,0 +1,9 @@
+classifier,det_threshold,false_boxes,conf_ge_0.50,share_ge_0.50,per_image_ge_0.50
+final (best.pt),0.1,19,1,0.0526,0.0043
+final (best.pt),0.15,13,1,0.0769,0.0043
+final (best.pt),0.25,6,1,0.1667,0.0043
+final (best.pt),0.4,2,1,0.5,0.0043
+old (best_gtsrb.pt),0.1,19,1,0.0526,0.0043
+old (best_gtsrb.pt),0.15,13,1,0.0769,0.0043
+old (best_gtsrb.pt),0.25,6,1,0.1667,0.0043
+old (best_gtsrb.pt),0.4,2,1,0.5,0.0043

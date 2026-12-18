@@ -1,0 +1,13 @@
+id,kind,image,x0,y0,x1,y1,gtsrb_class,size_px,score,max_iou,detail
+M1,missed,00863.jpg,1222,378,1257,414,42,35.5,0.008,,"End of no passing by vehicle, 35 px, best score 0.01"
+M2,missed,00671.jpg,839,348,892,394,26,49.4,0.101,,"Traffic signals, 49 px, best score 0.10"
+M3,missed,00615.jpg,375,531,421,574,18,44.5,0.11,,"General caution, 44 px, best score 0.11"
+M4,missed,00894.jpg,1085,478,1134,527,12,49.0,0.392,,"Priority road, 49 px, best score 0.39"
+M5,missed,00746.jpg,235,469,281,515,8,46.0,0.131,,"Speed limit 120, 46 px, best score 0.13"
+M6,missed,00741.jpg,972,555,1000,583,10,28.0,0.331,,"No passing for vehicles over, 28 px, best score 0.33"
+F1,false box,00866.jpg,1325,230,1360,306,,51.7,0.441,0.0,"score 0.44, 52 px, IoU w/ sign 0.00"
+F2,false box,00654.jpg,228,315,279,372,,53.3,0.409,0.0,"score 0.41, 53 px, IoU w/ sign 0.00"
+F3,false box,00651.jpg,125,54,214,141,,88.3,0.365,0.0,"score 0.36 (below thr.), 88 px, IoU w/ sign 0.00"
+F4,false box,00737.jpg,1041,534,1061,555,,20.0,0.345,0.0,"score 0.35 (below thr.), 20 px, IoU w/ sign 0.00"
+F5,false box,00692.jpg,392,539,436,584,,44.6,0.344,0.0,"score 0.34 (below thr.), 45 px, IoU w/ sign 0.00"
+F6,false box,00813.jpg,1024,232,1078,290,,56.1,0.325,0.0,"score 0.32 (below thr.), 56 px, IoU w/ sign 0.00"

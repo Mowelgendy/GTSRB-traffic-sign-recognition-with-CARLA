@@ -9,11 +9,13 @@ learning rate, so it learns blur, rain, darkness and CARLA-style signs without f
 Rules (same as the rest of the project):
   * only the train and val splits are used. The GTSRB test set, CURE *_Test and the CARLA test
     split are never read here. Use dataprep.eval_cure / dataprep.eval_carla for those.
+  * synthetic plates (--synth) are added to the training set only; validation sets are always real images.
   * a checkpoint is saved only if GTSRB validation stays >= --min-gtsrb, so a model that forgot
     GTSRB can never become best.pt.
   * the best epoch is chosen by the mean accuracy over the validation sources that have at least
     --min-val images (the tiny CARLA sample is reported but does not decide).
-Outputs: classifier/runs/<name>/best.pt, metrics.json, curves.png (best.pt is never copied to
+Outputs: classifier/runs/<name>/best.pt, metrics.json, curves.png (training loss + validation loss and
+accuracy for every validation source) (best.pt is never copied to
 classifier/weights/ by this script).
 """
 from __future__ import annotations
@@ -35,7 +37,7 @@ from torch.utils.data import ConcatDataset, DataLoader
 from classifier.augment import Augment
 from classifier.data import DEFAULT_ROOT, SPLIT_DIR, build_splits, load_splits
 from classifier.model import build_model, count_parameters
-from classifier.train import ArrayDataset, RUNS_DIR, load_arrays, make_optimizer, plot_curves, run_epoch
+from classifier.train import ArrayDataset, RUNS_DIR, load_arrays, make_optimizer, run_epoch
 from common.interface import CLASSIFIER_INPUT_SIZE
 
 SIZE = CLASSIFIER_INPUT_SIZE
@@ -119,6 +121,31 @@ def load_carla(root: Path, split: str, cache_dir: Path):
     return x, y
 
 
+def load_carla_town(root: Path, holdout: str, cache_dir: Path):
+    """Town-held-out CARLA crops. Train = every crop of the train and val splits that is NOT in the
+    held-out town; val = every crop of that town (train + val splits). The CARLA test split is never
+    read. Val then measures 'a new town with new physical signs', which the normal val split does not
+    (it shares towns, so the same sign plates appear in train and val)."""
+    idx = pd.read_csv(root / "crops_index.csv")
+    fr = pd.read_csv(root / "frames.csv")[["image", "map"]]
+    idx = idx.merge(fr, on="image", how="left")
+    idx["split"] = idx.image.str.split("/").str[1]
+    idx = idx[idx.split != "test"]  # the test split is never loaded
+    if idx["map"].isna().any():
+        raise SystemExit("some crops have no frame in frames.csv")
+    if holdout not in set(idx["map"]):
+        raise SystemExit(f"town {holdout} not found; towns: {sorted(set(idx['map']))}")
+    out = []
+    for name, d in (("train", idx[idx["map"] != holdout]), ("val", idx[idx["map"] == holdout])):
+        d = d.sort_values("crop_path").reset_index(drop=True)
+        paths = list(d.crop_path)
+        def loader(paths=paths, d=d):
+            x = np.stack([_resize(np.asarray(Image.open(root / p).convert("RGB"))) for p in paths])
+            return x, d.class_id.to_numpy(dtype=np.int64)
+        out += list(_cached(paths, str(root), loader, cache_dir, f"carla_hold{holdout}_{name}"))
+    return out
+
+
 def load_gtsrb(root: Path):
     if not (SPLIT_DIR / "train.csv").exists():
         build_splits(root)
@@ -127,10 +154,34 @@ def load_gtsrb(root: Path):
 
 
 @torch.no_grad()
-def eval_acc(model, x, y, device, use_amp):
+def eval_loss_acc(model, x, y, device, use_amp):
+    """(loss, accuracy) on one validation source. Plain cross-entropy (no label smoothing)."""
     loader = DataLoader(ArrayDataset(x, y), 512)
-    _, acc = run_epoch(model, loader, nn.CrossEntropyLoss(), device, use_amp=use_amp)
-    return acc
+    return run_epoch(model, loader, nn.CrossEntropyLoss(), device, use_amp=use_amp)
+
+
+def plot_sources(history, start, best_epoch, path: Path, title: str) -> None:
+    """Left: training loss + validation loss of every source. Right: validation accuracy of every source.
+    Epoch 0 = the model before fine-tuning. Training loss uses label smoothing, so it sits above the
+    validation losses; compare the shapes, not the heights."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    sources = list(start["acc"])
+    ep = [0] + [h["epoch"] for h in history]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.6))
+    a1.plot([h["epoch"] for h in history], [h["train_loss"] for h in history], "k--", marker="o",
+            label="train (label smoothing)")
+    for i, k in enumerate(sources):
+        c = f"C{i}"
+        a1.plot(ep, [start["loss"][k]] + [h["val_loss_by_source"][k] for h in history], marker="o", color=c, label=f"val {k}")
+        a2.plot(ep, [100 * start["acc"][k]] + [100 * h["val"][k] for h in history], marker="o", color=c, label=f"val {k}")
+    for ax, yl, t in ((a1, "loss", "Loss"), (a2, "accuracy %", "Validation accuracy")):
+        if best_epoch:
+            ax.axvline(best_epoch, color="gray", ls=":", label=f"best epoch ({best_epoch})")
+        ax.set_xlabel("epoch (0 = before fine-tuning)"); ax.set_ylabel(yl); ax.set_title(t); ax.grid(alpha=.25)
+        ax.legend(fontsize=8)
+    fig.suptitle(title); fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
 def main() -> None:
@@ -146,6 +197,11 @@ def main() -> None:
     p.add_argument("--cure-exclude", nargs="+", default=[], metavar="CHALLENGE",
                    help="challenge types to hide from training AND validation, e.g. Rain GaussianBlur LensBlur")
     p.add_argument("--carla", type=Path, default=None, help="carla folder with crops_index.csv (omit: no CARLA)")
+    p.add_argument("--carla-holdout", default=None, metavar="TOWN",
+                   help="hold out one CARLA town (e.g. Town04): train on the other towns, validate on this one")
+    p.add_argument("--synth", type=Path, default=None,
+                   help="synthetic plates .npz from dataprep.synth_plates (TRAINING only, never used for validation)")
+    p.add_argument("--synth-repeat", type=int, default=1, help="repeat the synthetic plates this many times")
     p.add_argument("--carla-repeat", type=int, default=3, help="repeat CARLA train crops this many times")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--lr", type=float, default=1e-4)
@@ -178,10 +234,18 @@ def main() -> None:
         for s in sorted(set(scv)):
             m = scv == s; val_sets[s] = (xcv[m], ycv[m])
     if a.carla:
-        xa, ya = load_carla(a.carla, "train", cache)
-        xav, yav = load_carla(a.carla, "val", cache)
+        if a.carla_holdout:
+            xa, ya, xav, yav = load_carla_town(a.carla, a.carla_holdout, cache)
+            print(f"CARLA held out: {a.carla_holdout}. train classes {np.bincount(ya, minlength=15)[[1,2,3,13,14]].tolist()} "
+                  f"val classes {np.bincount(yav, minlength=15)[[1,2,3,13,14]].tolist()} (order 1,2,3,13,14)")
+        else:
+            xa, ya = load_carla(a.carla, "train", cache)
+            xav, yav = load_carla(a.carla, "val", cache)
         train_sets += [(xa, ya)] * a.carla_repeat; counts["carla_train"] = len(xa)
         val_sets["carla"] = (xav, yav)
+    if a.synth:
+        zs = np.load(a.synth)
+        train_sets += [(zs["x"], zs["y"])] * a.synth_repeat; counts["synth_train"] = len(zs["y"])
     counts.update({f"val_{k}": len(v[1]) for k, v in val_sets.items()})
     print("sizes:", counts, flush=True)
 
@@ -200,44 +264,48 @@ def main() -> None:
     print(f"{ckpt['model_name']}: {count_parameters(model):,} parameters | train {len(train_ds)}")
 
     def val_all():
-        return {k: eval_acc(model, x, y, device, use_amp) for k, (x, y) in val_sets.items()}
+        """-> (accuracy per source, loss per source)"""
+        r = {k: eval_loss_acc(model, x, y, device, use_amp) for k, (x, y) in val_sets.items()}
+        return {k: v[1] for k, v in r.items()}, {k: v[0] for k, v in r.items()}
 
     def score(v):
         ks = [k for k in v if len(val_sets[k][1]) >= a.min_val]
         return float(np.mean([v[k] for k in ks]))
 
-    start_val = val_all()
-    print("before fine-tuning:", {k: round(v, 4) for k, v in start_val.items()}, f"score {score(start_val):.4f}", flush=True)
+    start_val, start_loss = val_all()
+    print("before fine-tuning: acc", {k: round(v, 4) for k, v in start_val.items()},
+          "loss", {k: round(v, 4) for k, v in start_loss.items()}, f"score {score(start_val):.4f}", flush=True)
     history, best, best_epoch, bad = [], -1.0, 0, 0
     t_start = time.time()
     for epoch in range(1, a.epochs + 1):
         t0 = time.time()
         tr_loss, tr_acc = run_epoch(model, loader, criterion, device, opt, scaler, use_amp)
-        v = val_all(); sc = score(v); lr = opt.param_groups[0]["lr"]; sched.step()
+        v, vl = val_all(); sc = score(v); lr = opt.param_groups[0]["lr"]; sched.step()
         eligible = v["gtsrb"] >= a.min_gtsrb
         improved = eligible and sc > best
-        history.append(dict(epoch=epoch, train_loss=tr_loss, train_acc=tr_acc, val=v, score=sc, lr=lr,
-                            eligible=eligible, seconds=time.time() - t0,
-                            val_loss=0.0, val_acc=sc))  # val_* keys feed plot_curves
+        history.append(dict(epoch=epoch, train_loss=tr_loss, train_acc=tr_acc, val=v, val_loss_by_source=vl,
+                            score=sc, lr=lr, eligible=eligible, seconds=time.time() - t0))
         if improved:
             best, best_epoch, bad = sc, epoch, 0
             torch.save({"model_name": ckpt["model_name"], "dropout": ckpt.get("dropout", 0.3),
-                        "state_dict": model.state_dict(), "epoch": epoch, "val_acc": sc, "val_loss": 0.0,
+                        "state_dict": model.state_dict(), "epoch": epoch, "val_acc": sc, "val_loss": float(np.mean([vl[k] for k in vl if len(val_sets[k][1]) >= a.min_val])),
                         "val_sources": v, "init": str(a.init)}, out_dir / "best.pt")
         else:
             bad += 1
         print(f"epoch {epoch:2d}/{a.epochs} | train loss {tr_loss:.4f} | val " +
-              " ".join(f"{k} {x:.4f}" for k, x in v.items()) + f" | score {sc:.4f}" +
+              " ".join(f"{k} {x:.4f}" for k, x in v.items()) + " | val loss " +
+              " ".join(f"{k} {x:.3f}" for k, x in vl.items()) + f" | score {sc:.4f}" +
               ("" if eligible else f" | GTSRB below {a.min_gtsrb}: not saved") + (" *best*" if improved else ""), flush=True)
         if bad >= a.patience:
             print(f"early stop: no improvement for {a.patience} epochs"); break
 
     result = dict(name=a.name, config={k: str(x) if isinstance(x, Path) else x for k, x in vars(a).items()},
-                  device=str(device), sizes=counts, before=start_val, best_epoch=best_epoch, best_score=best,
+                  device=str(device), sizes=counts, before=start_val, before_loss=start_loss, best_epoch=best_epoch, best_score=best,
                   saved=bool(best_epoch), train_seconds=time.time() - t_start, history=history)
     (out_dir / "metrics.json").write_text(json.dumps(result, indent=2))
     if history:
-        plot_curves(history, best_epoch, out_dir / "curves.png", f"{a.name} (fine-tune, Adam lr {a.lr})")
+        plot_sources(history, {"acc": start_val, "loss": start_loss}, best_epoch, out_dir / "curves.png",
+                     f"{a.name} (fine-tune, Adam lr {a.lr})")
     if not best_epoch:
         print("WARNING: no checkpoint saved (GTSRB validation never reached --min-gtsrb).")
     print(f"best score {best:.4f} at epoch {best_epoch} | saved in {out_dir}")

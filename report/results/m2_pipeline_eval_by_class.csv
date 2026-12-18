@@ -1,0 +1,97 @@
+classifier,det_threshold,cls_threshold,group,signs,found,correct,end_to_end_rate,missed_by_detector,rejected_by_classifier,wrong_class
+final (best.pt),0.1,0.5,Stop,10,10,10,1.0,0,0,0
+final (best.pt),0.1,0.5,Yield,31,29,29,0.9355,2,0,0
+final (best.pt),0.1,0.5,Speed limit 30,31,31,31,1.0,0,0,0
+final (best.pt),0.1,0.5,Speed limit 50,22,21,21,0.9545,1,0,0
+final (best.pt),0.1,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+final (best.pt),0.1,0.5,Speed limit 70,37,36,36,0.973,1,0,0
+final (best.pt),0.1,0.5,Speed limit 80,16,16,15,0.9375,0,1,0
+final (best.pt),0.1,0.5,Speed limit 100,3,3,3,1.0,0,0,0
+final (best.pt),0.1,0.5,Speed limit 120,10,10,10,1.0,0,0,0
+final (best.pt),0.1,0.5,all speed limits,129,127,125,0.969,2,1,1
+final (best.pt),0.1,0.5,all other classes,190,174,171,0.9,16,3,0
+final (best.pt),0.1,0.5,all signs,360,340,335,0.9306,20,4,1
+final (best.pt),0.15,0.5,Stop,10,10,10,1.0,0,0,0
+final (best.pt),0.15,0.5,Yield,31,27,27,0.871,4,0,0
+final (best.pt),0.15,0.5,Speed limit 30,31,31,31,1.0,0,0,0
+final (best.pt),0.15,0.5,Speed limit 50,22,20,20,0.9091,2,0,0
+final (best.pt),0.15,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+final (best.pt),0.15,0.5,Speed limit 70,37,36,36,0.973,1,0,0
+final (best.pt),0.15,0.5,Speed limit 80,16,16,15,0.9375,0,1,0
+final (best.pt),0.15,0.5,Speed limit 100,3,3,3,1.0,0,0,0
+final (best.pt),0.15,0.5,Speed limit 120,10,7,7,0.7,3,0,0
+final (best.pt),0.15,0.5,all speed limits,129,123,121,0.938,6,1,1
+final (best.pt),0.15,0.5,all other classes,190,170,167,0.8789,20,3,0
+final (best.pt),0.15,0.5,all signs,360,330,325,0.9028,30,4,1
+final (best.pt),0.25,0.5,Stop,10,7,7,0.7,3,0,0
+final (best.pt),0.25,0.5,Yield,31,25,25,0.8065,6,0,0
+final (best.pt),0.25,0.5,Speed limit 30,31,31,31,1.0,0,0,0
+final (best.pt),0.25,0.5,Speed limit 50,22,19,19,0.8636,3,0,0
+final (best.pt),0.25,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+final (best.pt),0.25,0.5,Speed limit 70,37,34,34,0.9189,3,0,0
+final (best.pt),0.25,0.5,Speed limit 80,16,16,15,0.9375,0,1,0
+final (best.pt),0.25,0.5,Speed limit 100,3,2,2,0.6667,1,0,0
+final (best.pt),0.25,0.5,Speed limit 120,10,5,5,0.5,5,0,0
+final (best.pt),0.25,0.5,all speed limits,129,117,115,0.8915,12,1,1
+final (best.pt),0.25,0.5,all other classes,190,165,162,0.8526,25,3,0
+final (best.pt),0.25,0.5,all signs,360,314,309,0.8583,46,4,1
+final (best.pt),0.4,0.5,Stop,10,6,6,0.6,4,0,0
+final (best.pt),0.4,0.5,Yield,31,15,15,0.4839,16,0,0
+final (best.pt),0.4,0.5,Speed limit 30,31,28,28,0.9032,3,0,0
+final (best.pt),0.4,0.5,Speed limit 50,22,19,19,0.8636,3,0,0
+final (best.pt),0.4,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+final (best.pt),0.4,0.5,Speed limit 70,37,25,25,0.6757,12,0,0
+final (best.pt),0.4,0.5,Speed limit 80,16,13,13,0.8125,3,0,0
+final (best.pt),0.4,0.5,Speed limit 100,3,2,2,0.6667,1,0,0
+final (best.pt),0.4,0.5,Speed limit 120,10,3,3,0.3,7,0,0
+final (best.pt),0.4,0.5,all speed limits,129,100,99,0.7674,29,0,1
+final (best.pt),0.4,0.5,all other classes,190,144,141,0.7421,46,3,0
+final (best.pt),0.4,0.5,all signs,360,265,261,0.725,95,3,1
+old (best_gtsrb.pt),0.1,0.5,Stop,10,10,10,1.0,0,0,0
+old (best_gtsrb.pt),0.1,0.5,Yield,31,29,29,0.9355,2,0,0
+old (best_gtsrb.pt),0.1,0.5,Speed limit 30,31,31,31,1.0,0,0,0
+old (best_gtsrb.pt),0.1,0.5,Speed limit 50,22,21,21,0.9545,1,0,0
+old (best_gtsrb.pt),0.1,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+old (best_gtsrb.pt),0.1,0.5,Speed limit 70,37,36,36,0.973,1,0,0
+old (best_gtsrb.pt),0.1,0.5,Speed limit 80,16,16,15,0.9375,0,1,0
+old (best_gtsrb.pt),0.1,0.5,Speed limit 100,3,3,3,1.0,0,0,0
+old (best_gtsrb.pt),0.1,0.5,Speed limit 120,10,10,10,1.0,0,0,0
+old (best_gtsrb.pt),0.1,0.5,all speed limits,129,127,125,0.969,2,1,1
+old (best_gtsrb.pt),0.1,0.5,all other classes,190,174,170,0.8947,16,4,0
+old (best_gtsrb.pt),0.1,0.5,all signs,360,340,334,0.9278,20,5,1
+old (best_gtsrb.pt),0.15,0.5,Stop,10,10,10,1.0,0,0,0
+old (best_gtsrb.pt),0.15,0.5,Yield,31,27,27,0.871,4,0,0
+old (best_gtsrb.pt),0.15,0.5,Speed limit 30,31,31,31,1.0,0,0,0
+old (best_gtsrb.pt),0.15,0.5,Speed limit 50,22,20,20,0.9091,2,0,0
+old (best_gtsrb.pt),0.15,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+old (best_gtsrb.pt),0.15,0.5,Speed limit 70,37,36,36,0.973,1,0,0
+old (best_gtsrb.pt),0.15,0.5,Speed limit 80,16,16,15,0.9375,0,1,0
+old (best_gtsrb.pt),0.15,0.5,Speed limit 100,3,3,3,1.0,0,0,0
+old (best_gtsrb.pt),0.15,0.5,Speed limit 120,10,7,7,0.7,3,0,0
+old (best_gtsrb.pt),0.15,0.5,all speed limits,129,123,121,0.938,6,1,1
+old (best_gtsrb.pt),0.15,0.5,all other classes,190,170,166,0.8737,20,4,0
+old (best_gtsrb.pt),0.15,0.5,all signs,360,330,324,0.9,30,5,1
+old (best_gtsrb.pt),0.25,0.5,Stop,10,7,7,0.7,3,0,0
+old (best_gtsrb.pt),0.25,0.5,Yield,31,25,25,0.8065,6,0,0
+old (best_gtsrb.pt),0.25,0.5,Speed limit 30,31,31,31,1.0,0,0,0
+old (best_gtsrb.pt),0.25,0.5,Speed limit 50,22,19,19,0.8636,3,0,0
+old (best_gtsrb.pt),0.25,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+old (best_gtsrb.pt),0.25,0.5,Speed limit 70,37,34,34,0.9189,3,0,0
+old (best_gtsrb.pt),0.25,0.5,Speed limit 80,16,16,15,0.9375,0,1,0
+old (best_gtsrb.pt),0.25,0.5,Speed limit 100,3,2,2,0.6667,1,0,0
+old (best_gtsrb.pt),0.25,0.5,Speed limit 120,10,5,5,0.5,5,0,0
+old (best_gtsrb.pt),0.25,0.5,all speed limits,129,117,115,0.8915,12,1,1
+old (best_gtsrb.pt),0.25,0.5,all other classes,190,165,161,0.8474,25,4,0
+old (best_gtsrb.pt),0.25,0.5,all signs,360,314,308,0.8556,46,5,1
+old (best_gtsrb.pt),0.4,0.5,Stop,10,6,6,0.6,4,0,0
+old (best_gtsrb.pt),0.4,0.5,Yield,31,15,15,0.4839,16,0,0
+old (best_gtsrb.pt),0.4,0.5,Speed limit 30,31,28,28,0.9032,3,0,0
+old (best_gtsrb.pt),0.4,0.5,Speed limit 50,22,19,19,0.8636,3,0,0
+old (best_gtsrb.pt),0.4,0.5,Speed limit 60,10,10,9,0.9,0,0,1
+old (best_gtsrb.pt),0.4,0.5,Speed limit 70,37,25,25,0.6757,12,0,0
+old (best_gtsrb.pt),0.4,0.5,Speed limit 80,16,13,13,0.8125,3,0,0
+old (best_gtsrb.pt),0.4,0.5,Speed limit 100,3,2,2,0.6667,1,0,0
+old (best_gtsrb.pt),0.4,0.5,Speed limit 120,10,3,3,0.3,7,0,0
+old (best_gtsrb.pt),0.4,0.5,all speed limits,129,100,99,0.7674,29,0,1
+old (best_gtsrb.pt),0.4,0.5,all other classes,190,144,141,0.7421,46,3,0
+old (best_gtsrb.pt),0.4,0.5,all signs,360,265,261,0.725,95,3,1
