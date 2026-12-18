@@ -16,6 +16,9 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `experiments.py` | M2-04 | Six detector runs (image size, model size, augmentation), one table and one figure. Resumable. |
 | `evaluate.py` | M2-05 | PR curve and confusion at the threshold, recall by box size and sign class, threshold sweep, 12 failure cases, CARLA zero-shot. |
 | `pipeline_eval.py` | M2-06 | End-to-end evaluation of detect, crop, classify on GTSDB: where signs are lost, threshold sweep, unknown signs, two classifiers, speed. |
+| `track.py` | M2-08 | `Tracker`: follows signs over frames, votes their class over the last N frames, announces each sign once. `--demo` for a scripted example. |
+| `test_track.py` | M2-08 | Unit tests for the tracker (flicker, missed frame, two signs, stacked signs, class flip). |
+| `track_eval.py` | M2-08 | Simulated drives with real classifier outputs on CARLA crops: chooses the window N and answers the threshold question. |
 | `experiments_colab.ipynb` | M2-04 | Runs `experiments.py` on Colab and keeps the results on Google Drive. |
 
 ## Data setup
@@ -274,6 +277,90 @@ The detector at 1280 px is 95% of the time. No GPU was available for a GPU measu
 - **`DETECTION_THRESHOLD = 0.10`** (now 0.40): end-to-end rate 0.725 → 0.931 on GTSDB, with the same 0.013 false alarms per image.
 - **`CLASSIFICATION_THRESHOLD` stays 0.50.** 0.35 adds only 2 correct signs but doubles the false alarms (3 → 6). 0.65 loses 3 signs and removes no false alarm.
 - Caveat: GTSDB val also picked the detector's best epoch, so the detector numbers are slightly optimistic. The CARLA test split should confirm the choice.
+
+## Tracker and voting across frames (M2-08)
+
+```
+python -m detector.track --demo                                        # scripted drive, prints announcements
+python -m detector.test_track                                          # 12 unit tests
+python -m detector.track_eval --carla data/carla_full/carla_full       # simulated drives (about a minute)
+```
+
+`Tracker` turns the per-frame output of `run_pipeline` into stable signs.
+1. **Matching.** A detection joins a track by IoU >= 0.3. The track's box is first moved on at its last speed, so a fast sign or one missed for a frame still overlaps; the nearest centre is a fallback for small boxes. A track survives 5 frames without a detection.
+2. **Voting.** The class is voted by summing the classifier confidences per class over the last **N = 11** frames.
+3. **Announcing.** A sign is announced once, after 3 frames. A later change of the voted class is logged, and re-announced only if the new class has at least twice the votes of the old one.
+
+It uses only `(class_id, confidence)` from `classify`; `common/` and `carla_sim/` are not changed.
+
+### Use in `live_demo.py` (for Member 3)
+
+```python
+from detector.pipeline import run_pipeline
+from detector.track import Tracker
+
+tracker = Tracker()                          # iou 0.3, max_missed 5, window 11, min_hits 3, switch_ratio 2.0
+# optional: Tracker(class_names={id: name}) gives readable log lines
+
+for frame in camera_frames:                  # uint8 RGB (H, W, 3)
+    out = tracker.update(run_pipeline(frame))
+    for a in out.announcements:              # once per sign; a.kind is "new" or "changed"
+        print(a.message)                     # e.g. "frame 42: track 3: 14 Stop (vote share 1.00)"
+    for t in out.tracks:                     # draw these instead of the raw detections
+        if t.missed == 0 and t.announced_class is not None:
+            draw_box(frame, t.box, t.class_id, t.vote_share)
+```
+
+Call `tracker.reset()` when the car is moved to a new place (a new episode). `tracker.log` keeps every announcement, class change and lost track. Time per frame: **18 µs median, 117 µs at the 99th percentile** (73,548 simulated frames on the i7-1355U), against about 230 ms for `run_pipeline`.
+
+### Simulated drives (`track_eval.py`)
+
+Each simulated sign comes 1 m closer per frame, from about 30 m to 6 m. In each frame:
+- the detector misses it with probability 0.10;
+- otherwise the output is the **real classifier output on a real CARLA crop** of that class, taken among the 5 crops closest to the current distance;
+- outputs below the classification threshold are dropped, as `run_pipeline` drops them.
+
+Boxes come from a pinhole camera (1280 x 720, 90 degrees), so they grow and move outward. 30% of the drives have two signs. There are 500 drives per setting, with seed 42. Results: `report/results/m2_tracker.csv`, `m2_tracker_speed.csv`. Figure: `report/figures/m2_tracker.png`.
+
+**Which data chooses the settings.** The 274 CARLA test crops were not used to choose anything. The final classifier (`best_carla.pt`) is almost perfect on the train and val crops (it was fine-tuned on train and its epoch picked on val; 99.6% on val), so with it every N gives the same result. The settings were therefore chosen with the **GTSRB-only classifier (`best_gtsrb.pt`) on the 1,317 train+val crops**. These are real outputs on real CARLA crops, but noisy (52% per crop), which is the case voting is for.
+
+**Key finding: the classifier is well calibrated.** In both classifiers, wrong answers have a confidence below 0.50: on train+val with `best_gtsrb.pt`, all 547 crops it scores at or above 0.50 are right. So **at the current threshold 0.50, every output is right and voting has nothing to correct.** Errors only make a sign stay silent: about a quarter of the signs are never announced, the US rectangular speed limits that `best_gtsrb.pt` cannot read. Voting matters only below 0.50, where wrong classes pass. The case from the issue shows this: on the 71 US speed limit 50 test crops, the final classifier is 70% right, but only 4 reach 0.50 and most are between 0.30 and 0.50.
+
+**Window N** (train+val, `best_gtsrb.pt`; ~660 signs; at 0.40 and 0.50 every N gives the same result):
+
+| Threshold | N | Single-frame acc. | Voted acc. | Signs announced | Right first time | Wrong announcements | Frames to announce |
+|---|---|---|---|---|---|---|---|
+| 0.30 | 1 | 0.982 | 0.982 | 75.8% | 73.4% | 16 | 3.42 |
+| 0.30 | 3 | 0.982 | 0.984 | 75.8% | 73.8% | 13 | 3.42 |
+| 0.30 | 5 | 0.982 | 0.985 | 75.8% | 74.9% | 7 | 3.42 |
+| 0.30 | 7 | 0.982 | 0.985 | 75.8% | 75.3% | 5 | 3.42 |
+| 0.30 | **11** | 0.982 | **0.986** | 75.8% | **75.3%** | **3** | 3.42 |
+| 0.40 | 1 / 3 | 0.998 | 0.998 | 75.7% | 75.5% | 1 | 3.42 |
+| 0.40 | 5 to 11 | 0.998 | 0.999 | 75.7% | 75.7% | 0 | 3.42 |
+| 0.50 | any | 1.000 | 1.000 | 74.2% | 74.2% | 0 | 3.62 |
+
+At 0.30, voting over 11 frames cuts wrong announcements from 16 to 3 and raises voted accuracy above single-frame accuracy. **N = 11** was chosen by the rule fixed before the test run: fewest wrong announcements at the lowest threshold, then most right first announcements, then fastest. N = 7 to 11 are within noise of each other (5 against 3 wrong). Duplicate announcements are 14 to 25 per ~660 signs (2 to 4%). They are the same sign announced again, with the same class, after it was dropped for more than 5 frames in a row.
+
+**Threshold question: with voting, can the classification threshold go below 0.50?**
+- **0.40 yes, on train+val.** With N >= 5 there are no wrong announcements (the same as 0.50), 1.5 points more signs are announced (75.7% against 74.2%), and they are announced 0.2 frames sooner.
+- **0.30 no.** Voting keeps wrong announcements low on train+val (3), but the test report below shows it does not hold for a class the tuning crops do not contain.
+
+**Test split, reported once with the final classifier** (274 crops; classes stop, yield, speed limit 30 and US speed limit 50; not used for any choice):
+
+| Threshold | N | Single-frame acc. | Voted acc. | Signs announced | Right first time | Wrong announcements | Frames to announce |
+|---|---|---|---|---|---|---|---|
+| 0.30 | 1 | 0.942 | 0.942 | 100% | 87.0% | 85 | 2.86 |
+| 0.30 | 11 | 0.942 | 0.961 | 100% | 89.6% | 78 | 2.86 |
+| 0.40 | 1 | 0.995 | 0.995 | 82.8% | 82.8% | 0 | 3.44 |
+| 0.40 | 11 | 0.995 | 0.995 | 82.8% | 81.9% | 6 | 3.44 |
+| 0.50 | 1 / 11 | 1.000 | 1.000 | 75.7% | 75.7% | 0 | 2.56 |
+
+The wrong announcements on test come from the US speed limit 50 crops. It is the only test class below 98% per crop, and train+val have no speed limit 50 at all. At 0.30, its 30% wrong frames pass and voting only trims them (85 → 78). At 0.40, 7 points more signs are announced than at 0.50 (82.8% against 75.7%), but N = 11 gives 6 wrong announcements where N = 1 gives none: wrong votes that stay in a long window can cause a late "changed" announcement.
+
+**Recommendation for Member 1 (`common/` is not changed here):**
+- **Keep `CLASSIFICATION_THRESHOLD = 0.50` for now.** With a calibrated classifier, the tracker's main gains at 0.50 are announcing each sign once and bridging missed frames, not correcting classes.
+- **0.40 is the candidate if more signs should be announced.** It had no wrong announcements on train+val and announces 7 points more signs on test. It needs the end-to-end CARLA test with real drives (M3-09) before switching, because the one class that is missing from train+val produced its only wrong announcements.
+- **Do not go to 0.30.** Wrong classes of unfamiliar signs pass in large numbers, and voting cannot remove them.
 
 ## Weights
 
