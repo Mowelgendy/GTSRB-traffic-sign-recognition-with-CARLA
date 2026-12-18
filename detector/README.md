@@ -10,7 +10,7 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `data_gtsdb.yaml` | M2-01 | Dataset file for ultralytics. Paths are relative to the repo root. |
 | `splits/gtsdb_{train,val}.txt` | M2-01 | Image names in each split, so everyone uses the same split. |
 | `train.py` | M2-02 | Trains a small YOLO model on GTSDB, copies the best weights to `weights/best.pt`, writes val metrics to `report/results/detector.csv`. |
-| `infer.py` | M2-03 | `detect(frame)`: YOLO boxes with score >= 0.40 as `Box` objects, best first. |
+| `infer.py` | M2-03 | `detect(frame)`: YOLO boxes with score >= `DETECTION_THRESHOLD` (0.10 since M2-06) as `Box` objects, best first. |
 | `pipeline.py` | M2-03 | `run_pipeline(frame)`: detect, crop with 10% margin, classify, keep confidence >= 0.50. Also a check command for one image. |
 | `train_colab.ipynb` | M2-02 | The same training on a free Colab GPU, for machines without an NVIDIA GPU. |
 | `experiments.py` | M2-04 | Six detector runs (image size, model size, augmentation), one table and one figure. Resumable. |
@@ -159,6 +159,8 @@ Final detector (`n1280_strongaug`) on GTSDB val (300 images, 361 signs), boxes m
 | 0.40 (current) | 266 | 2 | 95 | 0.993 | 0.737 | 0.846 |
 
 **Recommendation: lower `DETECTION_THRESHOLD` in `common/interface.py` from 0.40 to 0.10.** It has the best F1 and recall 0.945. Recall matters most, and the classifier's own 0.50 threshold can still reject false boxes. `common/` is shared, so the change is proposed to the team lead instead of made here; the end-to-end evaluation should confirm it.
+
+**Decision (Member 1, after M2-06, agreed by the group):** `DETECTION_THRESHOLD` in `common/interface.py` is now 0.10. `CLASSIFICATION_THRESHOLD` stays 0.50. The tables above that say "0.40" are the measurements before the change.
 
 **Recall by box size and class.** At 0.40, recall is 0.63 for small signs (under 32 px, 72/115), 0.76 for medium (144/189) and 0.88 for large (50/57). By class it is uneven: Yield 0.48 (15/31), Stop 0.60 (6/10), speed limit 120 0.30 (3/10) and 70 0.68 (25/37), but 30, 50 and 60 are at 0.86 to 1.00. Almost all of this goes away at 0.10: small 107/115, medium 182/189, large 52/57, Yield 29/31, Stop 10/10, speed limit 120 10/10, speed limit 70 36/37.
 

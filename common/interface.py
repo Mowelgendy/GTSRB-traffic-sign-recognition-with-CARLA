@@ -11,7 +11,7 @@ import numpy as np
 NUM_CLASSES = 43                 # GTSRB class ids 0..42
 CLASSIFIER_INPUT_SIZE = 64       # crops are resized to 64 x 64 before classify()
 BOX_MARGIN = 0.10                # box expanded by 10% before cropping
-DETECTION_THRESHOLD = 0.40       # minimum detector score
+DETECTION_THRESHOLD = 0.10       # minimum detector score (was 0.40; changed after M2-06, see detector/README.md)
 CLASSIFICATION_THRESHOLD = 0.50  # minimum classifier confidence
 
 
