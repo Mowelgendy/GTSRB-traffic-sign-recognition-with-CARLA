@@ -1,7 +1,7 @@
 gtsrb_id,name,carla_blueprint,belgium_id,mapillary_label
 0,Speed limit 20,,,
 1,Speed limit 30,traffic.speed_limit.30,,
-2,Speed limit 50,,,
+2,Speed limit 50,traffic.speed_limit.50,,
 3,Speed limit 60,traffic.speed_limit.60,,
 4,Speed limit 70,,,
 5,Speed limit 80,,,
