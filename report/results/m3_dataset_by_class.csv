@@ -1,0 +1,91 @@
+split,weather,group,shape,sign_boxes,too_small,note
+train,clear,1 Speed limit 30,rectangle,45,0,
+train,clear,1 Speed limit 30,round,28,0,
+train,clear,3 Speed limit 60,rectangle,48,0,
+train,clear,3 Speed limit 60,round,38,0,
+train,clear,13 Yield,triangle,28,0,
+train,clear,14 Stop,octagon,37,0,
+train,clear,"not in GTSRB (40, 90 or untyped)",unknown,90,0,
+train,cloudy,1 Speed limit 30,rectangle,57,0,
+train,cloudy,1 Speed limit 30,round,25,0,
+train,cloudy,3 Speed limit 60,rectangle,37,0,
+train,cloudy,3 Speed limit 60,round,37,0,
+train,cloudy,13 Yield,triangle,21,0,
+train,cloudy,14 Stop,octagon,39,0,
+train,cloudy,"not in GTSRB (40, 90 or untyped)",unknown,92,0,
+train,rain,1 Speed limit 30,rectangle,38,0,
+train,rain,1 Speed limit 30,round,28,0,
+train,rain,3 Speed limit 60,rectangle,46,0,
+train,rain,3 Speed limit 60,round,31,0,
+train,rain,13 Yield,triangle,21,0,
+train,rain,14 Stop,octagon,50,0,
+train,rain,"not in GTSRB (40, 90 or untyped)",unknown,90,0,
+train,dusk,1 Speed limit 30,rectangle,38,0,
+train,dusk,1 Speed limit 30,round,23,0,
+train,dusk,3 Speed limit 60,rectangle,50,0,
+train,dusk,3 Speed limit 60,round,40,0,
+train,dusk,13 Yield,triangle,21,0,
+train,dusk,14 Stop,octagon,40,0,
+train,dusk,"not in GTSRB (40, 90 or untyped)",unknown,91,0,
+train,night,1 Speed limit 30,rectangle,41,0,
+train,night,1 Speed limit 30,round,24,0,
+train,night,3 Speed limit 60,rectangle,35,0,
+train,night,3 Speed limit 60,round,39,0,
+train,night,13 Yield,triangle,22,0,
+train,night,14 Stop,octagon,43,0,
+train,night,"not in GTSRB (40, 90 or untyped)",unknown,96,0,
+val,clear,1 Speed limit 30,rectangle,6,0,indicative (under 100 in this split)
+val,clear,1 Speed limit 30,round,5,0,indicative (under 100 in this split)
+val,clear,3 Speed limit 60,rectangle,9,0,indicative (under 100 in this split)
+val,clear,3 Speed limit 60,round,5,0,indicative (under 100 in this split)
+val,clear,13 Yield,triangle,7,0,indicative (under 100 in this split)
+val,clear,14 Stop,octagon,13,0,indicative (under 100 in this split)
+val,clear,"not in GTSRB (40, 90 or untyped)",unknown,13,0,
+val,cloudy,1 Speed limit 30,rectangle,10,0,indicative (under 100 in this split)
+val,cloudy,1 Speed limit 30,round,4,0,indicative (under 100 in this split)
+val,cloudy,3 Speed limit 60,rectangle,5,0,indicative (under 100 in this split)
+val,cloudy,3 Speed limit 60,round,11,0,indicative (under 100 in this split)
+val,cloudy,13 Yield,triangle,9,0,indicative (under 100 in this split)
+val,cloudy,14 Stop,octagon,10,0,indicative (under 100 in this split)
+val,cloudy,"not in GTSRB (40, 90 or untyped)",unknown,5,0,
+val,rain,1 Speed limit 30,rectangle,7,0,indicative (under 100 in this split)
+val,rain,1 Speed limit 30,round,10,0,indicative (under 100 in this split)
+val,rain,3 Speed limit 60,rectangle,5,0,indicative (under 100 in this split)
+val,rain,3 Speed limit 60,round,11,0,indicative (under 100 in this split)
+val,rain,13 Yield,triangle,6,0,indicative (under 100 in this split)
+val,rain,14 Stop,octagon,13,0,indicative (under 100 in this split)
+val,rain,"not in GTSRB (40, 90 or untyped)",unknown,8,0,
+val,dusk,1 Speed limit 30,rectangle,9,0,indicative (under 100 in this split)
+val,dusk,1 Speed limit 30,round,11,0,indicative (under 100 in this split)
+val,dusk,3 Speed limit 60,rectangle,5,0,indicative (under 100 in this split)
+val,dusk,3 Speed limit 60,round,10,0,indicative (under 100 in this split)
+val,dusk,13 Yield,triangle,8,0,indicative (under 100 in this split)
+val,dusk,14 Stop,octagon,11,0,indicative (under 100 in this split)
+val,dusk,"not in GTSRB (40, 90 or untyped)",unknown,3,0,
+val,night,1 Speed limit 30,rectangle,5,0,indicative (under 100 in this split)
+val,night,1 Speed limit 30,round,3,0,indicative (under 100 in this split)
+val,night,3 Speed limit 60,rectangle,7,0,indicative (under 100 in this split)
+val,night,3 Speed limit 60,round,13,0,indicative (under 100 in this split)
+val,night,13 Yield,triangle,10,0,indicative (under 100 in this split)
+val,night,14 Stop,octagon,9,0,indicative (under 100 in this split)
+val,night,"not in GTSRB (40, 90 or untyped)",unknown,9,0,
+test,clear,1 Speed limit 30,rectangle,6,0,indicative (under 100 in this split)
+test,clear,2 Speed limit 50,rectangle,15,0,indicative (under 100 in this split)
+test,clear,13 Yield,triangle,14,0,indicative (under 100 in this split)
+test,clear,14 Stop,octagon,19,0,indicative (under 100 in this split)
+test,cloudy,1 Speed limit 30,rectangle,15,0,indicative (under 100 in this split)
+test,cloudy,2 Speed limit 50,rectangle,11,0,indicative (under 100 in this split)
+test,cloudy,13 Yield,triangle,15,0,indicative (under 100 in this split)
+test,cloudy,14 Stop,octagon,16,0,indicative (under 100 in this split)
+test,rain,1 Speed limit 30,rectangle,15,0,indicative (under 100 in this split)
+test,rain,2 Speed limit 50,rectangle,15,0,indicative (under 100 in this split)
+test,rain,13 Yield,triangle,17,0,indicative (under 100 in this split)
+test,rain,14 Stop,octagon,8,0,indicative (under 100 in this split)
+test,dusk,1 Speed limit 30,rectangle,11,0,indicative (under 100 in this split)
+test,dusk,2 Speed limit 50,rectangle,14,0,indicative (under 100 in this split)
+test,dusk,13 Yield,triangle,16,0,indicative (under 100 in this split)
+test,dusk,14 Stop,octagon,13,0,indicative (under 100 in this split)
+test,night,1 Speed limit 30,rectangle,5,0,indicative (under 100 in this split)
+test,night,2 Speed limit 50,rectangle,16,0,indicative (under 100 in this split)
+test,night,13 Yield,triangle,16,0,indicative (under 100 in this split)
+test,night,14 Stop,octagon,17,0,indicative (under 100 in this split)
