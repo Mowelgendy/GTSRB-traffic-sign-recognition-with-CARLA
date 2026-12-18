@@ -1,6 +1,6 @@
 # dataprep: extra data (CURE-TSR) and fine-tuning (Member 1, extra work)
 
-Not part of a numbered issue. It tests the classifier on harder conditions than GTSRB (blur, rain, darkness) and on the CARLA sample, and tries to fine-tune it. **Nothing here changes `common/`, the official `classifier/weights/best.pt` or anyone else's files.**
+Not part of a numbered issue. It tests the classifier on harder conditions than GTSRB (blur, rain, darkness) and on the CARLA sample, and tries to fine-tune it. **Nothing here changes `common/` or anyone else's files. The result of this work is the final classifier described in [`classifier/README.md`](../classifier/README.md) (`Classifier/best_carla.pt` on the Drive).**
 
 ## Files
 
@@ -12,7 +12,8 @@ Not part of a numbered issue. It tests the classifier on harder conditions than 
 | `check_manifest.py` | Fails if a base image is in two splits, a file is missing or an id is outside 0 to 42. |
 | `eval_cure.py` | Runs a classifier on CURE-TSR with no training; accuracy by challenge, level and class. |
 | `eval_carla.py` | Runs a classifier on the CARLA crops; accuracy by class, shape (round, rectangle), distance, size. |
-| `../classifier/finetune.py` | Fine-tunes a classifier on GTSRB + CURE (+ CARLA crops). Never reads a test split. |
+| `synth_plates.py` | Makes synthetic US-style rectangular speed limit plates (numbers 20 to 120) for training only. Deterministic, `.npz` output, not in git. |
+| `../classifier/finetune.py` | Fine-tunes a classifier on GTSRB + CURE (+ CARLA crops, + synthetic plates). Options `--carla-holdout TOWN` (validate on a held-out CARLA town) and `--synth FILE`. Never reads a test split. |
 
 ## Data (not in git, shared through the Drive)
 

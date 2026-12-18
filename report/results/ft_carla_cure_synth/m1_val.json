@@ -1,0 +1,118 @@
+{
+  "split": "val",
+  "images": 7830,
+  "weights": "classifier\\runs\\ft_carla_cure_synth\\best.pt",
+  "accuracy": 0.9962962962962963,
+  "errors": 29,
+  "macro_f1": 0.986681903658982,
+  "mean_confidence_correct": 0.8904913505253967,
+  "mean_confidence_wrong": 0.2776172895883692,
+  "threshold": 0.5,
+  "share_below_threshold": 0.022988505747126436,
+  "accuracy_above_threshold": 1.0,
+  "wrong_above_threshold": 0,
+  "worst_classes": [
+    {
+      "id": 19,
+      "name": "Dangerous curve left",
+      "recall": 0.4333,
+      "support": 30
+    },
+    {
+      "id": 30,
+      "name": "Beware of ice or snow",
+      "recall": 0.9778,
+      "support": 90
+    },
+    {
+      "id": 34,
+      "name": "Turn left ahead",
+      "recall": 0.9778,
+      "support": 90
+    },
+    {
+      "id": 24,
+      "name": "Road narrows on the right",
+      "recall": 0.9833,
+      "support": 60
+    },
+    {
+      "id": 36,
+      "name": "Go straight or right",
+      "recall": 0.9889,
+      "support": 90
+    }
+  ],
+  "top_confused_pairs": [
+    {
+      "true": 19,
+      "true_name": "Dangerous curve left",
+      "predicted": 23,
+      "predicted_name": "Slippery road",
+      "count": 17
+    },
+    {
+      "true": 30,
+      "true_name": "Beware of ice or snow",
+      "predicted": 11,
+      "predicted_name": "Right-of-way at next intersection",
+      "count": 2
+    },
+    {
+      "true": 25,
+      "true_name": "Road work",
+      "predicted": 22,
+      "predicted_name": "Bumpy road",
+      "count": 1
+    },
+    {
+      "true": 34,
+      "true_name": "Turn left ahead",
+      "predicted": 36,
+      "predicted_name": "Go straight or right",
+      "count": 1
+    },
+    {
+      "true": 36,
+      "true_name": "Go straight or right",
+      "predicted": 3,
+      "predicted_name": "Speed limit 60",
+      "count": 1
+    },
+    {
+      "true": 34,
+      "true_name": "Turn left ahead",
+      "predicted": 40,
+      "predicted_name": "Roundabout mandatory",
+      "count": 1
+    },
+    {
+      "true": 24,
+      "true_name": "Road narrows on the right",
+      "predicted": 18,
+      "predicted_name": "General caution",
+      "count": 1
+    },
+    {
+      "true": 26,
+      "true_name": "Traffic signals",
+      "predicted": 22,
+      "predicted_name": "Bumpy road",
+      "count": 1
+    },
+    {
+      "true": 17,
+      "true_name": "No entry",
+      "predicted": 13,
+      "predicted_name": "Yield",
+      "count": 1
+    },
+    {
+      "true": 7,
+      "true_name": "Speed limit 100",
+      "predicted": 16,
+      "predicted_name": "Vehicles over 3.5 tons prohibited",
+      "count": 1
+    }
+  ]
+}
