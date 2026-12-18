@@ -24,6 +24,7 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `sign_visibility.csv` | Result: the same, plus the number that have a real sign plate. |
 | `collect.py` | Drives a car and saves labeled frames, sign crops and the CSV files. |
 | `check_dataset.py` | Checks the dataset and draws the labels on some frames. No server needed. |
+| `collect_all.py` | Runs every planned drive of the full dataset (M3-04), one after another. |
 
 ## Install
 
@@ -69,7 +70,7 @@ A Tesla Model 3 is visible in the CARLA window for about 10 seconds, and the las
 
 ## Traffic signs and chosen maps
 
-Main map: **Town04**. Second map: **Town05**, because Town04 has no visible stop sign.
+Phase 1 sample: **Town04** and **Town05**. Full dataset (M3-04): Town04, Town05, Town06 and Town07 for train and val, **Town15** for test. Town06, Town07 and Town15 come from CARLA's additional maps (`AdditionalMaps_0.9.16.zip`, extracted into `C:\CARLA`).
 
 List the signs again (about 5 minutes, server running):
 
@@ -90,13 +91,25 @@ Visible signs that overlap GTSRB:
 | **Town05** | 8 | 4 | 5 | 0 | **17** |
 | Town10HD | 0 | 0 | 3 | 1 | 4 |
 
+Additional maps (speed limit 50 is GTSRB class 2, found only in Town15):
+
+| Map | Speed limit 30 | Speed limit 50 | Speed limit 60 | Stop | Yield | Total |
+|---|---|---|---|---|---|---|
+| **Town06** | 16 | 0 | 20 | 0 | 0 | **36** |
+| **Town07** | 26 | 0 | 0 | 19 | 20 | **65** |
+| Town11 | 9 | 0 | 0 | 0 | 0 | 9 |
+| **Town15** | 100 | 10 | 0 | 7 | 55 | **172** |
+
+The inspection script counts 1 visible yield in Town06, but its photo shows a wall: a wrong match. Town12 and Town13 (very large maps) were not inspected. All speed limits in Town06, Town07, Town11 and Town15 are US rectangles. The yield signs of Town07 and Town15 are red-bordered triangles without text, like the German sign.
+
 Overlapping classes, also filled in `common/class_map.csv`:
 
 | GTSRB id | Name | CARLA type id | Looks like the GTSRB sign? |
 |---|---|---|---|
 | 1 | Speed limit 30 | `traffic.speed_limit.30` | Yes when round. Some are white US rectangles (see below). |
+| 2 | Speed limit 50 | `traffic.speed_limit.50` | No: white US rectangle. Only in Town15 (10 signs). |
 | 3 | Speed limit 60 | `traffic.speed_limit.60` | Yes when round. Some are white US rectangles (see below). |
-| 13 | Yield | `traffic.yield` | Partly: US version with the word YIELD. Only one visible sign in all maps. |
+| 13 | Yield | `traffic.yield` | Yes in Town07 and Town15 (triangle without text). The one sign of Town10HD has the word YIELD. |
 | 14 | Stop | `traffic.stop` | Yes |
 
 No GTSRB class: `traffic.speed_limit.40`, `traffic.speed_limit.90`, `traffic.unknown`.
@@ -132,9 +145,57 @@ Choices:
 
 Limit: a sign is usually narrower than 16 pixels beyond about 30 m, so only 4 of the 136 crops are farther than 30 m. The 30 to 60 m distance bin will stay almost empty with 1280 x 720 frames.
 
+## Full dataset (M3-04)
+
+```powershell
+python -m carla_sim.collect_all --dry-run   # the plan: 40 runs, 2,100 frames
+python -m carla_sim.collect_all             # about 1 hour; run again to continue after a stop
+python -m carla_sim.check_dataset --data data/carla_full
+```
+
+Result: **2,100 frames, 2,088 sign boxes, 1,591 crops**, `check_dataset.py`: CHECK PASSED. Output folder `data/carla_full`.
+
+Plan (`collect_all.py` holds every seed):
+
+| Split | Towns | Runs | Frames |
+|---|---|---|---|
+| train | Town04, Town05, Town06, Town07 | 20 | 1,500 |
+| val | Town04, Town05, Town07 (other seeds and routes) | 15 | 300 |
+| test | Town15 only, a town never seen in train or val | 5 | 300 |
+
+Every split has **five weather types**: clear, cloudy, rain, dusk (headlights on) and night. Night uses headlights, high beams and camera exposure +4 (setting C, chosen by Member 1 after a check of 16 test crops per setting). Without the brighter exposure, most night crops were black. Frames per split and weather are equal; crops per split and weather lie between 204 and 224 (train), 45 and 54 (val), 54 and 57 (test).
+
+All runs use `--balance` (every sign type and shape gets its own turn) and `--label-untyped`: sign plates without a CARLA type, mostly small arrow plates in Town06, get a detector label but no crop. Speed limits 40 and 90 also get a detector label only. Detector-only boxes: 497 of 2,088.
+
+Crops by split, class and shape:
+
+| Class | Shape | Train | Val | Test |
+|---|---|---|---|---|
+| 1 Speed limit 30 | round | 128 | 33 | 0 |
+| 1 Speed limit 30 | rectangle | 219 | 37 | 52 |
+| 2 Speed limit 50 | rectangle | 0 | 0 | 71 |
+| 3 Speed limit 60 | round | 185 | 50 | 0 |
+| 3 Speed limit 60 | rectangle | 216 | 31 | 0 |
+| 13 Yield | triangle | 113 | 40 | 78 |
+| 14 Stop | octagon | 209 | 56 | 73 |
+| **All** | | **1,070** | **247** | **274** |
+| Rectangles together | | **435** | **68** | **123** |
+
+Targets of the issue: rectangular crops at least 100 in train and 30 in val and test (met); stop and yield in train, val and test (met).
+
+Good to know:
+
+- **Class 2 (speed limit 50)** is only in test: 71 crops of about 10 physical signs in Town15. It is a "never seen in CARLA" check, and its result is only indicative.
+- **Test has no round speed limits and no speed limit 60**, because Town15 has none. Round signs are tested in val only.
+- Train yield signs all come from Town07 (20 physical signs).
+- A check by eye of 65 random labels found 2 doubtful ones: a very faint speed limit 60 in heavy rain, and a grey plate on a wall that is probably the back of a sign without a type.
+- **Repeatability:** the plan (towns, weathers, seeds, frames, order of signs) can be run again, but CARLA does not repeat frames exactly: two runs with the same code and seed gave the same signs in the same order, with boxes 2 to 100 pixels apart. The zip on the Drive is the reference copy, also for the phase 1 sample.
+
+Zip on the Drive (folder `Carla data`): `carla_full.zip`, 1.94 GB. Unzip it into `data/`. The format is described in `data/carla_full/README.md`. Link: https://drive.google.com/file/d/1Lb6b5xG-yfUFV0g8kuF9FecQiMYH4_if/view?usp=drive_link
+
 ## Planned for later
 
-- Phase 2, before the full dataset: look for more stop and yield signs in the additional CARLA maps with `inspect_signs.py`.
+- More signs, if needed: Town12 and Town13 (very large maps) were not inspected.
 - Phase 3: include the US-style signs when the models are fine-tuned on CARLA data, and report round and rectangular signs separately, before and after.
 
 ## Known problems

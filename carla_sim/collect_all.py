@@ -44,6 +44,47 @@ SPLITS = {
 }
 
 
+FULL_README = """# CARLA traffic sign dataset, full version (M3-04)
+
+Collected with `carla_sim/collect_all.py` in CARLA 0.9.16 with the additional maps (simulated images,
+automatic labels). Unzip it into `data/`, so that this file is `data/carla_full/README.md`.
+
+| Path | Content |
+|---|---|
+| `images/<split>/*.png` | RGB frames, 1280 x 720, camera at the front of the car, 90 degree field of view |
+| `labels/<split>/*.txt` | YOLO labels, same name as the image. One line per sign: `0 cx cy w h`, divided by image width and height. Empty file: no sign |
+| `crops/<gtsrb_id>/*.png` | Sign crops with 10% margin. The folder name is the GTSRB class id |
+| `frames.csv` | `image,run_id,map,weather,split` |
+| `crops_index.csv` | `crop_path,image,class_id,distance_m,weather,box_x,box_y,box_w,box_h`. Box in pixels, without margin, origin top-left |
+| `crops_extra.csv` | `crop_path,type_id,shape,visible_fraction`. `shape` is round, rectangle, octagon or triangle |
+| `data_carla.yaml` | For YOLO training: `data=data/carla_full/data_carla.yaml` |
+
+All paths in the CSV files start from this folder.
+
+Splits, by driving run (`run_id`), never by frame:
+
+- train: Town04, Town05, Town06, Town07
+- val: Town04, Town05, Town07, other runs
+- test: Town15 only, a town that is in no other split
+
+Weather (column `weather`): clear, cloudy, rain, dusk, night. Night frames were taken with headlights,
+high beams and a brighter camera (exposure +4).
+
+Good to know:
+
+- The detector has one class, `sign` (id 0). Every visible sign plate has a box, also speed limits 40 and
+  90 and plates without a CARLA type (mostly small arrow plates). Those have no crop.
+- Crops only for GTSRB classes 1, 2, 3, 13 and 14. Class 2 (speed limit 50) is in test only.
+- `shape` = rectangle marks US speed limit signs (white rectangle with the text SPEED LIMIT). They carry the
+  same class id as the round German-style ones. Test has only rectangular speed limits.
+- Stop signs are red octagons. Yield signs are red-bordered triangles; one sign (Town10HD, not used) has
+  the word YIELD.
+- A sign is labeled if it is 5 to 60 m ahead, faces the camera, is at least 16 pixels wide and is not
+  hidden. Smaller signs and backs of signs are visible in some frames without a label.
+- Train only on `train`. `test` is for the final results.
+"""
+
+
 def plan(out: Path) -> list[dict]:
     """Every run: split, map, weather, seed, frames and the full collect.py arguments."""
     runs = []
@@ -90,6 +131,7 @@ def main() -> None:
             sys.exit(f"\nRun {number} stopped. Restart CARLA and run the same command again: "
                      "finished runs are skipped.")
 
+    (args.out / "README.md").write_text(FULL_README, encoding="utf-8", newline="\n")
     print("\n===== all runs done, checking the dataset", flush=True)
     check = subprocess.run([sys.executable, "-m", "carla_sim.check_dataset", "--data", str(args.out)])
     sys.exit(check.returncode)
