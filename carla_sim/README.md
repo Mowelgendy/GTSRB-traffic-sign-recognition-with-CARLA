@@ -25,6 +25,7 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `collect.py` | Drives a car and saves labeled frames, sign crops and the CSV files. |
 | `check_dataset.py` | Checks the dataset and draws the labels on some frames. No server needed. |
 | `collect_all.py` | Runs every planned drive of the full dataset (M3-04), one after another. |
+| `dataset_report.py` | Tables, figure and marking columns of the dataset report (M3-05). No server needed. |
 
 ## Install
 
@@ -192,6 +193,75 @@ Good to know:
 - **Repeatability:** the plan (towns, weathers, seeds, frames, order of signs) can be run again, but CARLA does not repeat frames exactly: two runs with the same code and seed gave the same signs in the same order, with boxes 2 to 100 pixels apart. The zip on the Drive is the reference copy, also for the phase 1 sample.
 
 Zip on the Drive (folder `Carla data`): `carla_full.zip`, 1.94 GB. Unzip it into `data/`. The format is described in `data/carla_full/README.md`. Link: https://drive.google.com/file/d/1Lb6b5xG-yfUFV0g8kuF9FecQiMYH4_if/view?usp=drive_link
+
+## Dataset report and counting rules (M3-05)
+
+```powershell
+python -m carla_sim.dataset_report              # tables, figure, boxes.csv, crops of the signs without a GTSRB class
+python -m carla_sim.dataset_report --classify   # also the classifier check of those signs (needs torch and best.pt)
+```
+
+The script only reads the dataset. It does not change `collect.py`, `common/` or the files of the Drive zip; it adds `boxes.csv` and `crops_not_in_gtsrb/` next to them. Anyone with the zip can make them again with the command above.
+
+Outputs:
+
+| File | Content |
+|---|---|
+| `report/results/m3_dataset_frames.csv` | Frames, frames without a sign and sign boxes per split, weather and map |
+| `report/results/m3_dataset_by_class.csv` | Sign boxes per split, weather, class group and shape, with the `too_small` count and the "indicative" note |
+| `report/results/m3_dataset_by_distance.csv` | Sign boxes per split, class group and distance bin |
+| `report/results/m3_sign_width_carla_vs_gtsrb.csv` | Sign width in pixels, CARLA against GTSRB |
+| `report/figures/m3_crops_by_weather.png` | 16 sample crops per weather type |
+| `data/carla_full/boxes.csv` | One row per labeled box, with the marking columns `in_gtsrb` and `too_small` |
+| `report/results/m3_not_in_gtsrb_confidence.csv` | With `--classify` only: the classifier's answer for every sign without a GTSRB class |
+
+### Counting rules
+
+Members 1 and 2 use these rules when they evaluate on CARLA data, so the numbers agree.
+
+1. **One sign box = one line of a label file.** The detector is evaluated on all boxes.
+2. **Classes.** A box with a row in `crops_index.csv` has a GTSRB class (1, 2, 3, 13 or 14). The classifier accuracy uses these boxes only.
+3. **Not in GTSRB.** A box without a crop is a speed limit 40, a speed limit 90 or a sign plate without a CARLA type. The dataset does not record which, so the three are **one group, "not in GTSRB (40, 90 or untyped)"**, marked `in_gtsrb = 0` in `boxes.csv`. The detector counts them; the classifier accuracy leaves them out. For them the report gives how often the classifier's confidence is below `CLASSIFICATION_THRESHOLD` (0.50): `--classify`.
+4. **Too small.** A box narrower than 12 px is marked `too_small = 1` and counted separately. In this dataset the count is **0**, because `collect.py` never labels a sign narrower than 16 px.
+5. **Few examples.** A class with fewer than 100 crops in a split is reported on its own line with its number, and its result is called **indicative**. In this dataset that is every class in val and test (at most 81 crops each). Speed limit 50 is also reported on its own: 71 crops of about 10 physical signs, test only. Yield has 113 crops in train, 40 in val and 78 in test.
+6. **Distance bins:** 5-10 m, 10-20 m, 20-30 m and over 30 m (`distance_m` of `crops_index.csv`, the distance from the camera to the sign plate). Boxes "not in GTSRB" have no recorded distance: bin "unknown".
+7. **Shapes:** round, rectangle (US speed limit), octagon (stop), triangle (yield). Results for speed limits are reported per shape.
+8. **Splits** are by driving run. Train only on train; test is for final results.
+
+### Results
+
+Frames: 2,100 (200 without a sign). Sign boxes: 2,088, of which 1,591 have a GTSRB class and 497 are not in GTSRB. Too small: 0.
+
+| Group | Train | Val | Test |
+|---|---|---|---|
+| 1 Speed limit 30 | 347 | 70 | 52 |
+| 2 Speed limit 50 | 0 | 0 | 71 |
+| 3 Speed limit 60 | 401 | 81 | 0 |
+| 13 Yield | 113 | 40 | 78 |
+| 14 Stop | 209 | 56 | 73 |
+| Not in GTSRB (40, 90 or untyped) | 459 | 38 | 0 |
+| **All sign boxes** | **1,529** | **285** | **274** |
+
+Sign boxes per weather: train 300 to 314, val 54 to 60, test 54 to 57 for every weather type (clear, cloudy, rain, dusk, night).
+
+Boxes with a GTSRB class per distance bin:
+
+| Split | 5-10 m | 10-20 m | 20-30 m | Over 30 m |
+|---|---|---|---|---|
+| Train | 176 | 497 | 333 | 64 |
+| Val | 36 | 119 | 83 | 9 |
+| Test | 60 | 138 | 68 | 8 |
+
+Signs farther than 30 m are rare (81 of 1,591), because a sign is usually narrower than 16 px there.
+
+**Size and blur compared with GTSRB.** CARLA signs are a little smaller than GTSRB signs: median width 28 px against 33 px, and 10% of the signs are under 17 px against 20 px (`m3_sign_width_carla_vs_gtsrb.csv`). Neither dataset has many signs under 16 px. Blur depends strongly on the weather: the sharpness of the crops at 64 x 64 (variance of the Laplacian, median of 200 crops) is 70 in clear weather, 64 cloudy, 52 dusk, 56 night and only 20 in rain. Night crops are readable but often overexposed and pale. The same sharpness was not measured on GTSRB, because the GTSRB images are not on this computer; by eye, rain and far crops are blurrier than typical GTSRB images.
+
+### Not covered in this phase
+
+Both are planned for the next phase as a small separate supplementary set (opt-in, default behavior of `collect.py` unchanged, never mixed into train, val or test):
+
+- **Speed limit 40 against 90.** The current data has no crops of these signs and does not record which box is a 40, a 90 or an untyped plate, so they are reported only as one group.
+- **Signs under 12 px.** The current data has no labels under 16 px, so "too small" is 0.
 
 ## Planned for later
 

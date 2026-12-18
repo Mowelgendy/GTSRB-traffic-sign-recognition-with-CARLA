@@ -1,0 +1,49 @@
+split,group,distance_bin,sign_boxes
+train,1 Speed limit 30,5-10 m,56
+train,1 Speed limit 30,10-20 m,155
+train,1 Speed limit 30,20-30 m,120
+train,1 Speed limit 30,over 30 m,16
+train,3 Speed limit 60,5-10 m,67
+train,3 Speed limit 60,10-20 m,201
+train,3 Speed limit 60,20-30 m,128
+train,3 Speed limit 60,over 30 m,5
+train,13 Yield,5-10 m,21
+train,13 Yield,10-20 m,45
+train,13 Yield,20-30 m,26
+train,13 Yield,over 30 m,21
+train,14 Stop,5-10 m,32
+train,14 Stop,10-20 m,96
+train,14 Stop,20-30 m,59
+train,14 Stop,over 30 m,22
+train,"not in GTSRB (40, 90 or untyped)",unknown,459
+val,1 Speed limit 30,5-10 m,10
+val,1 Speed limit 30,10-20 m,29
+val,1 Speed limit 30,20-30 m,31
+val,3 Speed limit 60,5-10 m,12
+val,3 Speed limit 60,10-20 m,42
+val,3 Speed limit 60,20-30 m,26
+val,3 Speed limit 60,over 30 m,1
+val,13 Yield,5-10 m,7
+val,13 Yield,10-20 m,23
+val,13 Yield,20-30 m,9
+val,13 Yield,over 30 m,1
+val,14 Stop,5-10 m,7
+val,14 Stop,10-20 m,25
+val,14 Stop,20-30 m,17
+val,14 Stop,over 30 m,7
+val,"not in GTSRB (40, 90 or untyped)",unknown,38
+test,1 Speed limit 30,5-10 m,10
+test,1 Speed limit 30,10-20 m,26
+test,1 Speed limit 30,20-30 m,15
+test,1 Speed limit 30,over 30 m,1
+test,2 Speed limit 50,5-10 m,15
+test,2 Speed limit 50,10-20 m,39
+test,2 Speed limit 50,20-30 m,17
+test,13 Yield,5-10 m,16
+test,13 Yield,10-20 m,38
+test,13 Yield,20-30 m,20
+test,13 Yield,over 30 m,4
+test,14 Stop,5-10 m,19
+test,14 Stop,10-20 m,35
+test,14 Stop,20-30 m,16
+test,14 Stop,over 30 m,3
