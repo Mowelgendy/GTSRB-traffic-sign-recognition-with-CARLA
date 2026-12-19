@@ -1,0 +1,46 @@
+model,kind,group,n,found_at_thr,recall_at_thr,found_at_best_f1,recall_at_best_f1,best_f1_threshold
+baseline,shape,round,83,79,0.9518,79,0.9518,0.15
+baseline,shape,rectangle,68,0,0.0,0,0.0,0.15
+baseline,shape,octagon,56,55,0.9821,52,0.9286,0.15
+baseline,shape,triangle,40,40,1.0,40,1.0,0.15
+baseline,shape,unknown,38,10,0.2632,10,0.2632,0.15
+baseline,weather,clear,58,34,0.5862,33,0.569,0.15
+baseline,weather,cloudy,54,37,0.6852,37,0.6852,0.15
+baseline,weather,rain,60,39,0.65,38,0.6333,0.15
+baseline,weather,dusk,57,37,0.6491,37,0.6491,0.15
+baseline,weather,night,56,37,0.6607,36,0.6429,0.15
+baseline,distance,5-10 m,36,23,0.6389,22,0.6111,0.15
+baseline,distance,10-20 m,119,83,0.6975,83,0.6975,0.15
+baseline,distance,20-30 m,83,59,0.7108,59,0.7108,0.15
+baseline,distance,over 30 m,9,9,1.0,7,0.7778,0.15
+baseline,distance,unknown,38,10,0.2632,10,0.2632,0.15
+r1_carla,shape,round,83,81,0.9759,81,0.9759,0.2976
+r1_carla,shape,rectangle,68,68,1.0,67,0.9853,0.2976
+r1_carla,shape,octagon,56,56,1.0,55,0.9821,0.2976
+r1_carla,shape,triangle,40,38,0.95,37,0.925,0.2976
+r1_carla,shape,unknown,38,38,1.0,36,0.9474,0.2976
+r1_carla,weather,clear,58,57,0.9828,55,0.9483,0.2976
+r1_carla,weather,cloudy,54,53,0.9815,52,0.963,0.2976
+r1_carla,weather,rain,60,60,1.0,58,0.9667,0.2976
+r1_carla,weather,dusk,57,55,0.9649,55,0.9649,0.2976
+r1_carla,weather,night,56,56,1.0,56,1.0,0.2976
+r1_carla,distance,5-10 m,36,36,1.0,35,0.9722,0.2976
+r1_carla,distance,10-20 m,119,119,1.0,119,1.0,0.2976
+r1_carla,distance,20-30 m,83,80,0.9639,79,0.9518,0.2976
+r1_carla,distance,over 30 m,9,8,0.8889,7,0.7778,0.2976
+r1_carla,distance,unknown,38,38,1.0,36,0.9474,0.2976
+r1_mixed,shape,round,83,82,0.988,81,0.9759,0.5071
+r1_mixed,shape,rectangle,68,68,1.0,67,0.9853,0.5071
+r1_mixed,shape,octagon,56,56,1.0,54,0.9643,0.5071
+r1_mixed,shape,triangle,40,40,1.0,39,0.975,0.5071
+r1_mixed,shape,unknown,38,37,0.9737,35,0.9211,0.5071
+r1_mixed,weather,clear,58,57,0.9828,56,0.9655,0.5071
+r1_mixed,weather,cloudy,54,54,1.0,52,0.963,0.5071
+r1_mixed,weather,rain,60,60,1.0,60,1.0,0.5071
+r1_mixed,weather,dusk,57,56,0.9825,54,0.9474,0.5071
+r1_mixed,weather,night,56,56,1.0,54,0.9643,0.5071
+r1_mixed,distance,5-10 m,36,36,1.0,36,1.0,0.5071
+r1_mixed,distance,10-20 m,119,119,1.0,119,1.0,0.5071
+r1_mixed,distance,20-30 m,83,82,0.988,79,0.9518,0.5071
+r1_mixed,distance,over 30 m,9,9,1.0,7,0.7778,0.5071
+r1_mixed,distance,unknown,38,37,0.9737,35,0.9211,0.5071
