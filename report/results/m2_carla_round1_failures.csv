@@ -1,0 +1,9 @@
+id,kind,image,box,shape,weather,distance,score
+M1,missed,Town04_dusk_s2003_00012.png,"[803, 347, 819, 362]",round,dusk,20-30 m,0.0
+M2,missed,Town07_clear_s2020_00002.png,"[955, 38, 998, 77]",unknown,clear,unknown,0.003
+F1,false box,Town05_night_s2014_00001.png,"[714, 318, 729, 337]",,night,,0.868
+F2,false box,Town07_dusk_s2023_00007.png,"[1045, 217, 1163, 323]",,dusk,,0.832
+F3,false box,Town07_cloudy_s2021_00001.png,"[690, 338, 703, 354]",,cloudy,,0.681
+F4,false box,Town04_dusk_s2003_00014.png,"[1146, 231, 1279, 356]",,dusk,,0.674
+F5,false box,Town07_rain_s2022_00017.png,"[715, 341, 726, 355]",,rain,,0.656
+F6,false box,Town04_rain_s2002_00001.png,"[700, 346, 715, 360]",,rain,,0.648

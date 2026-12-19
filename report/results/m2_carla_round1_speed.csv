@@ -1,0 +1,4 @@
+model,device,imgsz,detect_ms_median
+baseline,NVIDIA GeForce RTX 3050 Laptop GPU,1280,19.4
+r1_carla,NVIDIA GeForce RTX 3050 Laptop GPU,1280,12.2
+r1_mixed,NVIDIA GeForce RTX 3050 Laptop GPU,1280,12.4
