@@ -364,6 +364,39 @@ The wrong announcements on test come from the US speed limit 50 crops. It is the
 - **0.40 is the candidate if more signs should be announced.** It had no wrong announcements on train+val and announces 7 points more signs on test. It needs the end-to-end CARLA test with real drives (M3-09) before switching, because the one class that is missing from train+val produced its only wrong announcements.
 - **Do not go to 0.30.** Wrong classes of unfamiliar signs pass in large numbers, and voting cannot remove them.
 
+## Round 1: fine-tuning on CARLA (M2-07)
+
+**Why.** M3-07 showed that the detector finds 0 of the 68 rectangular (US-style) speed limits on CARLA val, and only 0.646 of all signs at the 0.10 threshold. The classifier is not the problem (it reads 0.946 to 0.993 of the boxes it is given), so the detector gets the first round of CARLA data.
+
+**What was run** (`finetune_carla.py`, the same recipe for both runs: start from `best_n1280.pt`, 40 epochs, 1280 px, seed 42, strong augmentation as in M2-04, optimizer auto):
+
+| Run | Training data | Notes |
+|---|---|---|
+| `r1_carla` | `carla_full` train only (1,500 frames, Town04 to Town07) | CARLA only |
+| `r1_mixed` | `carla_full` train + GTSDB train (600 images) | CARLA and real photos together |
+
+CARLA val (300 frames) chose the best epoch and the winner. CARLA test (Town15) was not opened. Both runs were trained on a laptop RTX 3050 with 4 GB, so the batch size is 4 instead of 16 (about 1 hour per run). Ultralytics accumulates gradients to a nominal batch of 64 (`nbs=64`), so the update size is the same as with batch 16; the normalization statistics are a little noisier.
+
+**Results** (`carla_eval.py`, detection threshold 0.10, IoU 0.5; files `m2_carla_round1*.csv`):
+
+| | baseline (`best_n1280.pt`) | `r1_carla` | `r1_mixed` |
+|---|---|---|---|
+| CARLA val recall | 0.646 | 0.986 | **0.993** |
+| CARLA val precision | 0.852 | 0.906 | 0.893 |
+| Rectangular speed limits found | 0 / 68 | 68 / 68 | **68 / 68** |
+| Speed limit 40, 90 and untyped plates ("unknown" shape) | 0.263 | 1.000 | 0.974 |
+| GTSDB val recall | 0.945 | **0.490** | **0.956** |
+| GTSDB val precision | 0.939 | 0.656 | 0.910 |
+
+- **`r1_carla` forgets real photos.** GTSDB recall falls from 0.945 to 0.490, far more than the 0.02 allowed by the issue, so it is rejected.
+- **`r1_mixed` is chosen.** It keeps GTSDB (0.956 against 0.945) and learns CARLA, including all 68 rectangles. Recall is above 0.97 in every weather and at every distance in the table `m2_carla_round1_breakdown.csv`.
+- **A cost.** GTSDB precision at 0.10 goes from 0.939 to 0.910, so there are some more false boxes. The classifier's 0.50 threshold should reject most of them; the end-to-end rerun (M3-08) will show it.
+- **Speed.** The architecture is the same (YOLO11n at 1280 px), so the speed guard from M2-07 is not affected. The detect times in `m2_carla_round1_speed.csv` were measured on the 4 GB laptop GPU with the first model including warm-up, so they are not comparable with the 21.8 ms measured in M3-07.
+
+**Caveat: CARLA val is not a blind test.** The best epoch was picked on it, and its Town04, Town05 and Town07 frames come from the same towns as train (other seeds). The CARLA numbers above are therefore optimistic. The blind checks are the Town15 test (M3-08) and the towns that never appear in training in `carla_extra` (Town03 has rectangles; Town01 has round signs only).
+
+**Weights:** `r1_mixed` is `Detector/best_carla_r1.pt` on the Drive. It is an interim detector, to be replaced only if the second round with `carla_extra` (M2-12) beats it on the blind towns without losing GTSDB recall. `r1_carla` is kept as `Detector/best_carla_only_r1.pt` for the record. Not committed.
+
 ## Weights
 
 Not committed. Download the file and save it as `detector/weights/best.pt` (that is the name `detect()` loads).
