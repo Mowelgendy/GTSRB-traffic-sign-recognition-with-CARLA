@@ -1,0 +1,63 @@
+models,split,det_threshold,cls_threshold,group_type,group,frames,signs,found,correct,missed_by_detector,rejected_by_classifier,wrong_class,detector_recall,classifier_accuracy_on_found,end_to_end_rate,false_alarms_background,false_alarms_wrong_class,false_alarms_not_in_gtsrb,false_alarms_per_image,note,detector_md5,classifier_md5
+before,val,0.1,0.35,all,all,300,247,174,133,73,41,0,0.7045,0.7644,0.5385,8,0,2,0.0333,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,weather,clear,60,45,30,24,15,6,0,0.6667,0.8,0.5333,0,0,0,0.0,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,weather,cloudy,60,49,33,25,16,8,0,0.6735,0.7576,0.5102,0,0,1,0.0167,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,weather,rain,60,52,39,32,13,7,0,0.75,0.8205,0.6154,0,0,0,0.0,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,weather,dusk,60,54,37,27,17,10,0,0.6852,0.7297,0.5,7,0,0,0.1167,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,weather,night,60,47,35,25,12,10,0,0.7447,0.7143,0.5319,1,0,1,0.0333,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,distance,5-10 m,,36,23,16,13,7,0,0.6389,0.6957,0.4444,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,distance,10-20 m,,119,83,62,36,21,0,0.6975,0.747,0.521,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,distance,20-30 m,,83,59,48,24,11,0,0.7108,0.8136,0.5783,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,distance,over 30 m,,9,9,7,0,2,0,1.0,0.7778,0.7778,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,1 Speed limit 30 (rectangle),,37,0,0,37,0,0,0.0,,0.0,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,1 Speed limit 30 (round),,33,29,27,4,2,0,0.8788,0.931,0.8182,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,3 Speed limit 60 (rectangle),,31,0,0,31,0,0,0.0,,0.0,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,3 Speed limit 60 (round),,50,50,13,0,37,0,1.0,0.26,0.26,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,13 Yield,,40,40,39,0,1,0,1.0,0.975,0.975,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,14 Stop,,56,55,54,1,1,0,0.9821,0.9818,0.9643,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,val,0.1,0.35,class,"not in GTSRB (40, 90 or untyped)",,38,10,,28,,,0.2632,,,,,,,detector only,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+carla_ft,val,0.1,0.35,all,all,300,247,174,172,73,2,0,0.7045,0.9885,0.6964,20,0,4,0.08,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,weather,clear,60,45,30,29,15,1,0,0.6667,0.9667,0.6444,0,0,1,0.0167,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,weather,cloudy,60,49,33,33,16,0,0,0.6735,1.0,0.6735,0,0,2,0.0333,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,weather,rain,60,52,39,38,13,1,0,0.75,0.9744,0.7308,6,0,0,0.1,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,weather,dusk,60,54,37,37,17,0,0,0.6852,1.0,0.6852,13,0,0,0.2167,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,weather,night,60,47,35,35,12,0,0,0.7447,1.0,0.7447,1,0,1,0.0333,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,distance,5-10 m,,36,23,23,13,0,0,0.6389,1.0,0.6389,,,,,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,distance,10-20 m,,119,83,83,36,0,0,0.6975,1.0,0.6975,,,,,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,distance,20-30 m,,83,59,57,24,2,0,0.7108,0.9661,0.6867,,,,,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,distance,over 30 m,,9,9,9,0,0,0,1.0,1.0,1.0,,,,,optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,1 Speed limit 30 (rectangle),,37,0,0,37,0,0,0.0,,0.0,,,,,optimistic: carla_ft chose its epoch on val; indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,1 Speed limit 30 (round),,33,29,28,4,1,0,0.8788,0.9655,0.8485,,,,,optimistic: carla_ft chose its epoch on val; indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,3 Speed limit 60 (rectangle),,31,0,0,31,0,0,0.0,,0.0,,,,,optimistic: carla_ft chose its epoch on val; indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,3 Speed limit 60 (round),,50,50,50,0,0,0,1.0,1.0,1.0,,,,,optimistic: carla_ft chose its epoch on val; indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,13 Yield,,40,40,39,0,1,0,1.0,0.975,0.975,,,,,optimistic: carla_ft chose its epoch on val; indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,14 Stop,,56,55,55,1,0,0,0.9821,1.0,0.9821,,,,,optimistic: carla_ft chose its epoch on val; indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,val,0.1,0.35,class,"not in GTSRB (40, 90 or untyped)",,38,10,,28,,,0.2632,,,,,,,detector only; optimistic: carla_ft chose its epoch on val,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+before,test,0.1,0.35,all,all,300,274,148,140,126,8,0,0.5401,0.9459,0.5109,102,0,0,0.34,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,weather,clear,60,54,33,33,21,0,0,0.6111,1.0,0.6111,14,0,0,0.2333,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,weather,cloudy,60,57,30,30,27,0,0,0.5263,1.0,0.5263,18,0,0,0.3,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,weather,rain,60,55,24,23,31,1,0,0.4364,0.9583,0.4182,12,0,0,0.2,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,weather,dusk,60,54,28,28,26,0,0,0.5185,1.0,0.5185,39,0,0,0.65,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,weather,night,60,54,33,26,21,7,0,0.6111,0.7879,0.4815,19,0,0,0.3167,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,distance,5-10 m,,60,33,33,27,0,0,0.55,1.0,0.55,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,distance,10-20 m,,138,72,69,66,3,0,0.5217,0.9583,0.5,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,distance,20-30 m,,68,36,32,32,4,0,0.5294,0.8889,0.4706,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,distance,over 30 m,,8,7,6,1,1,0,0.875,0.8571,0.75,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,class,1 Speed limit 30 (rectangle),,52,0,0,52,0,0,0.0,,0.0,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,class,2 Speed limit 50 (rectangle),,71,0,0,71,0,0,0.0,,0.0,,,,,indicative (under 100 signs); not fully blind: Member 1 compared 4 classifiers on Town15 and added synthetic plates after class 2 failed there (about 10 physical signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,class,13 Yield,,78,78,77,0,1,0,1.0,0.9872,0.9872,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+before,test,0.1,0.35,class,14 Stop,,73,70,63,3,7,0,0.9589,0.9,0.863,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+carla_ft,test,0.1,0.35,all,all,300,274,148,147,126,1,0,0.5401,0.9932,0.5365,106,0,0,0.3533,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,weather,clear,60,54,33,33,21,0,0,0.6111,1.0,0.6111,15,0,0,0.25,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,weather,cloudy,60,57,30,30,27,0,0,0.5263,1.0,0.5263,18,0,0,0.3,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,weather,rain,60,55,24,24,31,0,0,0.4364,1.0,0.4364,11,0,0,0.1833,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,weather,dusk,60,54,28,28,26,0,0,0.5185,1.0,0.5185,39,0,0,0.65,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,weather,night,60,54,33,32,21,1,0,0.6111,0.9697,0.5926,23,0,0,0.3833,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,distance,5-10 m,,60,33,33,27,0,0,0.55,1.0,0.55,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,distance,10-20 m,,138,72,72,66,0,0,0.5217,1.0,0.5217,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,distance,20-30 m,,68,36,35,32,1,0,0.5294,0.9722,0.5147,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,distance,over 30 m,,8,7,7,1,0,0,0.875,1.0,0.875,,,,,,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,class,1 Speed limit 30 (rectangle),,52,0,0,52,0,0,0.0,,0.0,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,class,2 Speed limit 50 (rectangle),,71,0,0,71,0,0,0.0,,0.0,,,,,indicative (under 100 signs); not fully blind: Member 1 compared 4 classifiers on Town15 and added synthetic plates after class 2 failed there (about 10 physical signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,class,13 Yield,,78,78,78,0,0,0,1.0,1.0,1.0,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+carla_ft,test,0.1,0.35,class,14 Stop,,73,70,69,3,1,0,0.9589,0.9857,0.9452,,,,,indicative (under 100 signs),747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479

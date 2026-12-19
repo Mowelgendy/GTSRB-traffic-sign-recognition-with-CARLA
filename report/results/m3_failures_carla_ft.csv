@@ -1,0 +1,13 @@
+models,image,weather,missed,wrong class,false box
+carla_ft,images/test/Town15_dusk_s3003_00035.png,dusk,1,0,1
+carla_ft,images/test/Town15_dusk_s3003_00008.png,dusk,0,0,2
+carla_ft,images/test/Town15_dusk_s3003_00009.png,dusk,0,0,2
+carla_ft,images/test/Town15_dusk_s3003_00006.png,dusk,0,0,2
+carla_ft,images/test/Town15_cloudy_s3001_00046.png,cloudy,1,0,1
+carla_ft,images/test/Town15_dusk_s3003_00007.png,dusk,0,0,2
+carla_ft,images/test/Town15_night_s3004_00011.png,night,0,0,2
+carla_ft,images/test/Town15_rain_s3002_00048.png,rain,1,0,1
+carla_ft,images/test/Town15_dusk_s3003_00005.png,dusk,0,0,2
+carla_ft,images/test/Town15_cloudy_s3001_00041.png,cloudy,0,0,2
+carla_ft,images/test/Town15_cloudy_s3001_00047.png,cloudy,1,0,1
+carla_ft,images/test/Town15_rain_s3002_00049.png,rain,1,0,1
