@@ -12,8 +12,8 @@
    can be recovered from it and enhancing it would only amplify noise.
 
 Not handled: over-exposed pixels (clipped white has no detail left), blur and noise.
-The thresholds are starting values (from the image-enhancement mini-project) and must
-be checked on real frames:
+The thresholds are starting values (from the image-enhancement mini-project, now in
+enhance_config.json) and must be checked on real frames:
 
     python -m preprocess.enhance --check data/gtsdb_yolo/images/val --n 40
     python -m preprocess.enhance --help
@@ -21,22 +21,54 @@ be checked on real frames:
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import random
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-DARK_EXPOSURE = 60.0     # mean grey below this: the frame is dark
-LOW_CONTRAST = 80.0      # P95 - P5 below this: the frame is flat
-BLACK_EXPOSURE = 5.0     # mean grey below this: too dark to recover, leave it alone
-TARGET_EXPOSURE = 100.0  # the gamma step aims for this mean grey
-MIN_GAMMA = 0.35         # never brighten more strongly than this
-MIN_RANGE = 20           # the stretch needs at least this many grey levels in the frame
-MAX_GAIN = 3.0           # the stretch never multiplies contrast by more than this
-STRETCH_TOP = 240        # the stretch maps the 99th percentile to this, keeping highlights safe
-STRETCH_FLOOR = 15       # and the 1st percentile to this, so a flat background does not turn pure black
-SAMPLE_STEP = 2          # measure on every 2nd pixel (4x faster, same result in practice)
+# The thresholds live in preprocess/enhance_config.json (or the file named by the environment
+# variable ENHANCE_CONFIG), so that they can be changed and tested without editing the code.
+# These are the starting values, used for any key the file does not contain.
+_DEFAULTS = {
+    "dark_exposure": 60.0,     # mean grey below this: the frame is dark
+    "low_contrast": 80.0,      # P95 - P5 below this: the frame is flat
+    "black_exposure": 5.0,     # mean grey below this: too dark to recover, leave it alone
+    "target_exposure": 100.0,  # the gamma step aims for this mean grey
+    "min_gamma": 0.35,         # never brighten more strongly than this
+    "min_range": 20,           # the stretch needs at least this many grey levels in the frame
+    "max_gain": 3.0,           # the stretch never multiplies contrast by more than this
+    "stretch_top": 240,        # the stretch maps the 99th percentile to this, keeping highlights safe
+    "stretch_floor": 15,       # and the 1st percentile to this, so a flat background does not turn pure black
+    "sample_step": 2,          # measure on every 2nd pixel (4x faster, same result in practice)
+}
+CONFIG_PATH = Path(os.environ.get("ENHANCE_CONFIG", Path(__file__).with_name("enhance_config.json")))
+
+
+def _load_config() -> dict:
+    cfg = dict(_DEFAULTS)
+    if CONFIG_PATH.exists():
+        loaded = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        unknown = set(loaded) - set(_DEFAULTS)
+        if unknown:
+            raise ValueError(f"unknown keys in {CONFIG_PATH}: {sorted(unknown)}")
+        cfg.update(loaded)
+    return cfg
+
+
+CONFIG = _load_config()
+DARK_EXPOSURE = CONFIG["dark_exposure"]
+LOW_CONTRAST = CONFIG["low_contrast"]
+BLACK_EXPOSURE = CONFIG["black_exposure"]
+TARGET_EXPOSURE = CONFIG["target_exposure"]
+MIN_GAMMA = CONFIG["min_gamma"]
+MIN_RANGE = CONFIG["min_range"]
+MAX_GAIN = CONFIG["max_gain"]
+STRETCH_TOP = CONFIG["stretch_top"]
+STRETCH_FLOOR = CONFIG["stretch_floor"]
+SAMPLE_STEP = CONFIG["sample_step"]
 
 
 def _grey(frame: np.ndarray) -> np.ndarray:
