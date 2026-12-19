@@ -1,0 +1,401 @@
+image,weather,map,exposure,contrast,applied,signs
+images/extra_val/Town02_clear_s6000_00000.png,clear,Town02,143.9,186.0,none,1
+images/extra_val/Town02_clear_s6000_00009.png,clear,Town02,140.8,193.0,none,1
+images/extra_val/Town02_clear_s6000_00010.png,clear,Town02,137.7,193.0,none,2
+images/extra_val/Town02_clear_s6000_00011.png,clear,Town02,132.7,194.0,none,2
+images/extra_val/Town02_clear_s6000_00013.png,clear,Town02,135.5,189.0,none,1
+images/extra_val/Town02_clear_s6000_00014.png,clear,Town02,128.7,198.0,none,1
+images/extra_val/Town02_clear_s6000_00015.png,clear,Town02,128.8,198.0,none,1
+images/extra_val/Town02_clear_s6000_00016.png,clear,Town02,127.5,196.0,none,1
+images/extra_val/Town02_clear_s6000_00017.png,clear,Town02,125.6,199.0,none,1
+images/extra_val/Town02_clear_s6000_00022.png,clear,Town02,150.6,171.0,none,1
+images/extra_val/Town02_clear_s6000_00023.png,clear,Town02,149.8,179.0,none,1
+images/extra_val/Town02_clear_s6000_00024.png,clear,Town02,152.8,164.0,none,1
+images/extra_val/Town02_clear_s6000_00025.png,clear,Town02,153.2,166.0,none,1
+images/extra_val/Town02_clear_s6000_00026.png,clear,Town02,149.8,174.0,none,1
+images/extra_val/Town02_clear_s6000_00027.png,clear,Town02,146.4,183.0,none,2
+images/extra_val/Town02_clear_s6000_00028.png,clear,Town02,149.7,168.0,none,1
+images/extra_val/Town02_clear_s6000_00029.png,clear,Town02,148.7,172.0,none,1
+images/extra_val/Town02_clear_s6000_00030.png,clear,Town02,131.8,198.0,none,2
+images/extra_val/Town02_clear_s6000_00031.png,clear,Town02,135.4,192.0,none,2
+images/extra_val/Town02_clear_s6000_00032.png,clear,Town02,135.1,193.0,none,2
+images/extra_val/Town02_clear_s6000_00033.png,clear,Town02,134.1,196.0,none,2
+images/extra_val/Town02_clear_s6000_00034.png,clear,Town02,127.8,198.0,none,2
+images/extra_val/Town02_clear_s6000_00035.png,clear,Town02,125.2,198.0,none,1
+images/extra_val/Town02_clear_s6000_00036.png,clear,Town02,123.9,197.0,none,1
+images/extra_val/Town02_clear_s6000_00037.png,clear,Town02,129.9,198.0,none,1
+images/extra_val/Town02_clear_s6000_00038.png,clear,Town02,132.3,197.0,none,1
+images/extra_val/Town02_clear_s6000_00039.png,clear,Town02,133.6,198.0,none,1
+images/extra_val/Town02_cloudy_s6001_00000.png,cloudy,Town02,135.5,169.0,none,2
+images/extra_val/Town02_cloudy_s6001_00001.png,cloudy,Town02,103.7,193.0,none,1
+images/extra_val/Town02_cloudy_s6001_00002.png,cloudy,Town02,127.6,173.0,none,2
+images/extra_val/Town02_cloudy_s6001_00003.png,cloudy,Town02,131.5,161.0,none,2
+images/extra_val/Town02_cloudy_s6001_00004.png,cloudy,Town02,139.9,145.0,none,1
+images/extra_val/Town02_cloudy_s6001_00005.png,cloudy,Town02,143.2,143.0,none,1
+images/extra_val/Town02_cloudy_s6001_00006.png,cloudy,Town02,143.6,143.0,none,1
+images/extra_val/Town02_cloudy_s6001_00007.png,cloudy,Town02,143.2,144.0,none,1
+images/extra_val/Town02_cloudy_s6001_00008.png,cloudy,Town02,143.2,144.0,none,1
+images/extra_val/Town02_cloudy_s6001_00009.png,cloudy,Town02,141.7,147.0,none,1
+images/extra_val/Town02_cloudy_s6001_00010.png,cloudy,Town02,139.2,148.0,none,1
+images/extra_val/Town02_cloudy_s6001_00013.png,cloudy,Town02,128.9,162.0,none,1
+images/extra_val/Town02_cloudy_s6001_00014.png,cloudy,Town02,129.1,164.0,none,2
+images/extra_val/Town02_cloudy_s6001_00015.png,cloudy,Town02,124.4,164.0,none,2
+images/extra_val/Town02_cloudy_s6001_00021.png,cloudy,Town02,136.5,153.0,none,2
+images/extra_val/Town02_cloudy_s6001_00022.png,cloudy,Town02,136.3,154.0,none,2
+images/extra_val/Town02_cloudy_s6001_00023.png,cloudy,Town02,137.5,153.0,none,2
+images/extra_val/Town02_cloudy_s6001_00024.png,cloudy,Town02,134.0,154.0,none,2
+images/extra_val/Town02_cloudy_s6001_00025.png,cloudy,Town02,118.7,178.0,none,2
+images/extra_val/Town02_cloudy_s6001_00026.png,cloudy,Town02,114.0,174.0,none,2
+images/extra_val/Town02_cloudy_s6001_00027.png,cloudy,Town02,108.9,176.0,none,1
+images/extra_val/Town02_cloudy_s6001_00028.png,cloudy,Town02,104.5,146.0,none,1
+images/extra_val/Town02_cloudy_s6001_00029.png,cloudy,Town02,107.8,196.0,none,1
+images/extra_val/Town02_cloudy_s6001_00030.png,cloudy,Town02,128.6,161.0,none,1
+images/extra_val/Town02_cloudy_s6001_00036.png,cloudy,Town02,124.6,183.0,none,1
+images/extra_val/Town02_cloudy_s6001_00037.png,cloudy,Town02,133.2,151.0,none,1
+images/extra_val/Town02_cloudy_s6001_00038.png,cloudy,Town02,130.7,155.0,none,1
+images/extra_val/Town02_cloudy_s6001_00039.png,cloudy,Town02,129.0,161.0,none,1
+images/extra_val/Town02_dusk_s6003_00000.png,dusk,Town02,127.0,220.0,none,1
+images/extra_val/Town02_dusk_s6003_00001.png,dusk,Town02,137.1,211.0,none,1
+images/extra_val/Town02_dusk_s6003_00002.png,dusk,Town02,138.7,199.0,none,1
+images/extra_val/Town02_dusk_s6003_00003.png,dusk,Town02,138.4,199.0,none,1
+images/extra_val/Town02_dusk_s6003_00004.png,dusk,Town02,139.2,198.0,none,1
+images/extra_val/Town02_dusk_s6003_00008.png,dusk,Town02,140.9,197.0,none,1
+images/extra_val/Town02_dusk_s6003_00016.png,dusk,Town02,108.6,153.0,none,1
+images/extra_val/Town02_dusk_s6003_00017.png,dusk,Town02,110.3,153.0,none,2
+images/extra_val/Town02_dusk_s6003_00018.png,dusk,Town02,107.0,155.0,none,2
+images/extra_val/Town02_dusk_s6003_00019.png,dusk,Town02,109.3,158.0,none,2
+images/extra_val/Town02_dusk_s6003_00024.png,dusk,Town02,94.1,124.0,none,1
+images/extra_val/Town02_dusk_s6003_00025.png,dusk,Town02,96.2,122.0,none,1
+images/extra_val/Town02_dusk_s6003_00026.png,dusk,Town02,98.0,131.0,none,1
+images/extra_val/Town02_dusk_s6003_00027.png,dusk,Town02,96.9,127.0,none,1
+images/extra_val/Town02_dusk_s6003_00028.png,dusk,Town02,97.4,129.0,none,1
+images/extra_val/Town02_dusk_s6003_00029.png,dusk,Town02,90.2,170.0,none,1
+images/extra_val/Town02_dusk_s6003_00030.png,dusk,Town02,94.2,163.0,none,1
+images/extra_val/Town02_dusk_s6003_00031.png,dusk,Town02,96.3,164.0,none,1
+images/extra_val/Town02_dusk_s6003_00032.png,dusk,Town02,95.7,170.0,none,1
+images/extra_val/Town02_dusk_s6003_00033.png,dusk,Town02,95.4,170.0,none,2
+images/extra_val/Town02_dusk_s6003_00034.png,dusk,Town02,96.7,171.0,none,2
+images/extra_val/Town02_dusk_s6003_00035.png,dusk,Town02,97.3,170.0,none,2
+images/extra_val/Town02_dusk_s6003_00036.png,dusk,Town02,99.4,172.0,none,2
+images/extra_val/Town02_dusk_s6003_00037.png,dusk,Town02,101.6,172.0,none,2
+images/extra_val/Town02_dusk_s6003_00038.png,dusk,Town02,100.4,164.0,none,2
+images/extra_val/Town02_dusk_s6003_00039.png,dusk,Town02,101.1,164.0,none,2
+images/extra_val/Town02_night_s6004_00000.png,night,Town02,139.9,195.0,none,2
+images/extra_val/Town02_night_s6004_00001.png,night,Town02,143.7,195.0,none,2
+images/extra_val/Town02_night_s6004_00002.png,night,Town02,144.4,190.0,none,2
+images/extra_val/Town02_night_s6004_00003.png,night,Town02,138.1,206.0,none,2
+images/extra_val/Town02_night_s6004_00004.png,night,Town02,138.3,196.0,none,2
+images/extra_val/Town02_night_s6004_00005.png,night,Town02,142.7,195.0,none,2
+images/extra_val/Town02_night_s6004_00006.png,night,Town02,148.0,190.0,none,1
+images/extra_val/Town02_night_s6004_00007.png,night,Town02,152.3,170.0,none,1
+images/extra_val/Town02_night_s6004_00013.png,night,Town02,141.1,192.0,none,2
+images/extra_val/Town02_night_s6004_00014.png,night,Town02,146.1,194.0,none,1
+images/extra_val/Town02_night_s6004_00015.png,night,Town02,151.9,173.0,none,1
+images/extra_val/Town02_night_s6004_00016.png,night,Town02,151.1,170.0,none,1
+images/extra_val/Town02_night_s6004_00017.png,night,Town02,150.0,167.0,none,1
+images/extra_val/Town02_night_s6004_00023.png,night,Town02,148.8,184.0,none,1
+images/extra_val/Town02_night_s6004_00024.png,night,Town02,148.1,188.0,none,1
+images/extra_val/Town02_night_s6004_00025.png,night,Town02,143.0,189.0,none,1
+images/extra_val/Town02_night_s6004_00026.png,night,Town02,138.1,199.0,none,1
+images/extra_val/Town02_night_s6004_00027.png,night,Town02,139.2,204.0,none,1
+images/extra_val/Town02_night_s6004_00028.png,night,Town02,144.5,203.0,none,1
+images/extra_val/Town02_night_s6004_00029.png,night,Town02,168.4,159.0,none,1
+images/extra_val/Town02_night_s6004_00030.png,night,Town02,169.6,156.0,none,2
+images/extra_val/Town02_night_s6004_00031.png,night,Town02,171.7,153.0,none,2
+images/extra_val/Town02_night_s6004_00032.png,night,Town02,167.9,155.0,none,2
+images/extra_val/Town02_night_s6004_00033.png,night,Town02,163.3,163.0,none,2
+images/extra_val/Town02_night_s6004_00034.png,night,Town02,158.7,168.0,none,2
+images/extra_val/Town02_night_s6004_00035.png,night,Town02,157.6,171.0,none,2
+images/extra_val/Town02_night_s6004_00036.png,night,Town02,158.0,175.0,none,1
+images/extra_val/Town02_night_s6004_00037.png,night,Town02,157.1,177.0,none,1
+images/extra_val/Town02_night_s6004_00038.png,night,Town02,159.1,177.0,none,1
+images/extra_val/Town02_night_s6004_00039.png,night,Town02,159.8,177.0,none,1
+images/extra_val/Town02_rain_s6002_00006.png,rain,Town02,102.3,83.0,none,1
+images/extra_val/Town02_rain_s6002_00007.png,rain,Town02,99.3,87.0,none,1
+images/extra_val/Town02_rain_s6002_00008.png,rain,Town02,98.7,93.0,none,2
+images/extra_val/Town02_rain_s6002_00009.png,rain,Town02,96.9,93.0,none,2
+images/extra_val/Town02_rain_s6002_00010.png,rain,Town02,96.8,94.0,none,2
+images/extra_val/Town02_rain_s6002_00011.png,rain,Town02,97.5,88.0,none,2
+images/extra_val/Town02_rain_s6002_00012.png,rain,Town02,95.1,101.0,none,1
+images/extra_val/Town02_rain_s6002_00013.png,rain,Town02,89.4,110.0,none,2
+images/extra_val/Town02_rain_s6002_00014.png,rain,Town02,93.2,105.0,none,2
+images/extra_val/Town02_rain_s6002_00015.png,rain,Town02,95.4,101.0,none,1
+images/extra_val/Town02_rain_s6002_00016.png,rain,Town02,94.1,108.0,none,1
+images/extra_val/Town02_rain_s6002_00017.png,rain,Town02,92.9,114.0,none,1
+images/extra_val/Town02_rain_s6002_00018.png,rain,Town02,95.1,106.0,none,1
+images/extra_val/Town02_rain_s6002_00019.png,rain,Town02,86.0,108.0,none,1
+images/extra_val/Town02_rain_s6002_00022.png,rain,Town02,89.6,88.0,none,1
+images/extra_val/Town02_rain_s6002_00023.png,rain,Town02,84.9,98.0,none,1
+images/extra_val/Town02_rain_s6002_00024.png,rain,Town02,85.5,106.0,none,1
+images/extra_val/Town02_rain_s6002_00030.png,rain,Town02,88.7,131.0,none,1
+images/extra_val/Town02_rain_s6002_00031.png,rain,Town02,87.7,133.0,none,1
+images/extra_val/Town02_rain_s6002_00032.png,rain,Town02,90.5,123.0,none,1
+images/extra_val/Town02_rain_s6002_00033.png,rain,Town02,91.7,123.0,none,1
+images/extra_val/Town02_rain_s6002_00034.png,rain,Town02,89.6,118.0,none,1
+images/extra_val/Town02_rain_s6002_00035.png,rain,Town02,82.7,123.0,none,1
+images/extra_val/Town02_rain_s6002_00036.png,rain,Town02,89.8,114.0,none,1
+images/extra_val/Town02_rain_s6002_00037.png,rain,Town02,85.0,119.0,none,1
+images/extra_val/Town02_rain_s6002_00038.png,rain,Town02,90.9,91.0,none,1
+images/extra_val/Town02_rain_s6002_00039.png,rain,Town02,89.8,100.0,none,1
+images/extra_val/Town03_clear_s6010_00007.png,clear,Town03,167.6,149.0,none,1
+images/extra_val/Town03_clear_s6010_00008.png,clear,Town03,167.1,149.0,none,1
+images/extra_val/Town03_clear_s6010_00009.png,clear,Town03,166.8,148.0,none,1
+images/extra_val/Town03_clear_s6010_00010.png,clear,Town03,165.9,150.0,none,1
+images/extra_val/Town03_clear_s6010_00011.png,clear,Town03,163.9,156.0,none,1
+images/extra_val/Town03_clear_s6010_00012.png,clear,Town03,165.7,161.0,none,1
+images/extra_val/Town03_clear_s6010_00015.png,clear,Town03,160.9,152.0,none,1
+images/extra_val/Town03_clear_s6010_00016.png,clear,Town03,159.9,151.0,none,1
+images/extra_val/Town03_clear_s6010_00017.png,clear,Town03,160.0,153.0,none,1
+images/extra_val/Town03_clear_s6010_00018.png,clear,Town03,157.5,152.0,none,1
+images/extra_val/Town03_clear_s6010_00019.png,clear,Town03,157.3,156.0,none,1
+images/extra_val/Town03_clear_s6010_00020.png,clear,Town03,147.6,148.0,none,1
+images/extra_val/Town03_clear_s6010_00021.png,clear,Town03,165.7,128.0,none,1
+images/extra_val/Town03_clear_s6010_00022.png,clear,Town03,166.1,129.0,none,1
+images/extra_val/Town03_clear_s6010_00023.png,clear,Town03,165.8,131.0,none,1
+images/extra_val/Town03_clear_s6010_00024.png,clear,Town03,165.6,132.0,none,2
+images/extra_val/Town03_clear_s6010_00025.png,clear,Town03,165.1,137.0,none,2
+images/extra_val/Town03_clear_s6010_00026.png,clear,Town03,163.6,139.0,none,1
+images/extra_val/Town03_clear_s6010_00027.png,clear,Town03,160.9,135.0,none,1
+images/extra_val/Town03_clear_s6010_00028.png,clear,Town03,159.5,127.0,none,1
+images/extra_val/Town03_clear_s6010_00029.png,clear,Town03,160.9,128.0,none,1
+images/extra_val/Town03_clear_s6010_00030.png,clear,Town03,161.6,131.0,none,1
+images/extra_val/Town03_clear_s6010_00031.png,clear,Town03,160.3,135.0,none,1
+images/extra_val/Town03_clear_s6010_00032.png,clear,Town03,148.1,161.0,none,1
+images/extra_val/Town03_clear_s6010_00033.png,clear,Town03,148.4,172.0,none,1
+images/extra_val/Town03_clear_s6010_00034.png,clear,Town03,146.6,173.0,none,1
+images/extra_val/Town03_clear_s6010_00035.png,clear,Town03,145.5,162.0,none,1
+images/extra_val/Town03_clear_s6010_00036.png,clear,Town03,146.9,182.0,none,1
+images/extra_val/Town03_cloudy_s6011_00000.png,cloudy,Town03,141.5,93.0,none,1
+images/extra_val/Town03_cloudy_s6011_00001.png,cloudy,Town03,141.9,89.0,none,1
+images/extra_val/Town03_cloudy_s6011_00002.png,cloudy,Town03,142.0,92.0,none,1
+images/extra_val/Town03_cloudy_s6011_00003.png,cloudy,Town03,142.1,94.0,none,2
+images/extra_val/Town03_cloudy_s6011_00004.png,cloudy,Town03,142.1,97.0,none,1
+images/extra_val/Town03_cloudy_s6011_00005.png,cloudy,Town03,140.7,97.0,none,1
+images/extra_val/Town03_cloudy_s6011_00006.png,cloudy,Town03,138.5,93.0,none,1
+images/extra_val/Town03_cloudy_s6011_00007.png,cloudy,Town03,129.0,120.0,none,1
+images/extra_val/Town03_cloudy_s6011_00008.png,cloudy,Town03,130.5,132.0,none,1
+images/extra_val/Town03_cloudy_s6011_00009.png,cloudy,Town03,131.2,144.0,none,1
+images/extra_val/Town03_cloudy_s6011_00010.png,cloudy,Town03,128.8,125.0,none,1
+images/extra_val/Town03_cloudy_s6011_00011.png,cloudy,Town03,129.2,134.0,none,1
+images/extra_val/Town03_cloudy_s6011_00012.png,cloudy,Town03,131.6,140.0,none,1
+images/extra_val/Town03_cloudy_s6011_00022.png,cloudy,Town03,136.8,103.0,none,1
+images/extra_val/Town03_cloudy_s6011_00023.png,cloudy,Town03,136.8,103.0,none,1
+images/extra_val/Town03_cloudy_s6011_00024.png,cloudy,Town03,136.2,108.0,none,1
+images/extra_val/Town03_cloudy_s6011_00025.png,cloudy,Town03,134.9,111.0,none,1
+images/extra_val/Town03_cloudy_s6011_00026.png,cloudy,Town03,135.4,110.0,none,1
+images/extra_val/Town03_cloudy_s6011_00027.png,cloudy,Town03,126.3,121.0,none,1
+images/extra_val/Town03_cloudy_s6011_00028.png,cloudy,Town03,126.6,118.0,none,1
+images/extra_val/Town03_cloudy_s6011_00029.png,cloudy,Town03,125.2,117.0,none,1
+images/extra_val/Town03_cloudy_s6011_00030.png,cloudy,Town03,118.0,114.0,none,1
+images/extra_val/Town03_cloudy_s6011_00031.png,cloudy,Town03,142.6,100.0,none,1
+images/extra_val/Town03_cloudy_s6011_00032.png,cloudy,Town03,142.1,101.0,none,1
+images/extra_val/Town03_cloudy_s6011_00033.png,cloudy,Town03,142.4,103.0,none,1
+images/extra_val/Town03_cloudy_s6011_00034.png,cloudy,Town03,142.1,103.0,none,1
+images/extra_val/Town03_cloudy_s6011_00035.png,cloudy,Town03,140.9,107.0,none,1
+images/extra_val/Town03_cloudy_s6011_00036.png,cloudy,Town03,140.3,114.0,none,1
+images/extra_val/Town03_cloudy_s6011_00037.png,cloudy,Town03,140.6,115.0,none,1
+images/extra_val/Town03_cloudy_s6011_00038.png,cloudy,Town03,141.4,91.0,none,1
+images/extra_val/Town03_cloudy_s6011_00039.png,cloudy,Town03,141.6,91.0,none,1
+images/extra_val/Town03_dusk_s6013_00007.png,dusk,Town03,126.2,110.0,none,1
+images/extra_val/Town03_dusk_s6013_00008.png,dusk,Town03,126.8,111.0,none,1
+images/extra_val/Town03_dusk_s6013_00009.png,dusk,Town03,126.5,113.0,none,1
+images/extra_val/Town03_dusk_s6013_00010.png,dusk,Town03,125.2,115.0,none,1
+images/extra_val/Town03_dusk_s6013_00011.png,dusk,Town03,124.5,115.0,none,1
+images/extra_val/Town03_dusk_s6013_00013.png,dusk,Town03,110.8,131.0,none,1
+images/extra_val/Town03_dusk_s6013_00014.png,dusk,Town03,115.3,140.0,none,1
+images/extra_val/Town03_dusk_s6013_00015.png,dusk,Town03,113.2,131.0,none,1
+images/extra_val/Town03_dusk_s6013_00016.png,dusk,Town03,113.1,126.0,none,1
+images/extra_val/Town03_dusk_s6013_00017.png,dusk,Town03,114.2,209.0,none,1
+images/extra_val/Town03_dusk_s6013_00018.png,dusk,Town03,159.0,169.0,none,1
+images/extra_val/Town03_dusk_s6013_00019.png,dusk,Town03,159.2,167.0,none,1
+images/extra_val/Town03_dusk_s6013_00020.png,dusk,Town03,158.5,167.0,none,1
+images/extra_val/Town03_dusk_s6013_00021.png,dusk,Town03,157.8,170.0,none,1
+images/extra_val/Town03_dusk_s6013_00022.png,dusk,Town03,157.6,174.0,none,1
+images/extra_val/Town03_dusk_s6013_00023.png,dusk,Town03,99.3,126.0,none,1
+images/extra_val/Town03_dusk_s6013_00024.png,dusk,Town03,102.9,128.0,none,1
+images/extra_val/Town03_dusk_s6013_00025.png,dusk,Town03,100.7,128.0,none,1
+images/extra_val/Town03_dusk_s6013_00026.png,dusk,Town03,102.7,129.0,none,1
+images/extra_val/Town03_dusk_s6013_00027.png,dusk,Town03,134.0,103.0,none,1
+images/extra_val/Town03_dusk_s6013_00028.png,dusk,Town03,131.7,105.0,none,1
+images/extra_val/Town03_dusk_s6013_00029.png,dusk,Town03,129.1,106.0,none,1
+images/extra_val/Town03_dusk_s6013_00030.png,dusk,Town03,127.5,107.0,none,2
+images/extra_val/Town03_dusk_s6013_00031.png,dusk,Town03,123.6,111.0,none,2
+images/extra_val/Town03_dusk_s6013_00032.png,dusk,Town03,121.9,114.0,none,1
+images/extra_val/Town03_dusk_s6013_00033.png,dusk,Town03,121.0,108.0,none,1
+images/extra_val/Town03_dusk_s6013_00034.png,dusk,Town03,120.8,108.0,none,1
+images/extra_val/Town03_dusk_s6013_00039.png,dusk,Town03,124.9,105.0,none,1
+images/extra_val/Town03_night_s6014_00008.png,night,Town03,165.9,158.0,none,1
+images/extra_val/Town03_night_s6014_00009.png,night,Town03,167.6,158.0,none,1
+images/extra_val/Town03_night_s6014_00010.png,night,Town03,170.1,153.0,none,1
+images/extra_val/Town03_night_s6014_00011.png,night,Town03,173.6,148.0,none,1
+images/extra_val/Town03_night_s6014_00012.png,night,Town03,177.2,141.0,none,1
+images/extra_val/Town03_night_s6014_00013.png,night,Town03,175.9,143.0,none,1
+images/extra_val/Town03_night_s6014_00014.png,night,Town03,170.1,150.0,none,1
+images/extra_val/Town03_night_s6014_00016.png,night,Town03,170.1,129.0,none,1
+images/extra_val/Town03_night_s6014_00017.png,night,Town03,163.0,134.0,none,1
+images/extra_val/Town03_night_s6014_00018.png,night,Town03,159.7,135.0,none,1
+images/extra_val/Town03_night_s6014_00019.png,night,Town03,161.4,139.0,none,1
+images/extra_val/Town03_night_s6014_00020.png,night,Town03,165.9,143.0,none,1
+images/extra_val/Town03_night_s6014_00021.png,night,Town03,172.5,138.0,none,1
+images/extra_val/Town03_night_s6014_00022.png,night,Town03,155.8,133.0,none,1
+images/extra_val/Town03_night_s6014_00023.png,night,Town03,160.3,136.0,none,1
+images/extra_val/Town03_night_s6014_00024.png,night,Town03,167.0,136.0,none,1
+images/extra_val/Town03_night_s6014_00025.png,night,Town03,170.4,129.0,none,1
+images/extra_val/Town03_night_s6014_00026.png,night,Town03,169.8,130.0,none,1
+images/extra_val/Town03_night_s6014_00027.png,night,Town03,168.7,128.0,none,1
+images/extra_val/Town03_night_s6014_00028.png,night,Town03,162.2,133.0,none,2
+images/extra_val/Town03_night_s6014_00029.png,night,Town03,157.6,137.0,none,2
+images/extra_val/Town03_night_s6014_00030.png,night,Town03,156.7,136.0,none,1
+images/extra_val/Town03_night_s6014_00031.png,night,Town03,157.1,137.0,none,1
+images/extra_val/Town03_night_s6014_00032.png,night,Town03,159.8,137.0,none,1
+images/extra_val/Town03_night_s6014_00037.png,night,Town03,151.6,153.0,none,1
+images/extra_val/Town03_night_s6014_00038.png,night,Town03,146.5,160.0,none,1
+images/extra_val/Town03_night_s6014_00039.png,night,Town03,140.3,166.0,none,1
+images/extra_val/Town03_rain_s6012_00000.png,rain,Town03,128.9,62.0,stretch 79-170,1
+images/extra_val/Town03_rain_s6012_00001.png,rain,Town03,130.1,63.0,stretch 83-173,1
+images/extra_val/Town03_rain_s6012_00002.png,rain,Town03,130.6,64.0,stretch 84-173,1
+images/extra_val/Town03_rain_s6012_00003.png,rain,Town03,129.9,71.0,stretch 77-173,1
+images/extra_val/Town03_rain_s6012_00004.png,rain,Town03,128.1,80.0,none,1
+images/extra_val/Town03_rain_s6012_00005.png,rain,Town03,126.8,92.0,none,1
+images/extra_val/Town03_rain_s6012_00014.png,rain,Town03,132.9,64.0,stretch 84-175,1
+images/extra_val/Town03_rain_s6012_00015.png,rain,Town03,131.8,67.0,stretch 83-175,1
+images/extra_val/Town03_rain_s6012_00016.png,rain,Town03,129.7,72.0,stretch 71-174,1
+images/extra_val/Town03_rain_s6012_00017.png,rain,Town03,129.6,73.0,stretch 71-175,1
+images/extra_val/Town03_rain_s6012_00018.png,rain,Town03,126.2,62.0,stretch 70-176,1
+images/extra_val/Town03_rain_s6012_00019.png,rain,Town03,128.0,70.0,stretch 72-185,1
+images/extra_val/Town03_rain_s6012_00020.png,rain,Town03,127.9,64.0,stretch 73-180,1
+images/extra_val/Town03_rain_s6012_00021.png,rain,Town03,126.3,57.0,stretch 74-161,1
+images/extra_val/Town03_rain_s6012_00022.png,rain,Town03,126.2,58.0,stretch 74-162,1
+images/extra_val/Town03_rain_s6012_00023.png,rain,Town03,136.3,53.0,stretch 89-173,1
+images/extra_val/Town03_rain_s6012_00024.png,rain,Town03,135.4,55.0,stretch 86-172,1
+images/extra_val/Town03_rain_s6012_00025.png,rain,Town03,135.2,55.0,stretch 88-172,1
+images/extra_val/Town03_rain_s6012_00026.png,rain,Town03,135.9,54.0,stretch 90-172,2
+images/extra_val/Town03_rain_s6012_00027.png,rain,Town03,136.4,55.0,stretch 92-176,2
+images/extra_val/Town03_rain_s6012_00028.png,rain,Town03,136.3,55.0,stretch 92-175,1
+images/extra_val/Town03_rain_s6012_00029.png,rain,Town03,135.2,57.0,stretch 91-175,1
+images/extra_val/Town03_rain_s6012_00030.png,rain,Town03,134.2,60.0,stretch 84-174,1
+images/extra_val/Town03_rain_s6012_00031.png,rain,Town03,126.6,82.0,none,1
+images/extra_val/Town03_rain_s6012_00032.png,rain,Town03,127.8,73.0,stretch 53-171,2
+images/extra_val/Town03_rain_s6012_00033.png,rain,Town03,127.4,72.0,stretch 61-170,2
+images/extra_val/Town03_rain_s6012_00034.png,rain,Town03,127.2,80.0,none,1
+images/extra_val/Town03_rain_s6012_00035.png,rain,Town03,130.2,68.0,stretch 52-171,1
+images/extra_val/Town03_rain_s6012_00036.png,rain,Town03,132.6,59.0,stretch 78-171,1
+images/extra_val/Town03_rain_s6012_00037.png,rain,Town03,132.3,58.0,stretch 80-171,1
+images/extra_val/Town03_rain_s6012_00038.png,rain,Town03,130.5,61.0,stretch 73-171,1
+images/extra_val/Town03_rain_s6012_00039.png,rain,Town03,129.6,61.0,stretch 78-171,1
+images/extra_val/Town10HD_clear_s6020_00000.png,clear,Town10HD,72.8,137.0,none,1
+images/extra_val/Town10HD_clear_s6020_00001.png,clear,Town10HD,71.4,138.0,none,1
+images/extra_val/Town10HD_clear_s6020_00002.png,clear,Town10HD,74.6,149.0,none,1
+images/extra_val/Town10HD_clear_s6020_00003.png,clear,Town10HD,71.7,144.0,none,1
+images/extra_val/Town10HD_clear_s6020_00004.png,clear,Town10HD,70.5,145.0,none,1
+images/extra_val/Town10HD_clear_s6020_00005.png,clear,Town10HD,69.8,151.0,none,1
+images/extra_val/Town10HD_clear_s6020_00006.png,clear,Town10HD,72.4,162.0,none,1
+images/extra_val/Town10HD_clear_s6020_00013.png,clear,Town10HD,81.3,161.0,none,1
+images/extra_val/Town10HD_clear_s6020_00014.png,clear,Town10HD,79.8,175.0,none,1
+images/extra_val/Town10HD_clear_s6020_00015.png,clear,Town10HD,79.9,189.0,none,1
+images/extra_val/Town10HD_clear_s6020_00016.png,clear,Town10HD,88.8,188.0,none,1
+images/extra_val/Town10HD_clear_s6020_00017.png,clear,Town10HD,96.6,190.0,none,1
+images/extra_val/Town10HD_clear_s6020_00024.png,clear,Town10HD,75.9,155.0,none,1
+images/extra_val/Town10HD_clear_s6020_00025.png,clear,Town10HD,77.8,158.0,none,1
+images/extra_val/Town10HD_clear_s6020_00026.png,clear,Town10HD,76.9,145.0,none,1
+images/extra_val/Town10HD_clear_s6020_00027.png,clear,Town10HD,74.7,138.0,none,1
+images/extra_val/Town10HD_clear_s6020_00028.png,clear,Town10HD,69.7,137.0,none,1
+images/extra_val/Town10HD_clear_s6020_00029.png,clear,Town10HD,74.6,146.0,none,1
+images/extra_val/Town10HD_clear_s6020_00030.png,clear,Town10HD,72.5,154.0,none,1
+images/extra_val/Town10HD_clear_s6020_00031.png,clear,Town10HD,69.6,144.0,none,1
+images/extra_val/Town10HD_clear_s6020_00032.png,clear,Town10HD,69.2,147.0,none,1
+images/extra_val/Town10HD_clear_s6020_00033.png,clear,Town10HD,67.9,151.0,none,1
+images/extra_val/Town10HD_clear_s6020_00034.png,clear,Town10HD,68.6,156.0,none,1
+images/extra_val/Town10HD_clear_s6020_00035.png,clear,Town10HD,71.6,166.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00000.png,cloudy,Town10HD,76.6,117.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00001.png,cloudy,Town10HD,77.3,120.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00002.png,cloudy,Town10HD,77.2,130.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00003.png,cloudy,Town10HD,79.2,138.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00004.png,cloudy,Town10HD,87.0,145.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00012.png,cloudy,Town10HD,77.8,118.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00013.png,cloudy,Town10HD,77.2,127.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00014.png,cloudy,Town10HD,77.6,135.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00015.png,cloudy,Town10HD,84.9,146.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00016.png,cloudy,Town10HD,89.8,143.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00023.png,cloudy,Town10HD,77.4,127.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00024.png,cloudy,Town10HD,77.9,136.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00025.png,cloudy,Town10HD,85.2,146.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00026.png,cloudy,Town10HD,89.7,143.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00032.png,cloudy,Town10HD,73.7,126.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00033.png,cloudy,Town10HD,70.9,113.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00034.png,cloudy,Town10HD,73.6,120.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00035.png,cloudy,Town10HD,73.0,122.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00036.png,cloudy,Town10HD,72.4,125.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00037.png,cloudy,Town10HD,73.3,130.0,none,1
+images/extra_val/Town10HD_cloudy_s6021_00038.png,cloudy,Town10HD,75.5,134.0,none,1
+images/extra_val/Town10HD_dusk_s6023_00000.png,dusk,Town10HD,46.9,131.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00001.png,dusk,Town10HD,46.1,125.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00002.png,dusk,Town10HD,44.8,119.0,gamma 0.54,1
+images/extra_val/Town10HD_dusk_s6023_00003.png,dusk,Town10HD,45.9,122.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00004.png,dusk,Town10HD,46.8,118.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00005.png,dusk,Town10HD,47.6,118.0,gamma 0.56,1
+images/extra_val/Town10HD_dusk_s6023_00006.png,dusk,Town10HD,47.4,127.0,gamma 0.56,1
+images/extra_val/Town10HD_dusk_s6023_00007.png,dusk,Town10HD,48.0,130.0,gamma 0.56,1
+images/extra_val/Town10HD_dusk_s6023_00008.png,dusk,Town10HD,49.3,124.0,gamma 0.57,1
+images/extra_val/Town10HD_dusk_s6023_00009.png,dusk,Town10HD,50.7,125.0,gamma 0.58,1
+images/extra_val/Town10HD_dusk_s6023_00010.png,dusk,Town10HD,52.2,126.0,gamma 0.59,1
+images/extra_val/Town10HD_dusk_s6023_00011.png,dusk,Town10HD,54.2,129.0,gamma 0.60,1
+images/extra_val/Town10HD_dusk_s6023_00018.png,dusk,Town10HD,86.1,182.0,none,1
+images/extra_val/Town10HD_dusk_s6023_00019.png,dusk,Town10HD,89.6,175.0,none,1
+images/extra_val/Town10HD_dusk_s6023_00020.png,dusk,Town10HD,89.1,182.0,none,1
+images/extra_val/Town10HD_dusk_s6023_00021.png,dusk,Town10HD,89.0,189.0,none,1
+images/extra_val/Town10HD_dusk_s6023_00022.png,dusk,Town10HD,89.8,183.0,none,1
+images/extra_val/Town10HD_dusk_s6023_00030.png,dusk,Town10HD,46.4,115.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00031.png,dusk,Town10HD,47.4,114.0,gamma 0.56,1
+images/extra_val/Town10HD_dusk_s6023_00032.png,dusk,Town10HD,47.1,131.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00033.png,dusk,Town10HD,47.0,116.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00034.png,dusk,Town10HD,46.1,114.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00035.png,dusk,Town10HD,47.1,110.0,gamma 0.55,1
+images/extra_val/Town10HD_dusk_s6023_00036.png,dusk,Town10HD,48.5,113.0,gamma 0.56,1
+images/extra_val/Town10HD_dusk_s6023_00037.png,dusk,Town10HD,48.4,117.0,gamma 0.56,1
+images/extra_val/Town10HD_dusk_s6023_00038.png,dusk,Town10HD,50.0,121.0,gamma 0.57,1
+images/extra_val/Town10HD_dusk_s6023_00039.png,dusk,Town10HD,52.2,123.0,gamma 0.59,1
+images/extra_val/Town10HD_night_s6024_00000.png,night,Town10HD,170.8,107.0,none,1
+images/extra_val/Town10HD_night_s6024_00001.png,night,Town10HD,168.6,112.0,none,1
+images/extra_val/Town10HD_night_s6024_00002.png,night,Town10HD,166.5,119.0,none,1
+images/extra_val/Town10HD_night_s6024_00003.png,night,Town10HD,164.1,123.0,none,1
+images/extra_val/Town10HD_night_s6024_00004.png,night,Town10HD,166.8,123.0,none,1
+images/extra_val/Town10HD_night_s6024_00011.png,night,Town10HD,161.9,113.0,none,1
+images/extra_val/Town10HD_night_s6024_00012.png,night,Town10HD,162.7,110.0,none,1
+images/extra_val/Town10HD_night_s6024_00013.png,night,Town10HD,162.1,103.0,none,1
+images/extra_val/Town10HD_night_s6024_00014.png,night,Town10HD,162.5,102.0,none,1
+images/extra_val/Town10HD_night_s6024_00015.png,night,Town10HD,164.1,103.0,none,1
+images/extra_val/Town10HD_night_s6024_00016.png,night,Town10HD,162.8,104.0,none,1
+images/extra_val/Town10HD_night_s6024_00023.png,night,Town10HD,169.9,114.0,none,1
+images/extra_val/Town10HD_night_s6024_00024.png,night,Town10HD,168.4,116.0,none,1
+images/extra_val/Town10HD_night_s6024_00025.png,night,Town10HD,167.4,118.0,none,1
+images/extra_val/Town10HD_night_s6024_00026.png,night,Town10HD,165.4,123.0,none,1
+images/extra_val/Town10HD_night_s6024_00027.png,night,Town10HD,164.9,125.0,none,1
+images/extra_val/Town10HD_night_s6024_00028.png,night,Town10HD,167.8,124.0,none,1
+images/extra_val/Town10HD_night_s6024_00035.png,night,Town10HD,166.4,108.0,none,1
+images/extra_val/Town10HD_night_s6024_00036.png,night,Town10HD,161.8,110.0,none,1
+images/extra_val/Town10HD_night_s6024_00037.png,night,Town10HD,163.2,115.0,none,1
+images/extra_val/Town10HD_night_s6024_00038.png,night,Town10HD,162.3,102.0,none,1
+images/extra_val/Town10HD_night_s6024_00039.png,night,Town10HD,163.4,104.0,none,1
+images/extra_val/Town10HD_rain_s6022_00000.png,rain,Town10HD,53.9,91.0,gamma 0.60,1
+images/extra_val/Town10HD_rain_s6022_00001.png,rain,Town10HD,56.3,92.0,gamma 0.62,1
+images/extra_val/Town10HD_rain_s6022_00002.png,rain,Town10HD,56.3,97.0,gamma 0.62,1
+images/extra_val/Town10HD_rain_s6022_00003.png,rain,Town10HD,56.8,103.0,gamma 0.62,1
+images/extra_val/Town10HD_rain_s6022_00004.png,rain,Town10HD,57.3,106.0,gamma 0.63,1
+images/extra_val/Town10HD_rain_s6022_00005.png,rain,Town10HD,59.3,105.0,gamma 0.64,1
+images/extra_val/Town10HD_rain_s6022_00006.png,rain,Town10HD,61.8,104.0,none,1
+images/extra_val/Town10HD_rain_s6022_00013.png,rain,Town10HD,54.6,112.0,gamma 0.61,1
+images/extra_val/Town10HD_rain_s6022_00014.png,rain,Town10HD,52.1,107.0,gamma 0.59,1
+images/extra_val/Town10HD_rain_s6022_00015.png,rain,Town10HD,53.8,110.0,gamma 0.60,1
+images/extra_val/Town10HD_rain_s6022_00016.png,rain,Town10HD,53.5,110.0,gamma 0.60,1
+images/extra_val/Town10HD_rain_s6022_00017.png,rain,Town10HD,55.9,114.0,gamma 0.62,1
+images/extra_val/Town10HD_rain_s6022_00018.png,rain,Town10HD,58.3,116.0,gamma 0.63,1
+images/extra_val/Town10HD_rain_s6022_00019.png,rain,Town10HD,61.1,113.0,none,1
+images/extra_val/Town10HD_rain_s6022_00026.png,rain,Town10HD,56.9,95.0,gamma 0.62,1
+images/extra_val/Town10HD_rain_s6022_00027.png,rain,Town10HD,57.6,103.0,gamma 0.63,1
+images/extra_val/Town10HD_rain_s6022_00028.png,rain,Town10HD,60.0,104.0,none,1
+images/extra_val/Town10HD_rain_s6022_00029.png,rain,Town10HD,64.0,105.0,none,1
+images/extra_val/Town10HD_rain_s6022_00036.png,rain,Town10HD,56.8,92.0,gamma 0.62,1
+images/extra_val/Town10HD_rain_s6022_00037.png,rain,Town10HD,57.6,97.0,gamma 0.63,1
+images/extra_val/Town10HD_rain_s6022_00038.png,rain,Town10HD,58.1,102.0,gamma 0.63,1
+images/extra_val/Town10HD_rain_s6022_00039.png,rain,Town10HD,61.8,104.0,none,1

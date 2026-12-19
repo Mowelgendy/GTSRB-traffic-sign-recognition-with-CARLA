@@ -115,6 +115,43 @@ Files: `report/results/m1_test.json`, `report/results/m1_per_class_test.csv`, `r
 - The cost of that threshold: 3.0% of all test images fall below 0.50 and would be rejected, including some correct ones.
 - GTSRB test images are clear photographs. CARLA crops are smaller and blurrier, so this accuracy is an upper bound for the live demo; M1-07 and M1-08 measure the real drop.
 
+### Extra: frame check and enhancement (`preprocess/`)
+
+`preprocess/enhance.py` checks a frame first (mean brightness, and contrast as the 95th minus the 5th percentile of grey). A good frame passes through untouched; a dark frame gets a gamma curve and a flat one a capped contrast stretch. `detector/pipeline.py` can run it before the detector (`--enhance`, `set_enhancement(True)`, or `PIPELINE_ENHANCE=on`; **off by default**). `python -m classifier.evaluate --enhance` classifies each image through the check, and also without it for the images it changes, so it counts what the step fixed and what it broke.
+
+Validation set, final model (baseline 99.73%, 7,830 images). The thresholds are the mean grey below which an image counts as dark and the contrast below which it counts as flat:
+
+| Dark / flat | Images changed | Fixed | Broken | Accuracy (%) |
+|---|---|---|---|---|
+| 60 / 80 | 3,594 (46%) | 5 | 19 | 99.55 |
+| 40 / 50 | 2,238 (29%) | 4 | 18 | 99.55 |
+| 30 / 30 | 1,400 (18%) | 2 | 14 | 99.58 |
+| 20 / 20 | 578 (7%) | 1 | 6 | 99.67 |
+
+- On GTSRB the enhancement never helps: at every threshold it breaks more images than it fixes. Stricter thresholds only touch fewer images.
+- The classifier is already 99.3% accurate on the dark images before enhancement (it trained with darkening augmentation), so there is little to fix.
+- The new mistakes are mostly Yield, Go straight or right and Turn left ahead predicted as Roundabout mandatory. A likely reason is that strong brightening amplifies noise and colour shifts in tiny crops (not confirmed).
+- Decision on GTSRB: leave it off. It was tested again on CARLA in M1-07 (next section).
+
+#### M1-07: tested on CARLA (decision: off)
+
+**Question.** Does frame enhancement raise the result on CARLA frames, for the classifier or for the detector? Rule written before the numbers: keep it on for a weather only if it raises the CARLA val result there and does not lower GTSRB validation; otherwise it stays off.
+
+**Method.** The same frames and boxes with and without `enhance_frame` (thresholds in `preprocess/enhance_config.json`, unchanged: dark below 60, flat below 80). The classifier is `best_carla.pt` (md5 52956d1d...), the detector `r1_mixed` (md5 2e3609a3..., round 1 of M2-07), the detection threshold 0.10 and the classification threshold 0.50. Splits: carla_full val and extra_val (Town02, Town03, Town10HD, never seen by any model). Test splits were not used. Scripts: `preprocess/enhance_carla_crops.py` (classifier) and `preprocess/enhance_carla_detector.py` (detector); results: `report/results/m1_enhance_carla_*.csv`.
+
+| Test | Without | With | Fixed | Broken |
+|---|---|---|---|---|
+| Classifier, carla_full val, 247 signs, read (right class, confidence 0.50 or more) | 0.984 | 0.980 | 0 | 1 |
+| Classifier, extra_val, 350 signs of 16 px or more | 0.989 | 0.989 | 0 | 0 |
+| Detector, carla_full val, 285 boxes, recall at 0.10 | 0.993 | 0.993 | 0 | 0 |
+| Detector, extra_val, 469 boxes of 16 px or more, recall at 0.10 | 0.906 | 0.904 | 0 | 1 |
+
+- **It does not help in any weather.** Across clear, cloudy, rain, dusk and night it fixed no sign and no box, and broke one sign on carla_full val, one box on extra_val (dusk) and one sign in rain on extra_val. In the frames that enhancement changed (47 of 239 on val, 67 of 400 on extra_val for the classifier), the result is the same or lower (classifier on carla_full val: 0.959 without, 0.939 with; detector on extra_val: recall 0.891 without, 0.875 with, and more false boxes per image, 0.013 against 0.038).
+- **The dark case does not occur on CARLA.** The night frames are not dark (median mean grey 136, lowest 122 on val), because the camera adjusts its exposure. Only the contrast stretch fires, in rain and cloudy frames.
+- **The gap on the blind towns is size, not weather.** On extra_val the classifier reads 0.989 of the signs 16 px wide or more and only 0.459 of the 109 narrower ones. Detector recall is the same in rain (0.897) and night (0.914) as in clear (0.903), so there is no weather gap for a targeted fix (sharpen or highlight compression) to close, and none was added.
+- **Decision: enhancement stays off** (the default) for every weather. The GTSDB check was not repeated because nothing changed. The carla_full test (Town15) was not used in this issue; the final run (M3-12) reports it once with enhancement off.
+- **Limit.** CARLA val is optimistic for the classifier (its epoch was chosen there); extra_val is not. The effect could differ on real photographs of rain or night, which this project does not have.
+
 ## Weights
 
 `best.pt` is not committed. Download it from the shared Drive and put it in `classifier/weights/best.pt`.

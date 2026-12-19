@@ -1,0 +1,12 @@
+{
+  "dark_exposure": 60.0,
+  "low_contrast": 80.0,
+  "black_exposure": 5.0,
+  "target_exposure": 100.0,
+  "min_gamma": 0.35,
+  "min_range": 20,
+  "max_gain": 3.0,
+  "stretch_top": 240,
+  "stretch_floor": 15,
+  "sample_step": 2
+}
