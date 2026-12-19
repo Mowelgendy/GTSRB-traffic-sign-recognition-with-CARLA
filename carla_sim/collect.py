@@ -35,10 +35,13 @@ without a CARLA type get a detector label but no crop).
 
 Options added for the supplementary set (M3-11), also off by default:
 --min-width (label signs from this width in pixels; boxes under 12 px are marked too_small),
---far (start 50 to 75 m before a sign instead of 22 to 45 m), --all-types (drive to every typed
+--far (start 50 to 75 m before a sign instead of 22 to 45 m), --far-every (with --far: of each sign type
+only every K-th sign starts far, the others start 32 to 38 m before the sign, for near and medium frames), --all-types (drive to every typed
 sign and crop every typed sign, also those without a GTSRB class: crops/not_in_gtsrb/),
 --mph-plates (Town12/13: the speed limit type id does not match the plate, so speed limits get
-no class and the printed number is written instead) and --boxes-csv (boxes.csv: one row per box).
+no class and the printed number is written instead), --large-map (Town11/12/13 are loaded piece by
+piece around the car: at every new place the car waits, without physics, until the ground is loaded)
+and --boxes-csv (boxes.csv: one row per box).
 """
 from __future__ import annotations
 
@@ -51,6 +54,7 @@ import os
 import queue
 import random
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -93,6 +97,8 @@ MIN_MOVED = 1.0                   # metres between two saved frames, so a waitin
 EGO_SPEED = 30.0                  # km/h
 SETTLE_TICKS = 10                 # ticks without saving after the car was put somewhere else
 MAX_LEG_TICKS = 400               # 20 simulated seconds per sign
+LARGE_MAP_WAIT_TICKS = 600        # --large-map: wait at most 30 s (real time) for the road at a new place
+LARGE_MAP_MIN_TICKS = 40          # and at least 2 s, so that signs and roads around it are loaded too
 TICKS_PER_FRAME_LIMIT = 300       # gives up if it needs more ticks than this per wanted frame
 
 
@@ -129,10 +135,15 @@ def parse_args() -> argparse.Namespace:
     extra.add_argument("--min-width", type=int, default=MIN_WIDTH,
                        help=f"label signs from this width in pixels (default: {MIN_WIDTH})")
     extra.add_argument("--far", action="store_true", help="start 50 to 75 m before a sign, for far signs")
+    extra.add_argument("--far-every", type=int, default=0, metavar="K",
+                       help="with --far: per sign type only every K-th sign starts far, the others start "
+                            "32 to 38 m before it")
     extra.add_argument("--all-types", action="store_true",
                        help="drive to and crop every typed sign, also those without a GTSRB class")
     extra.add_argument("--mph-plates", action="store_true",
                        help="Town12/13: speed limits get no class, the printed number is written instead")
+    extra.add_argument("--large-map", action="store_true",
+                       help="Town11/12/13: wait at every new place until CARLA has loaded the ground (use --traffic 0)")
     extra.add_argument("--boxes-csv", action="store_true", help="write boxes.csv, one row per labeled box")
     ap.add_argument("--host", default="localhost", help="server address (default: localhost)")
     ap.add_argument("--port", type=int, default=2000, help="server port (default: 2000)")
@@ -400,10 +411,16 @@ def sign_order(signs: list[Sign], rng: random.Random, balance: bool = False, all
             yield other
 
 
-def start_before(carla, world_map, sign: Sign, rng: random.Random, far: bool = False):
-    """A place on the road 20 to 45 m (with --far: 22 to 75 m) before the sign, driving towards it, or None."""
+def start_before(carla, world_map, sign: Sign, rng: random.Random, far: bool = False, near: bool = False):
+    """A place on the road 20 to 45 m (with far: 22 to 75 m, with near: 22 to 38 m) before the sign, driving
+    towards it, or None."""
     side = np.array([-sign.front[1], sign.front[0]])
-    backs = (rng.uniform(55.0, 75.0), 50.0, 40.0, 30.0, 22.0) if far else (rng.uniform(30.0, 45.0), 28.0, 22.0)
+    if far:
+        backs = (rng.uniform(55.0, 75.0), 50.0, 40.0, 30.0, 22.0)
+    elif near:
+        backs = (rng.uniform(32.0, 38.0), 30.0, 25.0, 22.0)  # small plates are readable from about 30 m
+    else:
+        backs = (rng.uniform(30.0, 45.0), 28.0, 22.0)
     for back in backs:
         for offset in (0.0, 4.0, -4.0, 8.0, -8.0):
             x, y = sign.center[:2] + sign.front * back + side * offset
@@ -418,6 +435,32 @@ def start_before(carla, world_map, sign: Sign, rng: random.Random, far: bool = F
                 return carla.Transform(carla.Location(x=spot.location.x, y=spot.location.y, z=spot.location.z + 0.5),
                                        spot.rotation)
     return None
+
+
+def wait_for_ground(world, ego, start):
+    """--large-map: CARLA loads a large map piece by piece around the car, in real time. Hold the car still (no
+    physics) at the new place until the ROAD under it is loaded (the grass landscape is always there), then put
+    it on the road and switch physics on again. Stops the run if the road does not appear."""
+    import carla
+    road = int(carla.CityObjectLabel.Roads)
+    ego.set_simulate_physics(False)
+    point = start.location
+    above = type(point)(x=point.x, y=point.y, z=point.z + 3.0)  # held above the point: the ray must not hit the car
+    ego.set_transform(type(start)(above, start.rotation))
+    ground = None
+    for waited in range(LARGE_MAP_WAIT_TICKS):
+        world.tick()
+        time.sleep(0.05)  # loading runs in real time, not in simulated time
+        ground = world.ground_projection(start.location, 20.0)
+        if ground is not None and int(ground.label) == road and waited >= LARGE_MAP_MIN_TICKS:
+            break
+    else:
+        ego.set_simulate_physics(True)
+        raise RuntimeError("the large map did not load the road around the car "
+                           f"(after {LARGE_MAP_WAIT_TICKS * 0.05:.0f} s)")
+    start.location.z = ground.location.z + 0.5
+    ego.set_simulate_physics(True)
+    return start
 
 
 def spawn_camera(carla, world, blueprint_id: str, ego, exposure: float | None = None):
@@ -464,17 +507,24 @@ def drive(carla, world, args, writer: Writer, signs: list[Sign], ego, cars: list
     sign_tag = int(carla.CityObjectLabel.TrafficSigns)
     order = sign_order(signs, rng, args.balance, args.all_types)
     target, leg_ticks, last_saved, unreachable = None, 0, None, set()
+    legs = defaultdict(int)  # signs driven to so far per type and shape; with --far-every every K-th starts far,
+    # the first ones near, so that short runs get near frames of every type
 
     for tick in range(1, args.frames * TICKS_PER_FRAME_LIMIT + 1):
         if writer.saved >= args.frames:
             return
         if target is None:
             for sign in itertools.islice(order, 10 * len(signs)):
-                start = start_before(carla, world_map, sign, rng, args.far)
+                far = args.far and (not args.far_every or legs[sign.type_id, sign.shape] % args.far_every == args.far_every - 1)
+                near = args.far and bool(args.far_every) and not far
+                start = start_before(carla, world_map, sign, rng, far, near)
                 if start is None:
                     unreachable.add(id(sign))
                 elif all(car.get_location().distance(start.location) > 10.0 for car in cars):
                     target, leg_ticks, last_saved = sign, 0, None
+                    legs[sign.type_id, sign.shape] += 1
+                    if args.large_map:
+                        start = wait_for_ground(world, ego, start)
                     ego.set_transform(start)
                     forward = start.get_forward_vector()
                     speed = EGO_SPEED / 3.6
