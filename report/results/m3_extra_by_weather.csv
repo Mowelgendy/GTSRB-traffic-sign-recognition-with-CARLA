@@ -1,0 +1,16 @@
+split,weather,frames,without_sign,boxes,crops,readable_16px
+extra_train,clear,240,24,287,266,176
+extra_train,cloudy,240,23,305,286,175
+extra_train,rain,240,24,292,278,170
+extra_train,dusk,240,24,303,270,183
+extra_train,night,240,24,303,283,184
+extra_val,clear,120,8,139,112,88
+extra_val,cloudy,120,8,135,109,90
+extra_val,rain,120,8,134,107,80
+extra_val,dusk,120,9,141,117,88
+extra_val,night,120,8,138,109,86
+extra_test,clear,40,4,49,49,31
+extra_test,cloudy,40,4,46,46,29
+extra_test,rain,40,4,52,52,35
+extra_test,dusk,40,4,44,44,32
+extra_test,night,40,4,48,48,36

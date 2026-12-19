@@ -1,0 +1,52 @@
+target,wanted,value,met,note
+extra_train crops of speed_limit.30,>= 150,436,yes,
+extra_train physical signs of speed_limit.30,>= 5,69,yes,
+extra_val crops of speed_limit.30,>= 100,257,yes,
+extra_val physical signs of speed_limit.30,>= 5,19,yes,
+extra_test crops of speed_limit.30,>= 100,134,yes,
+extra_test physical signs of speed_limit.30,>= 5,11,yes,
+extra_train crops of speed_limit.40,>= 150,225,yes,
+extra_train physical signs of speed_limit.40,>= 5,41,yes,
+extra_val crops of speed_limit.40,>= 100,0,no,40 signs only in Town04 to Town07 (extra_train)
+extra_val physical signs of speed_limit.40,>= 5,0,no,40 signs only in Town04 to Town07 (extra_train)
+extra_test crops of speed_limit.40,>= 100,0,no,40 signs only in Town04 to Town07 (extra_train)
+extra_test physical signs of speed_limit.40,>= 5,0,no,40 signs only in Town04 to Town07 (extra_train)
+extra_train crops of speed_limit.50,>= 150,0,no,"only in Town15 (carla_full test, not used) and Town13 (large map, failed to load)"
+extra_train physical signs of speed_limit.50,>= 5,0,no,"only in Town15 (carla_full test, not used) and Town13 (large map, failed to load)"
+extra_val crops of speed_limit.50,>= 100,0,no,"only in Town15 (carla_full test, not used) and Town13 (large map, failed to load)"
+extra_val physical signs of speed_limit.50,>= 5,0,no,"only in Town15 (carla_full test, not used) and Town13 (large map, failed to load)"
+extra_test crops of speed_limit.50,>= 100,0,no,"only in Town15 (carla_full test, not used) and Town13 (large map, failed to load)"
+extra_test physical signs of speed_limit.50,>= 5,0,no,"only in Town15 (carla_full test, not used) and Town13 (large map, failed to load)"
+extra_train crops of speed_limit.60,>= 150,237,yes,
+extra_train physical signs of speed_limit.60,>= 5,37,yes,
+extra_val crops of speed_limit.60,>= 100,86,no,"Town02, Town03: 9 physical signs"
+extra_val physical signs of speed_limit.60,>= 5,9,yes,"Town02, Town03: 9 physical signs"
+extra_test crops of speed_limit.60,>= 100,58,no,Town01: 5 physical signs
+extra_test physical signs of speed_limit.60,>= 5,5,yes,Town01: 5 physical signs
+extra_train crops of speed_limit.90,>= 150,234,yes,
+extra_train physical signs of speed_limit.90,>= 5,46,yes,
+extra_val crops of speed_limit.90,>= 100,95,no,"Town02, Town03: 4 physical signs"
+extra_val physical signs of speed_limit.90,>= 5,4,no,"Town02, Town03: 4 physical signs"
+extra_test crops of speed_limit.90,>= 100,47,no,Town01: 5 physical signs
+extra_test physical signs of speed_limit.90,>= 5,5,yes,Town01: 5 physical signs
+extra_train crops of speed_limit.120,>= 150,0,no,"only in Town13 (large map, failed to load; US mph plate)"
+extra_train physical signs of speed_limit.120,>= 5,0,no,"only in Town13 (large map, failed to load; US mph plate)"
+extra_val crops of speed_limit.120,>= 100,0,no,"only in Town13 (large map, failed to load; US mph plate)"
+extra_val physical signs of speed_limit.120,>= 5,0,no,"only in Town13 (large map, failed to load; US mph plate)"
+extra_test crops of speed_limit.120,>= 100,0,no,"only in Town13 (large map, failed to load; US mph plate)"
+extra_test physical signs of speed_limit.120,>= 5,0,no,"only in Town13 (large map, failed to load; US mph plate)"
+crops over 30 m (all splits),>= 300,620,yes,
+physical signs of extra_val and extra_test differ from extra_train,yes,yes,yes,every town is in one split only
+extra_train readable crops of speed_limit.30,>= 100,218,yes,
+extra_train readable crops of speed_limit.60,>= 100,163,yes,
+extra_train readable crops of speed_limit.90,>= 100,147,yes,
+extra_train readable crops of stop,>= 100,106,yes,
+extra_train readable crops of yield,>= 100,105,yes,
+extra_train readable crops of speed_limit.40,report only,149,,
+extra_train crops of stop,report,116,,
+extra_train crops of yield,report,135,,
+extra_val crops of stop,report,116,,3 physical signs (Town10HD); Town03's stop actors have no plate
+extra_val crops of yield,report,0,,Town10HD's one yield sign was never reached
+extra_test crops of stop,report,0,,Town01 has no stop signs
+extra_test crops of yield,report,0,,Town01 has no yield signs
+gap: extra_test has no rectangle speed limits,report,0,,"Town01 has round signs only; rectangles: extra_val (Town03), carla_full test"

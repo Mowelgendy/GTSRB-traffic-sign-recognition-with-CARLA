@@ -29,6 +29,9 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `live_demo.py` | Live test: drives, runs the sign pipeline on every frame, shows and records it (M3-06). |
 | `experiments.py` | Real models on the CARLA frames: val sweep, test, speed, false alarms (M3-07). No server needed. |
 | `test_with_dummies.py` | Runs the experiment harness with the dummy functions and checks its numbers (M3-07). |
+| `probe_signs.py` | Lists the sign-like blueprints of CARLA and tests whether signs can be placed (M3-11). |
+| `collect_extra.py` | Runs every planned drive of the supplementary set (M3-11), one after another. |
+| `extra_report.py` | Count tables of the supplementary set (M3-11). No server needed. |
 
 ## Install
 
@@ -104,7 +107,7 @@ Additional maps (speed limit 50 is GTSRB class 2, found only in Town15):
 | Town11 | 9 | 0 | 0 | 0 | 0 | 9 |
 | **Town15** | 100 | 10 | 0 | 7 | 55 | **172** |
 
-The inspection script counts 1 visible yield in Town06, but its photo shows a wall: a wrong match. Town12 and Town13 (very large maps) were not inspected. All speed limits in Town06, Town07, Town11 and Town15 are US rectangles. The yield signs of Town07 and Town15 are red-bordered triangles without text, like the German sign.
+The inspection script counts 1 visible yield in Town06, but its photo shows a wall: a wrong match. Town12 and Town13 (very large maps) were inspected later, in M3-11 (see the speed limit list there). All speed limits in Town06, Town07, Town11 and Town15 are US rectangles. The yield signs of Town07 and Town15 are red-bordered triangles without text, like the German sign.
 
 Overlapping classes, also filled in `common/class_map.csv`:
 
@@ -371,9 +374,118 @@ Median of 30 CARLA test frames (1280 x 720), warm, with the real `detect()`, `cr
 
 On the GPU, detector plus classifier stay just under the budget of about 25 ms per frame. This was measured without CARLA running; in the live demo CARLA shares the GPU, so the real loop speed is measured there (M3-09).
 
+## Supplementary set (M3-11)
+
+A second CARLA set for the later fine-tuning (M1-08 classifier, M2-07 detector): **all speed limits (30, 40, 60, 90), far and small signs, and new towns for val and test**. It is separate from `carla_full`: never mixed into its train, val or test, and `carla_full.zip` is unchanged.
+
+```powershell
+python -m carla_sim.collect_extra --dry-run   # the plan: 40 runs, 2,000 frames
+python -m carla_sim.collect_extra             # about 2 hours; run again to continue after a stop
+python -m carla_sim.collect_extra --run 11    # only one run of the plan
+python -m carla_sim.extra_report              # the count tables in report/results/
+```
+
+Result: **2,000 frames, 2,416 sign boxes, 1,575 GTSRB crops** (plus crops of speed limits 40 and 90 without a GTSRB class), `check_dataset.py`: CHECK PASSED. Output folder `data/carla_extra`.
+
+Plan: every town is in one split only, so the three splits have different physical signs. Five weathers per town (clear, cloudy, rain, dusk, night), as in carla_full.
+
+| Split | Towns | Runs | Frames | Note |
+|---|---|---|---|---|
+| extra_train | Town04, Town05, Town06, Town07 | 20 | 1,200 | the towns of carla_full train and val |
+| extra_val | Town02, Town03, Town10HD | 15 | 600 | never seen by the models, so val is not optimistic |
+| extra_test | Town01 | 5 | 200 | never used to train or to choose a threshold |
+
+Town15 (carla_full test) is not used. Every run uses `--balance`, `--label-untyped`, `--all-types` (crops also for 40 and 90, in `crops/not_in_gtsrb/`), `--boxes-csv`, `--min-width 8` (boxes under 12 px are marked `too_small`) and `--far --far-every 3`: of each sign type, two signs are driven to from 32 to 38 m away (near and medium frames), then one from 55 to 75 m away (far frames). Dusk and night use the carla_full settings (headlights; at night also high beams and exposure +4).
+
+### Speed limits CARLA 0.9.16 has
+
+Speed limit types with a visible plate (`sign_visibility.csv`, all towns including the additional maps; number of visible signs per town). There is no 70, 80 or 100.
+
+| Type id | Towns (visible signs) | Shape | GTSRB class | In this set |
+|---|---|---|---|---|
+| `speed_limit.30` | Town01 11, Town02 12, Town03 7, Town04 19, Town05 8, Town06 16, Town07 26, Town11 9, Town13 126, Town15 100 | round in Town01 to Town05; rectangle in Town03 (5 of 7), Town05, Town06, Town07, Town11, Town13, Town15 | 1 | yes |
+| `speed_limit.40` | Town04 2, Town05 2, Town06 23, Town07 14 | rectangle | none | extra_train only |
+| `speed_limit.50` | Town13 7, Town15 10 | rectangle | 2 | no (Town15 is carla_full test, Town13 failed) |
+| `speed_limit.60` | Town01 5, Town02 7, Town03 2, Town04 13, Town05 4, Town06 20, Town13 2 | round in Town01 to Town05; rectangle in Town04 (some), Town05 (2 of 4), Town06, Town13 | 3 | yes |
+| `speed_limit.90` | Town01 5, Town02 2, Town03 2, Town04 28, Town05 6, Town06 12, Town11 8, Town12 22, Town13 48 | round in Town01 to Town05; rectangle in Town06, Town11, Town12, Town13 | none | yes |
+| `speed_limit.120` | Town13 10 | rectangle | none | no (Town13 failed) |
+
+Town12 and Town13 plates are US mph plates: the printed number differs from the type id (30 shows 20, 50 shows 30, 60 shows 60, 90 shows 55, 120 shows 75). Town12 also has 8 stop signs and Town13 133 stop and 8 yield signs.
+
+### How the plan was settled
+
+1. **No signs can be placed.** `probe_signs.py` found no speed limit, stop or yield blueprints, only bus stops and street-name signs (`sign_blueprints.csv`, `sign_spawn_test.csv`). So the set uses the signs the towns already have.
+2. **Town12 and Town13 were dropped.** Their speed limit plates are US mph plates whose number does not match the type id (for example `speed_limit.90` shows 55), so `collect.py --mph-plates` gives them no class. Town13 failed to load in the pilot (see below), and Member 1 agreed to leave both out.
+3. **Pilot** (200 frames, Town06, Town07 and Town02, `data/carla_extra_pilot`, `carla_extra_pilot.zip` on the Drive, md5 `0283ce089be48bf4ffa91a84e8e8d264`, 192,937,279 bytes): labels and crops correct, but 56% of the boxes were over 30 m and every speed limit 40 crop was unreadable, because every sign was driven to from far away.
+4. **Route fix** (`--far-every`): the first full run (Town06) with the pilot route gave 7, 13, 4 and 6 readable crops for 30, 40, 60 and 90. With two near starts for every far one, 72% of the crops are readable instead of 48%. That first try was set aside and run again.
+5. **Town11 was replaced by Town01** as extra_test (see below).
+
+Member 1 kept 60 frames per run for extra_train and 40 for extra_val and extra_test, and asked for the real counts.
+
+### Counts
+
+Readable = crop at least 16 px wide. Physical signs = visible signs of that type in the split's towns (`sign_visibility.csv`, all shapes together).
+
+| Split | Sign | Shape | Physical signs | Crops | Readable | Over 30 m |
+|---|---|---|---|---|---|---|
+| extra_train | speed limit 30 | rectangle | 69 | 307 | 148 | 132 |
+| extra_train | speed limit 30 | round | 69 | 129 | 70 | 61 |
+| extra_train | speed limit 40 | rectangle | 41 | 225 | 149 | 61 |
+| extra_train | speed limit 60 | rectangle | 37 | 141 | 86 | 43 |
+| extra_train | speed limit 60 | round | 37 | 96 | 77 | 19 |
+| extra_train | speed limit 90 | rectangle | 46 | 94 | 66 | 19 |
+| extra_train | speed limit 90 | round | 46 | 140 | 81 | 54 |
+| extra_train | stop | octagon | 24 | 116 | 106 | 15 |
+| extra_train | yield | triangle | 21 | 135 | 105 | 39 |
+| extra_val | speed limit 30 | rectangle | 19 | 46 | 37 | 2 |
+| extra_val | speed limit 30 | round | 19 | 211 | 125 | 80 |
+| extra_val | speed limit 60 | round | 9 | 86 | 76 | 10 |
+| extra_val | speed limit 90 | round | 4 | 95 | 82 | 12 |
+| extra_val | stop | octagon | 3 | 116 | 112 | 6 |
+| extra_test | speed limit 30 | round | 11 | 134 | 80 | 46 |
+| extra_test | speed limit 60 | round | 5 | 58 | 53 | 4 |
+| extra_test | speed limit 90 | round | 5 | 47 | 30 | 17 |
+
+Targets of the issue (step 9, `m3_extra_targets.csv`): every speed limit CARLA has, at least 150 crops in extra_train and 100 in extra_val and extra_test, from at least 5 physical signs per split:
+
+| Speed limit | extra_train crops (signs) | extra_val crops (signs) | extra_test crops (signs) |
+|---|---|---|---|
+| 30 | **436** (69) | **257** (19) | **134** (11) |
+| 40 | **225** (41) | 0 (0) | 0 (0) |
+| 50 | 0 | 0 | 0 |
+| 60 | **237** (37) | 86 (9) | 58 (5) |
+| 90 | **234** (46) | 95 (4) | 47 (5) |
+| 120 | 0 | 0 | 0 |
+
+Bold = target met. Met for every speed limit in extra_train except 50 and 120, and for 30 in all splits. Not met: 40, 60 and 90 in extra_val and extra_test, because the never-seen towns have few physical signs (Town02 and Town03: 9 of 60 and 4 of 90; Town01: 5 and 5; no 40 outside Town04 to Town07), and 50 and 120 anywhere (only in Town15, which is carla_full test, and Town13, which failed to load). The physical signs of extra_val and extra_test differ from extra_train (one town in one split), and 620 crops are over 30 m (target 300, met).
+
+Targets of Member 1: at least 100 readable crops in extra_train for 30, 60, 90, stop and yield (met: 218, 163, 147, 106, 105); speed limit 40 reported as it is (149 readable in extra_train); at least 300 crops over 30 m (met: 620). Readable crops per weather are nearly equal (170 to 184 per weather in extra_train). More tables in `report/results/`: `m3_extra_by_class.csv`, `m3_extra_by_weather.csv`, `m3_extra_by_distance.csv`, `m3_extra_targets.csv`.
+
+Gaps, to report honestly:
+
+- **extra_test (Town01) has round signs only**: speed limits 30, 60 and 90, no rectangles, no stop, no yield, no 40. Rectangle results come only from extra_val (Town03) and from carla_full test (Town15). Readable crops in extra_test: 80 (30), 53 (60), 30 (90), from 11, 5 and 5 physical signs.
+- **extra_val**: no yield (Town10HD's one yield sign was never reached), no 40, stop from only 3 physical signs (Town10HD; the 20 stop actors of Town03 are invisible markers), speed limit 90 from 4 physical signs, and rectangles only from Town03 (5 speed limit 30 signs).
+- **Speed limit 40 is in extra_train only** (the only 40 signs are in Town04 to Town07).
+- **Speed limit 50 is missing**: its only real signs are in Town15 (carla_full test), which is not used.
+- 693 of the 2,176 crops (GTSRB and not) are under 16 px, 593 of them over 30 m. They are blurry blobs, kept for the detector; `too_small = 1` marks boxes under 12 px.
+
+### Large maps: Town11, Town12 and Town13 failed
+
+These are large maps: CARLA loads them piece by piece around the car. When `collect.py` puts the car down before a sign, that piece is not loaded yet. The car lands on empty grass and no sign is ever seen, and other cars far away are put to sleep, which stops the run with "trying to operate on a destroyed actor". Two fixes were tried on Town11, both without other cars (`--traffic 0`):
+
+1. Hold the car without physics until the ground under it is loaded. It found the grass landscape at once (it is always loaded) while the road and signs were still missing.
+2. Wait up to 30 s of real time until the ground under the car is a road. The car still stayed on empty grass.
+
+Neither worked, so Town01 replaced Town11 as extra_test (agreed with Member 1). Both fixes stay in `collect.py` as the opt-in option `--large-map`. The frames saved on empty ground were removed from the set.
+
+### Changes to collect.py (all opt-in)
+
+`--far-every K` and `--large-map` are new; with neither option a run gives the same frames as before (checked with the simulated test of M3-04: byte-identical output for a plain run and a `--far` run). `collect_extra.py` prints, after each run, a table of crops and readable crops per sign type and shape.
+
+Zip on the Drive (folder `Carla data`): `carla_extra.zip`, 1,987,462,145 bytes (1.85 GB), md5 `db7f867befe17b26e099898aa0dc1f1d`. Unzip it into `data/`; the format is described in `data/carla_extra/README.md`. Link: https://drive.google.com/file/d/1AvYIL8AN4COq0K7kqSdQlCCuNrMDsqgq/view?usp=drive_link
+
 ## Planned for later
 
-- More signs, if needed: Town12 and Town13 (very large maps) were not inspected.
 - Phase 3: include the US-style signs when the models are fine-tuned on CARLA data, and report round and rectangular signs separately, before and after.
 
 ## Known problems

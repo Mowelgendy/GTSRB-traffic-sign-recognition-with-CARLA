@@ -32,6 +32,16 @@ gives the same frames as commit dd1b54e, which made the 200-frame sample:
 --balance (each type AND shape gets its own turn, random first type), --headlights,
 --high-beams, --exposure (brighter camera, for night) and --label-untyped (signs of the map
 without a CARLA type get a detector label but no crop).
+
+Options added for the supplementary set (M3-11), also off by default:
+--min-width (label signs from this width in pixels; boxes under 12 px are marked too_small),
+--far (start 50 to 75 m before a sign instead of 22 to 45 m), --far-every (with --far: of each sign type
+only every K-th sign starts far, the others start 32 to 38 m before the sign, for near and medium frames), --all-types (drive to every typed
+sign and crop every typed sign, also those without a GTSRB class: crops/not_in_gtsrb/),
+--mph-plates (Town12/13: the speed limit type id does not match the plate, so speed limits get
+no class and the printed number is written instead), --large-map (Town11/12/13 are loaded piece by
+piece around the car: at every new place the car waits, without physics, until the ground is loaded)
+and --boxes-csv (boxes.csv: one row per box).
 """
 from __future__ import annotations
 
@@ -44,6 +54,7 @@ import os
 import queue
 import random
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -67,6 +78,16 @@ CAMERA_X, CAMERA_Z = 2.0, 1.5     # metres: front of the car, windscreen height
 SAVE_EVERY = 10                   # ticks between two frames
 MIN_AHEAD, MAX_AHEAD = 5.0, 60.0  # metres in front of the camera
 MIN_WIDTH = 16                    # pixels
+TOO_SMALL = 12                    # pixels: boxes narrower than this are marked too_small in boxes.csv
+# Town12 and Town13 use US mph plates named by the km/h value: type id -> number printed on the plate
+MPH_PRINTED = {"traffic.speed_limit.30": 20, "traffic.speed_limit.50": 30, "traffic.speed_limit.60": 60,
+               "traffic.speed_limit.90": 55, "traffic.speed_limit.120": 75}
+BOX_COLUMNS = ["image", "split", "weather", "map", "type_id", "class_id", "in_gtsrb", "shape", "printed_number",
+               "distance_m", "distance_bin", "box_x", "box_y", "box_w", "box_h", "too_small", "visible_fraction",
+               "crop_path"]
+DISTANCE_BINS = [(0, 5, "under 5 m"), (5, 10, "5-10 m"), (10, 20, "10-20 m"), (20, 30, "20-30 m"),
+                 (30, 1e9, "over 30 m")]
+SPLITS = ["train", "val", "test", "extra_train", "extra_val", "extra_test"]
 MIN_INSIDE = 0.75                 # part of the box that must be inside the frame
 MIN_VISIBLE = 0.30                # part of the box covered by traffic-sign pixels (a full triangle has 0.5)
 MIN_FACING = 0.20                 # cosine between the plate's front and the direction to the camera
@@ -76,6 +97,8 @@ MIN_MOVED = 1.0                   # metres between two saved frames, so a waitin
 EGO_SPEED = 30.0                  # km/h
 SETTLE_TICKS = 10                 # ticks without saving after the car was put somewhere else
 MAX_LEG_TICKS = 400               # 20 simulated seconds per sign
+LARGE_MAP_WAIT_TICKS = 600        # --large-map: wait at most 30 s (real time) for the road at a new place
+LARGE_MAP_MIN_TICKS = 40          # and at least 2 s, so that signs and roads around it are loaded too
 TICKS_PER_FRAME_LIMIT = 300       # gives up if it needs more ticks than this per wanted frame
 
 
@@ -94,7 +117,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--weather", choices=["clear", "cloudy", "rain", "fog", "dusk", "night"], default="clear")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output folder (default: data/carla)")
     ap.add_argument("--seed", type=int, default=42, help="use another seed for every run (default: 42)")
-    ap.add_argument("--split", choices=["train", "val", "test"], default="train",
+    ap.add_argument("--split", choices=SPLITS, default="train",
                     help="split of the whole run (default: train)")
     ap.add_argument("--traffic", type=int, default=20, help="other cars on the road (default: 20)")
     ap.add_argument("--max-empty", type=float, default=0.10,
@@ -108,6 +131,20 @@ def parse_args() -> argparse.Namespace:
                      help="exposure compensation of the RGB camera, for example 2 makes it 4 times brighter")
     new.add_argument("--label-untyped", action="store_true",
                      help="label signs of the map that have no CARLA type, for the detector only")
+    extra = ap.add_argument_group("options for the supplementary set (M3-11), off by default")
+    extra.add_argument("--min-width", type=int, default=MIN_WIDTH,
+                       help=f"label signs from this width in pixels (default: {MIN_WIDTH})")
+    extra.add_argument("--far", action="store_true", help="start 50 to 75 m before a sign, for far signs")
+    extra.add_argument("--far-every", type=int, default=0, metavar="K",
+                       help="with --far: per sign type only every K-th sign starts far, the others start "
+                            "32 to 38 m before it")
+    extra.add_argument("--all-types", action="store_true",
+                       help="drive to and crop every typed sign, also those without a GTSRB class")
+    extra.add_argument("--mph-plates", action="store_true",
+                       help="Town12/13: speed limits get no class, the printed number is written instead")
+    extra.add_argument("--large-map", action="store_true",
+                       help="Town11/12/13: wait at every new place until CARLA has loaded the ground (use --traffic 0)")
+    extra.add_argument("--boxes-csv", action="store_true", help="write boxes.csv, one row per labeled box")
     ap.add_argument("--host", default="localhost", help="server address (default: localhost)")
     ap.add_argument("--port", type=int, default=2000, help="server port (default: 2000)")
     ap.add_argument("--timeout", type=float, default=240.0,
@@ -126,10 +163,18 @@ def direction(yaw_degrees: float) -> np.ndarray:
 class Sign:
     """A sign with a plate: what it is, where it is and which way it faces."""
 
-    def __init__(self, carla, actor, box, class_ids: dict[str, int]):
-        """actor None: a sign of the map without a CARLA type. Its front is not known."""
+    def __init__(self, carla, actor, box, class_ids: dict[str, int], mph: bool = False):
+        """actor None: a sign of the map without a CARLA type. Its front is not known.
+
+        mph: the speed limit type id does not match the plate (Town12/13), so no class.
+        """
         self.type_id = actor.type_id if actor is not None else UNTYPED
         self.class_id = class_ids.get(self.type_id)  # None: no GTSRB class
+        self.printed = ""
+        if self.type_id.startswith("traffic.speed_limit."):
+            self.printed = MPH_PRINTED.get(self.type_id, "") if mph else int(self.type_id.split(".")[-1])
+            if mph:
+                self.class_id = None
         self.center = np.array([box.location.x, box.location.y, box.location.z])
         self.corners = np.array([[v.x, v.y, v.z] for v in box.get_world_vertices(carla.Transform())])
         e = box.extent
@@ -179,7 +224,8 @@ def project(points: np.ndarray, world_to_camera: np.ndarray) -> tuple[np.ndarray
     return np.c_[WIDTH / 2 + FOCAL * cam[:, 1] / safe, HEIGHT / 2 - FOCAL * cam[:, 2] / safe], ahead
 
 
-def label_sign(sign: Sign, world_to_camera: np.ndarray, camera_xyz: np.ndarray, sign_mask: np.ndarray):
+def label_sign(sign: Sign, world_to_camera: np.ndarray, camera_xyz: np.ndarray, sign_mask: np.ndarray,
+               min_width: int = MIN_WIDTH):
     """Returns (Box, distance in metres, visible part) or None if the sign must not be labeled."""
     _, ahead = project(sign.center[None], world_to_camera)
     if not MIN_AHEAD <= ahead[0] <= MAX_AHEAD:
@@ -196,7 +242,7 @@ def label_sign(sign: Sign, world_to_camera: np.ndarray, camera_xyz: np.ndarray, 
     (left, top), (right, bottom) = pixels.min(axis=0), pixels.max(axis=0)
     x0, y0 = max(0, round(left)), max(0, round(top))
     x1, y1 = min(WIDTH, round(right)), min(HEIGHT, round(bottom))
-    if x1 - x0 < MIN_WIDTH or y1 <= y0:
+    if x1 - x0 < min_width or y1 <= y0:
         return None
     if (x1 - x0) * (y1 - y0) < MIN_INSIDE * (right - left) * (bottom - top):
         return None
@@ -247,6 +293,15 @@ class Writer:
     def _label_path(self, image: str) -> Path:
         return (self.out / image.replace("images/", "labels/", 1)).with_suffix(".txt")
 
+    def _box_row(self, image: str, sign: Sign, box, distance: float, visible: float, crop_path: str) -> dict:
+        return {"image": image, "split": self.args.split, "weather": self.args.weather, "map": self.args.map,
+                "type_id": sign.type_id, "class_id": "" if sign.class_id is None else sign.class_id,
+                "in_gtsrb": int(sign.class_id is not None), "shape": sign.shape, "printed_number": sign.printed,
+                "distance_m": f"{distance:.1f}",
+                "distance_bin": next(n for lo, hi, n in DISTANCE_BINS if lo <= distance < hi),
+                "box_x": box.x, "box_y": box.y, "box_w": box.w, "box_h": box.h,
+                "too_small": int(box.w < TOO_SMALL), "visible_fraction": f"{visible:.2f}", "crop_path": crop_path}
+
     def wants_empty(self) -> bool:
         return self.empty < int(self.args.max_empty * self.args.frames)
 
@@ -256,15 +311,23 @@ class Writer:
         image = f"images/{self.args.split}/{stem}.png"
         write_png(self.out / image, rgb)
 
-        lines, crops, extra = [], [], []
+        lines, crops, extra, boxes = [], [], [], []
         for number, (sign, box, distance, visible) in enumerate(labels):
             lines.append(f"0 {(box.x + box.w / 2) / WIDTH:.6f} {(box.y + box.h / 2) / HEIGHT:.6f} "
                          f"{box.w / WIDTH:.6f} {box.h / HEIGHT:.6f}\n")
             self.counts[sign.type_id] += 1
+            crop_path = ""
             if sign.class_id is None:
+                if self.args.all_types and sign.type_id != UNTYPED:
+                    crop_path = f"crops/not_in_gtsrb/{stem}_{number}.png"
+                    write_png(self.out / crop_path, crop_with_margin(rgb, box))
+                if self.args.boxes_csv:
+                    boxes.append(self._box_row(image, sign, box, distance, visible, crop_path))
                 continue
             crop_path = f"crops/{sign.class_id}/{stem}_{number}.png"
             write_png(self.out / crop_path, crop_with_margin(rgb, box))
+            if self.args.boxes_csv:
+                boxes.append(self._box_row(image, sign, box, distance, visible, crop_path))
             crops.append({"crop_path": crop_path, "image": image, "class_id": sign.class_id,
                           "distance_m": f"{distance:.1f}", "weather": self.args.weather,
                           "box_x": box.x, "box_y": box.y, "box_w": box.w, "box_h": box.h})
@@ -275,6 +338,8 @@ class Writer:
         label_path.write_text("".join(lines), newline="\n")
         append_rows(self.out / "crops_index.csv", CROP_COLUMNS, crops)
         append_rows(self.out / "crops_extra.csv", EXTRA_COLUMNS, extra)
+        if self.args.boxes_csv:
+            append_rows(self.out / "boxes.csv", BOX_COLUMNS, boxes)
         # Last, so that a frame listed here is always complete.
         append_rows(self.out / "frames.csv", FRAME_COLUMNS,
                     [{"image": image, "run_id": self.run_id, "map": self.args.map,
@@ -314,7 +379,10 @@ def write_dataset_files(out: Path) -> None:
     (out / "README.md").write_text(DATASET_README, encoding="utf-8", newline="\n")
     splits = {row["split"] for row in read_csv(out / "frames.csv")}
     lines = ["# No 'path' on purpose: YOLO then starts from the folder of this file.\n"]
-    lines += [f"{split}: images/{split}\n" for split in ("train", "val", "test") if split in splits]
+    for key in ("train", "val", "test"):  # the supplementary set uses extra_train, extra_val, extra_test
+        name = key if key in splits else f"extra_{key}" if f"extra_{key}" in splits else None
+        if name:
+            lines.append(f"{key}: images/{name}\n")
     (out / "data_carla.yaml").write_text("".join(lines) + "names:\n  0: sign\n", encoding="utf-8", newline="\n")
 
 
@@ -324,17 +392,17 @@ def load_class_ids() -> dict[str, int]:
     return {r["carla_blueprint"]: int(r["gtsrb_id"]) for r in read_csv(CLASS_MAP_PATH) if r["carla_blueprint"]}
 
 
-def sign_order(signs: list[Sign], rng: random.Random, balance: bool = False):
+def sign_order(signs: list[Sign], rng: random.Random, balance: bool = False, all_types: bool = False):
     """Endless order of signs to drive to: each GTSRB type in turn, then one sign of another type."""
     groups = defaultdict(list)
     for sign in signs:
         groups[(sign.type_id, sign.shape) if balance else sign.type_id].append(sign)
     for group in groups.values():
         rng.shuffle(group)
-    wanted = [itertools.cycle(g) for _, g in sorted(groups.items()) if g[0].class_id is not None]
+    wanted = [itertools.cycle(g) for _, g in sorted(groups.items()) if g[0].class_id is not None or all_types]
     if balance:  # with --balance: the few US rectangles get as many turns as the round signs
         rng.shuffle(wanted)
-    others = itertools.cycle([s for s in signs if s.class_id is None] or [None])
+    others = itertools.cycle([s for s in signs if s.class_id is None and not all_types] or [None])
     while True:
         for group in wanted:
             yield next(group)
@@ -343,10 +411,17 @@ def sign_order(signs: list[Sign], rng: random.Random, balance: bool = False):
             yield other
 
 
-def start_before(carla, world_map, sign: Sign, rng: random.Random):
-    """A place on the road 20 to 45 m before the sign, driving towards it, or None."""
+def start_before(carla, world_map, sign: Sign, rng: random.Random, far: bool = False, near: bool = False):
+    """A place on the road 20 to 45 m (with far: 22 to 75 m, with near: 22 to 38 m) before the sign, driving
+    towards it, or None."""
     side = np.array([-sign.front[1], sign.front[0]])
-    for back in (rng.uniform(30.0, 45.0), 28.0, 22.0):
+    if far:
+        backs = (rng.uniform(55.0, 75.0), 50.0, 40.0, 30.0, 22.0)
+    elif near:
+        backs = (rng.uniform(32.0, 38.0), 30.0, 25.0, 22.0)  # small plates are readable from about 30 m
+    else:
+        backs = (rng.uniform(30.0, 45.0), 28.0, 22.0)
+    for back in backs:
         for offset in (0.0, 4.0, -4.0, 8.0, -8.0):
             x, y = sign.center[:2] + sign.front * back + side * offset
             waypoint = world_map.get_waypoint(carla.Location(x=float(x), y=float(y), z=float(sign.center[2] - 2.0)))
@@ -360,6 +435,32 @@ def start_before(carla, world_map, sign: Sign, rng: random.Random):
                 return carla.Transform(carla.Location(x=spot.location.x, y=spot.location.y, z=spot.location.z + 0.5),
                                        spot.rotation)
     return None
+
+
+def wait_for_ground(world, ego, start):
+    """--large-map: CARLA loads a large map piece by piece around the car, in real time. Hold the car still (no
+    physics) at the new place until the ROAD under it is loaded (the grass landscape is always there), then put
+    it on the road and switch physics on again. Stops the run if the road does not appear."""
+    import carla
+    road = int(carla.CityObjectLabel.Roads)
+    ego.set_simulate_physics(False)
+    point = start.location
+    above = type(point)(x=point.x, y=point.y, z=point.z + 3.0)  # held above the point: the ray must not hit the car
+    ego.set_transform(type(start)(above, start.rotation))
+    ground = None
+    for waited in range(LARGE_MAP_WAIT_TICKS):
+        world.tick()
+        time.sleep(0.05)  # loading runs in real time, not in simulated time
+        ground = world.ground_projection(start.location, 20.0)
+        if ground is not None and int(ground.label) == road and waited >= LARGE_MAP_MIN_TICKS:
+            break
+    else:
+        ego.set_simulate_physics(True)
+        raise RuntimeError("the large map did not load the road around the car "
+                           f"(after {LARGE_MAP_WAIT_TICKS * 0.05:.0f} s)")
+    start.location.z = ground.location.z + 0.5
+    ego.set_simulate_physics(True)
+    return start
 
 
 def spawn_camera(carla, world, blueprint_id: str, ego, exposure: float | None = None):
@@ -404,19 +505,26 @@ def drive(carla, world, args, writer: Writer, signs: list[Sign], ego, cars: list
     """The main loop: go to a sign, drive past it, save every 10th tick, go to the next sign."""
     world_map, spectator = world.get_map(), world.get_spectator()
     sign_tag = int(carla.CityObjectLabel.TrafficSigns)
-    order = sign_order(signs, rng, args.balance)
+    order = sign_order(signs, rng, args.balance, args.all_types)
     target, leg_ticks, last_saved, unreachable = None, 0, None, set()
+    legs = defaultdict(int)  # signs driven to so far per type and shape; with --far-every every K-th starts far,
+    # the first ones near, so that short runs get near frames of every type
 
     for tick in range(1, args.frames * TICKS_PER_FRAME_LIMIT + 1):
         if writer.saved >= args.frames:
             return
         if target is None:
             for sign in itertools.islice(order, 10 * len(signs)):
-                start = start_before(carla, world_map, sign, rng)
+                far = args.far and (not args.far_every or legs[sign.type_id, sign.shape] % args.far_every == args.far_every - 1)
+                near = args.far and bool(args.far_every) and not far
+                start = start_before(carla, world_map, sign, rng, far, near)
                 if start is None:
                     unreachable.add(id(sign))
                 elif all(car.get_location().distance(start.location) > 10.0 for car in cars):
                     target, leg_ticks, last_saved = sign, 0, None
+                    legs[sign.type_id, sign.shape] += 1
+                    if args.large_map:
+                        start = wait_for_ground(world, ego, start)
                     ego.set_transform(start)
                     forward = start.get_forward_vector()
                     speed = EGO_SPEED / 3.6
@@ -441,7 +549,8 @@ def drive(carla, world, args, writer: Writer, signs: list[Sign], ego, cars: list
                 tags = np.frombuffer(seg_image.raw_data, np.uint8).reshape(HEIGHT, WIDTH, 4)[:, :, 2]
                 mask = tags == sign_tag
                 world_to_camera = np.array(camera.get_inverse_matrix())
-                found = [(s, label_sign(s, world_to_camera, position, mask)) for s in signs + list(untyped)]
+                found = [(s, label_sign(s, world_to_camera, position, mask, args.min_width))
+                         for s in signs + list(untyped)]
                 labels = [(s, *label) for s, label in found if label is not None]
                 if labels or writer.wants_empty():
                     bgra = np.frombuffer(rgb_image.raw_data, np.uint8).reshape(HEIGHT, WIDTH, 4)
@@ -484,7 +593,7 @@ def run(args: argparse.Namespace) -> None:
     class_ids = load_class_ids()
     if not class_ids:
         sys.exit("The carla_blueprint column of common/class_map.csv is empty. Pull the latest version.")
-    signs = [Sign(carla, a, plates[a.id][0], class_ids) for a in actors
+    signs = [Sign(carla, a, plates[a.id][0], class_ids, args.mph_plates) for a in actors
              if a.id in plates and a.type_id != "traffic.unknown"]
     found, signs = len(signs), without_doubles(signs)
     print(f"Signs with a plate: {len(signs)} ({found - len(signs)} doubles left out)")
@@ -534,7 +643,7 @@ def run(args: argparse.Namespace) -> None:
         seg_camera, seg_images = spawn_camera(carla, world, "sensor.camera.semantic_segmentation", ego)
         sensors.append(seg_camera)
         drive(carla, world, args, writer, signs, ego, cars, rgb_images, seg_images, rng, untyped)
-        print_summary(writer, class_ids)
+        print_summary(writer, class_ids, args.mph_plates)
     finally:
         if writer.saved:
             write_dataset_files(args.out)
@@ -542,10 +651,12 @@ def run(args: argparse.Namespace) -> None:
         clean_up(carla, client, world, traffic_manager, sensors, spawned)
 
 
-def print_summary(writer: Writer, class_ids: dict[str, int]) -> None:
+def print_summary(writer: Writer, class_ids: dict[str, int], mph: bool = False) -> None:
     print("\nSigns labeled in this call:")
     for type_id, count in sorted(writer.counts.items()):
         note = f"GTSRB {class_ids[type_id]}" if type_id in class_ids else "detector only"
+        if mph and type_id.startswith("traffic.speed_limit."):
+            note = f"mph plate showing {MPH_PRINTED.get(type_id, '?')}, no class"
         print(f"  {type_id:28} {count:5d}   {note}")
     print(f"Frames in this run: {writer.saved}, without a sign: {writer.empty}", flush=True)
 
