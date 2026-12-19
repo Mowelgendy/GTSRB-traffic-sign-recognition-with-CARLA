@@ -1,0 +1,7 @@
+dataset,models,det_threshold,cls_threshold,signs,images,detector_recall,end_to_end_rate,false_alarms_per_image,note
+GTSDB val (real photos),before,0.1,0.35,360,235,0.9444,0.9306,0.0213,m2_pipeline_eval.csv; images with at least one sign
+CARLA val,before,0.1,0.35,247,300,0.7045,0.5385,0.0333,
+CARLA test,before,0.1,0.35,274,300,0.5401,0.5109,0.34,
+GTSDB val (real photos),carla_ft,0.1,0.35,360,235,0.9444,0.9361,0.0255,m2_pipeline_eval.csv; images with at least one sign
+CARLA val,carla_ft,0.1,0.35,247,300,0.7045,0.6964,0.08,optimistic: carla_ft chose its epoch on val
+CARLA test,carla_ft,0.1,0.35,274,300,0.5401,0.5365,0.3533,

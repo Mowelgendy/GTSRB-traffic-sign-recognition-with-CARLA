@@ -27,6 +27,8 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `collect_all.py` | Runs every planned drive of the full dataset (M3-04), one after another. |
 | `dataset_report.py` | Tables, figure and marking columns of the dataset report (M3-05). No server needed. |
 | `live_demo.py` | Live test: drives, runs the sign pipeline on every frame, shows and records it (M3-06). |
+| `experiments.py` | Real models on the CARLA frames: val sweep, test, speed, false alarms (M3-07). No server needed. |
+| `test_with_dummies.py` | Runs the experiment harness with the dummy functions and checks its numbers (M3-07). |
 
 ## Install
 
@@ -291,6 +293,83 @@ Outputs: `data/videos/live_<models>_<map>_<weather>_s<seed>.mp4` (not in git), `
 The target is met. With the dummies almost all of the time is CARLA rendering the frame, plus drawing and writing the video. The real detector (YOLO at 960 px) and classifier run on the same GPU as CARLA, so the loop will be slower in phase 3: it stays at 10 FPS or more only if the two models together take less than about 25 ms per frame. If not, the options are a lower CARLA quality (`-quality-level=Low`), no window (`--no-show`) or a smaller detector input.
 
 Test video (60 s, dummy models): `live_dummy_Town15_clear_s42.mp4` in the Drive folder `Carla data`. Link: https://drive.google.com/file/d/1GcsbRtEqH_3VxuKxQyr9m48KY0fncHll/view?usp=drive_link
+
+## Real models before fine-tuning (M3-07)
+
+```powershell
+python -m carla_sim.test_with_dummies          # the harness with common/dummies.py: TEST PASSED
+python -m carla_sim.experiments sweep          # val: threshold sweep and choice
+python -m carla_sim.experiments test           # test: once per model (logged, a second run is refused)
+python -m carla_sim.experiments speed          # ms per stage, GPU and CPU
+python -m carla_sim.experiments false-alarms   # class given to the false alarms (no new run)
+```
+
+Needs `torch`, `ultralytics`, `pandas` and `matplotlib` in `carla_env` (PyTorch with CUDA: `python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`). No CARLA server: the saved frames of `data/carla_full` are used.
+
+**Weights** (downloaded 19 December 2026, never committed):
+
+| Role | Drive file | Saved as | Size | md5 |
+|---|---|---|---|---|
+| Detector, both runs | `Detector/best_n1280.pt` | `detector/weights/best.pt` | 5,579,290 bytes | `747c6d7075fd54bee6b5d65d070c4dbd` |
+| Classifier `before` (GTSRB only) | `Classifier/best.pt` | `classifier/weights/best_gtsrb.pt` | 3,308,309 bytes | `85543bf6381b9d76533a50900ef12adf` |
+| Classifier `carla_ft` | `Classifier/best_carla.pt` | `classifier/weights/best.pt` | 3,308,629 bytes | `52956d1dd301c16476a051d5d22d4479` |
+
+`carla_ft` was fine-tuned by Member 1 on the CARLA train crops (plus GTSRB, CURE-TSR and synthetic speed limit plates) and used the val crops to choose its epoch. The detector has never seen CARLA. The thresholds in `common/interface.py` are 0.10 (detection) and 0.50 (classification); the harness takes its own thresholds as arguments and does not change `common/`.
+
+**Method.** The same as Member 2's GTSDB evaluation (`detector/pipeline_eval.py`), with the M3-05 counting rules: IoU of 0.5 or more, signs = label boxes with a GTSRB class, "not in GTSRB" boxes count for the detector only, a false alarm is any output (score >= t, confidence >= c) that is not a correct detection, per frame of the split (also frames without a sign). All definitions are in the docstring of `experiments.py`.
+
+**Choice of thresholds.** Sweep on val only: detection 0.10, 0.15, 0.25, 0.40 x classification 0.35, 0.50, 0.65 (`sim_to_real_sweep_val.csv`). The choice uses the `before` rows only, because `carla_ft` chose its epoch on val; the `carla_ft` sweep is for information. Rule: highest end-to-end rate, within 0.005 of it the fewest false alarms per image, then the higher detection threshold. **Chosen: detection 0.10, classification 0.35** (`sim_to_real_choice.csv`). Both lie at the low end of the sweep.
+
+**Test runs made** (`sim_to_real_test_runs.csv`): two, on 19 December 2026 at 12:27, one per model, at 0.10 / 0.35. No other test run.
+
+### Results
+
+| Data | Model | Detector recall | Classifier accuracy on found boxes | End-to-end rate | False alarms per image |
+|---|---|---|---|---|---|
+| GTSDB val (real photos, Member 2) | before | 0.944 | | 0.931 | 0.021 |
+| GTSDB val (real photos, Member 2) | carla_ft | 0.944 | | 0.936 | 0.026 |
+| CARLA val | before | 0.705 | 0.764 | 0.539 | 0.033 |
+| CARLA val | carla_ft (optimistic) | 0.705 | 0.989 | 0.696 | 0.080 |
+| **CARLA test (Town15)** | **before** | **0.540** | **0.946** | **0.511** | **0.340** |
+| **CARLA test (Town15)** | **carla_ft** | **0.540** | **0.993** | **0.537** | **0.353** |
+
+All at detection 0.10 and classification 0.35 (`sim_to_real_gtsdb.csv`, `sim_to_real.csv`, which also has the rows per weather, distance and class).
+
+End-to-end rate per class:
+
+| Class (shape) | Val before | Val carla_ft | Test before | Test carla_ft |
+|---|---|---|---|---|
+| 1 Speed limit 30 (round) | 0.818 | 0.848 | - | - |
+| 1 Speed limit 30 (rectangle) | 0.000 | 0.000 | 0.000 | 0.000 |
+| 2 Speed limit 50 (rectangle) | - | - | 0.000 | 0.000 |
+| 3 Speed limit 60 (round) | 0.260 | 1.000 | - | - |
+| 3 Speed limit 60 (rectangle) | 0.000 | 0.000 | - | - |
+| 13 Yield | 0.975 | 0.975 | 0.987 | 1.000 |
+| 14 Stop | 0.964 | 0.982 | 0.863 | 0.945 |
+
+Every class has fewer than 100 signs in val and test, so every per-class result is indicative. Class 2 on test is in addition **not fully blind**: Member 1 compared four candidate classifiers on the Town15 crops and added the synthetic plates after class 2 failed there (about 10 physical signs).
+
+### What the results show
+
+1. **The detector does not find US-style rectangular speed limits.** On val it finds 0 of 68 at threshold 0.10; the highest score it gives any of them is 0.06 (speed limit 30) and 0.27 (speed limit 60). GTSDB has only round German signs. Round speed limits, stop and yield are found at 88 to 100%. Town15 has only rectangular speed limits, so on test every speed limit is lost at the detector, whatever the classifier. This is the main sim-to-real gap, and it is the detector's. Member 2 is told, for the detector fine-tuning.
+2. **The GTSRB-only classifier misreads round speed limit 60** (26% end to end on val, although the detector finds all of them); `carla_ft` reads them all. On test, `carla_ft` raises stop from 86% to 95% and yield from 99% to 100%. Because the speed limits are lost before the classifier, the end-to-end gain of `carla_ft` on test is small (0.511 to 0.537).
+3. **Most test false alarms are real signs without a label.** Town15 has blue "roundabout mandatory" signs and "bumpy road" warning signs, which CARLA gives no type and no traffic-sign box, so they are not in the labels. The pipeline names them correctly, and they count as background: 84 of the 102 test false alarms of `before` (51 roundabout mandatory, 33 bumpy road), 85 of 106 for `carla_ft` (`sim_to_real_false_alarm_classes.csv`, figure `m3_failures_*.png`). The false-alarm rate of test (0.34 per image) is therefore far too high; on val (0.03) it is close to GTSDB (0.02).
+4. **Weather.** On test, rain has the lowest detector recall (0.44) and dusk the most false alarms (0.65 per image, mostly the roundabout signs in low sun).
+
+### Failure figures
+
+`report/figures/m3_failures_before.png` and `m3_failures_carla_ft.png`: the 12 test frames with the most failures, with every failure marked: MISSED (red), WRONG class (orange), FALSE box (magenta), correct (green). The list is in `report/results/m3_failures_<models>.csv`.
+
+### Speed
+
+Median of 30 CARLA test frames (1280 x 720), warm, with the real `detect()`, `crop_with_margin` and `classify_batch` (`m3_speed.csv`):
+
+| Device | Detect | Crop | Classify | Detector + classifier |
+|---|---|---|---|---|
+| RTX 4060 Laptop GPU | 21.8 ms | 0.18 ms | 2.2 ms | **24.0 ms** |
+| CPU (Ryzen AI 9 HX 370, 24 threads) | 118.5 ms | 0.2 ms | 4.4 ms | 122.9 ms |
+
+On the GPU, detector plus classifier stay just under the budget of about 25 ms per frame. This was measured without CARLA running; in the live demo CARLA shares the GPU, so the real loop speed is measured there (M3-09).
 
 ## Planned for later
 

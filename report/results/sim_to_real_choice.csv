@@ -1,0 +1,2 @@
+det_threshold,cls_threshold,chosen_with,split,end_to_end_rate,false_alarms_per_image,rule,detector_md5,classifier_md5,date
+0.1,0.35,before,val,0.5385,0.0333,highest end-to-end rate of 'before' on val; within 0.005 of it the fewest false alarms per image; then the higher detection threshold,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf,2026-12-19 12:18
