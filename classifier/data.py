@@ -125,13 +125,17 @@ def load_splits(out_dir: Path = SPLIT_DIR) -> tuple[pd.DataFrame, pd.DataFrame, 
 
 
 # -------------------------------------------------------------------- loading
-def load_crop(root: Path, row, size: int = CLASSIFIER_INPUT_SIZE) -> np.ndarray:
+def load_crop(root: Path, row, size: int = CLASSIFIER_INPUT_SIZE, preprocess=None) -> np.ndarray:
     """Load one image as an RGB uint8 array (size, size, 3).
 
     The sign box from the CSV is cropped with the shared 10% margin, exactly
     like the pipeline crops a detector box, then resized.
+    `preprocess`, if given, is applied to the whole image first (like the pipeline's
+    frame enhancement, which also runs before the crop).
     """
     img = np.asarray(Image.open(Path(root) / row["path"]).convert("RGB"))
+    if preprocess is not None:
+        img = preprocess(img)
     box = Box(int(row["x1"]), int(row["y1"]),
               int(row["x2"]) - int(row["x1"]) + 1, int(row["y2"]) - int(row["y1"]) + 1, 1.0)
     crop = crop_with_margin(img, box)
