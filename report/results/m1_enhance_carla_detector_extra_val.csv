@@ -1,0 +1,10 @@
+# split extra_val; detector r1_mixed.pt md5 2e3609a303cd8010901f325a0d818cc9; threshold 0.1; recall counts label boxes 16 px wide or more
+# enhancement config enhance_config.json: {"black_exposure": 5.0, "dark_exposure": 60.0, "low_contrast": 80.0, "max_gain": 3.0, "min_gamma": 0.35, "min_range": 20, "sample_step": 2, "stretch_floor": 15, "stretch_top": 240, "target_exposure": 100.0}
+weather,frames,boxes_16px,recall_plain,recall_enhanced,fixed,broken,boxes_under_16px,small_recall_plain,small_recall_enhanced,false_per_image_plain,false_per_image_enhanced
+all,600,469,0.9062,0.9041,0,1,218,0.0963,0.0917,0.092,0.095
+clear,120,93,0.9032,0.9032,0,0,46,0.1522,0.1522,0.117,0.117
+cloudy,120,99,0.899,0.899,0,0,36,0.0833,0.0833,0.1,0.1
+rain,120,87,0.8966,0.8966,0,0,47,0.0638,0.0638,0.033,0.033
+dusk,120,97,0.9175,0.9072,0,1,44,0.0909,0.0682,0.05,0.067
+night,120,93,0.914,0.914,0,0,45,0.0889,0.0889,0.158,0.158
+enhanced frames only,78,64,0.8906,0.875,0,1,30,0.2,0.1667,0.013,0.038

@@ -100,7 +100,8 @@ def main() -> None:
             box = Box(int(r["box_x"]), int(r["box_y"]), int(r["box_w"]), int(r["box_h"]), 1.0)
             plain_crops.append(crop_with_margin(frame, box))
             enh_crops.append(crop_with_margin(frame2, box))
-            meta.append({"weather": r["weather"], "class_id": int(r["class_id"]), "changed": changed})
+            meta.append({"weather": r["weather"], "class_id": int(r["class_id"]), "changed": changed,
+                         "shape": r.get("shape", ""), "width": int(r["box_w"])})
         if i % 50 == 0:
             print(f"  {i}/{len(by_image)} frames", flush=True)
     plain = clf.classify_batch(plain_crops)
@@ -114,7 +115,9 @@ def main() -> None:
     # accumulate by (weather, class) and totals
     groups = defaultdict(lambda: defaultdict(float))
     keys_for = lambda m: [("all", "all"), (m["weather"], "all"), ("all", str(m["class_id"])), (m["weather"], str(m["class_id"]))] + \
-                         ([("enhanced frames only", "all")] if m["changed"] else [])
+                         ([("enhanced frames only", "all")] if m["changed"] else []) + \
+                         [("width under 16 px" if m["width"] < 16 else "width 16 px or more", "all")] + \
+                         ([(f"shape {m['shape']}", "all")] if m["shape"] else [])
     for m, a, b in zip(meta, plain, enhanced):
         ok_a, conf_a, read_a = outcome(a, m)
         ok_b, conf_b, read_b = outcome(b, m)
@@ -134,7 +137,9 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     cols = ["weather", "class_id", "n", "correct_plain", "correct_enhanced", "read_plain", "read_enhanced",
             "fixed", "broken", "mean_conf_plain", "mean_conf_enhanced"]
-    order = [("all", "all")] + [(w, "all") for w in WEATHERS] + [("enhanced frames only", "all")]
+    extra_groups = [("enhanced frames only", "all"), ("width under 16 px", "all"), ("width 16 px or more", "all")] + \
+                   sorted(k for k in groups if k[0].startswith("shape "))
+    order = [("all", "all")] + [(w, "all") for w in WEATHERS] + extra_groups
     order += sorted((k for k in groups if k not in order), key=lambda k: (k[0] != "all", k[0], int(k[1]) if k[1] != "all" else -1))
     cfg = json.dumps(enh.CONFIG, sort_keys=True)
     out = out_dir / f"m1_enhance_carla_crops{args.tag}.csv"
