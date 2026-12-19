@@ -1,0 +1,13 @@
+split,distance_bin,boxes,crops,readable_16px
+extra_train,5-10 m,146,144,144
+extra_train,10-20 m,421,414,414
+extra_train,20-30 m,399,381,306
+extra_train,over 30 m,524,444,24
+extra_val,5-10 m,65,65,65
+extra_val,10-20 m,273,218,218
+extra_val,20-30 m,191,161,146
+extra_val,over 30 m,158,110,3
+extra_test,5-10 m,30,30,30
+extra_test,10-20 m,73,73,73
+extra_test,20-30 m,68,68,60
+extra_test,over 30 m,68,68,0
