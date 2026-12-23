@@ -1,0 +1,110 @@
+image,box_x,box_y,class,verdict,what_it_is
+images/test/Town15_night_s3004_00026.png,79,353,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00041.png,354,330,1,"real sign, read correctly",no label: too small in this frame
+images/test/Town15_cloudy_s3001_00000.png,706,327,1,"real sign, read correctly",no label: too small in this frame
+images/test/Town15_dusk_s3003_00008.png,755,294,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00042.png,134,359,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00027.png,19,345,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00011.png,1109,170,13,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/test/Town15_dusk_s3003_00035.png,724,279,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00051.png,182,352,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00009.png,719,285,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00005.png,1148,183,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/test/Town15_night_s3004_00054.png,8,332,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00029.png,698,269,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00006.png,782,305,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00010.png,1020,317,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00040.png,381,333,1,"real sign, read correctly",no label: too small in this frame
+images/test/Town15_dusk_s3003_00010.png,663,275,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00044.png,19,345,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00005.png,775,310,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00039.png,405,336,1,"real sign, read correctly",no label: too small in this frame
+images/test/Town15_clear_s3000_00018.png,567,303,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00019.png,553,293,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00044.png,894,168,13,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/test/Town15_dusk_s3003_00007.png,773,301,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00008.png,1107,319,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00048.png,709,318,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00006.png,1129,319,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00049.png,719,312,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00049.png,122,357,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00038.png,612,329,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00012.png,1108,160,14,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/test/Town15_clear_s3000_00051.png,5,343,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00050.png,67,351,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00047.png,401,183,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00007.png,1125,320,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00053.png,76,347,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00027.png,711,287,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00028.png,707,279,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00051.png,751,288,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00010.png,246,267,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00015.png,594,324,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00043.png,79,353,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00050.png,732,302,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00046.png,522,233,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00004.png,773,314,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00016.png,585,319,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00051.png,579,313,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00045.png,550,260,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00002.png,750,321,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00039.png,610,324,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00030.png,690,263,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00036.png,755,251,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00041.png,602,312,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00052.png,131,351,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00042.png,595,304,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00047.png,683,324,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00057.png,583,312,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00053.png,546,300,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00037.png,823,189,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00014.png,599,329,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00011.png,132,242,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00017.png,578,312,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00005.png,1111,320,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00053.png,1049,62,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00004.png,1099,321,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00052.png,560,307,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00040.png,606,319,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00003.png,763,319,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00050.png,600,319,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00052.png,873,185,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00009.png,315,285,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00059.png,769,291,35,real failure,blue sign of a shared path for bicycles and pedestrians
+images/test/Town15_dusk_s3003_00009.png,1070,320,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00056.png,588,316,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00049.png,607,323,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00006.png,697,339,13,"real sign, read correctly",no label: too small in this frame
+images/test/Town15_dusk_s3003_00019.png,663,335,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00058.png,739,308,35,real failure,blue sign of a shared path for bicycles and pedestrians
+images/test/Town15_night_s3004_00050.png,226,347,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00057.png,720,317,35,real failure,blue sign of a shared path for bicycles and pedestrians
+images/test/Town15_dusk_s3003_00020.png,666,333,22,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00036.png,626,334,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00008.png,367,299,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_clear_s3000_00013.png,604,332,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00055.png,593,316,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00007.png,706,337,13,"real sign, read correctly",no label: too small in this frame
+images/test/Town15_night_s3004_00004.png,488,334,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00006.png,440,321,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00012.png,0,209,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00037.png,615,332,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00007.png,408,311,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00048.png,611,327,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_rain_s3002_00054.png,596,321,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_cloudy_s3001_00056.png,706,323,35,real failure,blue sign of a shared path for bicycles and pedestrians
+images/test/Town15_dusk_s3003_00001.png,738,325,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00005.png,466,327,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_night_s3004_00040.png,1209,352,13,real failure,"white sign, overexposed, no readable face"
+images/test/Town15_clear_s3000_00012.png,608,335,40,"real sign, read correctly",no label: CARLA has no type for this sign
+images/test/Town15_dusk_s3003_00015.png,674,340,35,real failure,blue sign of a shared path for bicycles and pedestrians
+images/extra_test/Town01_rain_s7102_00018.png,1090,216,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_clear_s7100_00012.png,1014,211,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_dusk_s7103_00034.png,1000,226,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_clear_s7100_00032.png,1020,225,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_rain_s7102_00029.png,1108,192,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_cloudy_s7101_00010.png,1004,216,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_night_s7104_00024.png,1059,228,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_clear_s7100_00017.png,1122,172,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_cloudy_s7101_00021.png,1091,187,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_test/Town01_cloudy_s7101_00036.png,1238,150,14,real failure,"edge of a round red-bordered sign, almost out of the frame"
