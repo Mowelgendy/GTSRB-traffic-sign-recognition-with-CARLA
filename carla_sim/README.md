@@ -29,6 +29,7 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `live_demo.py` | Live demo: drives, runs the sign pipeline and the tracker on every frame, shows and records it (M3-06, M3-09). |
 | `demo_video.py` | The overlay, captions and end screen of the demo video (M3-09). No server needed. |
 | `demo_script.json` | Drives, captions and counts of the demo video (M3-09). |
+| `report_figures.py` | Two figures of the report chapter `report/chapters/m3_carla.md`: CARLA signs and a frame of the demo (M3-10). No server needed. |
 | `experiments.py` | Real models on the CARLA frames: val sweep, test, speed, false alarms (M3-07). No server needed. |
 | `test_with_dummies.py` | Runs the experiment harness with the dummy functions and checks its numbers (M3-07). |
 | `probe_signs.py` | Lists the sign-like blueprints of CARLA and tests whether signs can be placed (M3-11). |
@@ -113,7 +114,7 @@ Additional maps (speed limit 50 is GTSRB class 2, found only in Town15):
 | Town11 | 9 | 0 | 0 | 0 | 0 | 9 |
 | **Town15** | 100 | 10 | 0 | 7 | 55 | **172** |
 
-The inspection script counts 1 visible yield in Town06, but its photo shows a wall: a wrong match. Town12 and Town13 (very large maps) were inspected later, in M3-11 (see the speed limit list there). All speed limits in Town06, Town07, Town11 and Town15 are US rectangles. The yield signs of Town07 and Town15 are red-bordered triangles without text, like the German sign.
+The inspection script counts 1 visible yield in Town06, but its photo shows a wall: a wrong match. Town12 and Town13 (very large maps) were inspected later, in M3-11 (see the speed limit list there). All speed limits in Town06, Town07, Town11 and Town15 are US rectangles. The yield signs of Town07 and Town15 are red-bordered triangles like the German sign, with a faint word YIELD that is visible only from close by.
 
 Overlapping classes, also filled in `common/class_map.csv`:
 
@@ -122,7 +123,7 @@ Overlapping classes, also filled in `common/class_map.csv`:
 | 1 | Speed limit 30 | `traffic.speed_limit.30` | Yes when round. Some are white US rectangles (see below). |
 | 2 | Speed limit 50 | `traffic.speed_limit.50` | No: white US rectangle. Only in Town15 (10 signs). |
 | 3 | Speed limit 60 | `traffic.speed_limit.60` | Yes when round. Some are white US rectangles (see below). |
-| 13 | Yield | `traffic.yield` | Yes in Town07 and Town15 (triangle without text). The one sign of Town10HD has the word YIELD. |
+| 13 | Yield | `traffic.yield` | Yes in Town07 and Town15 (triangle with a faint word YIELD). The one sign of Town10HD has a clear word YIELD. |
 | 14 | Stop | `traffic.stop` | Yes |
 
 No GTSRB class: `traffic.speed_limit.40`, `traffic.speed_limit.90`, `traffic.unknown`.
