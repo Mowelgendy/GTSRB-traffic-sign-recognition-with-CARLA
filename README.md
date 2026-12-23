@@ -179,6 +179,8 @@ The recording is saved in `data/videos/`. [carla_sim/README.md](carla_sim/README
 
 ## Report
 
+**[Read the full report (PDF)](report/GTSRB_CARLA_Report.pdf)**, 24 pages. The chapters below are the working drafts of each member.
+
 | Chapter | By |
 |---|---|
 | [Related work](report/chapters/related_work.md) | Member 1 |
