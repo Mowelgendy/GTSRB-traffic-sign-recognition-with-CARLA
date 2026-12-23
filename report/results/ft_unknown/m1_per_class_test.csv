@@ -1,0 +1,44 @@
+class_id,name,support,precision,recall,f1
+0,Speed limit 20,60,1.0,1.0,1.0
+1,Speed limit 30,720,0.9986,1.0,0.9993
+2,Speed limit 50,750,0.996,0.9987,0.9973
+3,Speed limit 60,450,0.9978,0.9911,0.9944
+4,Speed limit 70,660,1.0,0.9985,0.9992
+5,Speed limit 80,630,0.9921,0.9952,0.9937
+6,End of speed limit 80,150,1.0,0.9,0.9474
+7,Speed limit 100,450,0.9978,0.9956,0.9967
+8,Speed limit 120,450,0.9978,0.9978,0.9978
+9,No passing,480,0.9979,1.0,0.999
+10,No passing for vehicles over 3.5 tons,660,0.9985,0.997,0.9977
+11,Right-of-way at next intersection,420,0.9952,0.9976,0.9964
+12,Priority road,690,1.0,0.9957,0.9978
+13,Yield,720,0.9945,0.9986,0.9965
+14,Stop,270,1.0,1.0,1.0
+15,No vehicles,210,0.9905,0.9952,0.9929
+16,Vehicles over 3.5 tons prohibited,150,0.9259,1.0,0.9615
+17,No entry,360,0.9945,1.0,0.9972
+18,General caution,390,0.9974,0.9923,0.9949
+19,Dangerous curve left,60,1.0,1.0,1.0
+20,Dangerous curve right,90,1.0,1.0,1.0
+21,Double curve,90,0.989,1.0,0.9945
+22,Bumpy road,120,0.9756,1.0,0.9877
+23,Slippery road,150,1.0,1.0,1.0
+24,Road narrows on the right,90,1.0,0.9778,0.9888
+25,Road work,480,1.0,0.9938,0.9969
+26,Traffic signals,180,0.9889,0.9889,0.9889
+27,Pedestrians,60,1.0,1.0,1.0
+28,Children crossing,150,0.9934,1.0,0.9967
+29,Bicycles crossing,90,1.0,1.0,1.0
+30,Beware of ice or snow,150,1.0,0.98,0.9899
+31,Wild animals crossing,270,1.0,1.0,1.0
+32,End of all speed and passing limits,60,1.0,1.0,1.0
+33,Turn right ahead,210,1.0,1.0,1.0
+34,Turn left ahead,120,1.0,1.0,1.0
+35,Ahead only,390,1.0,1.0,1.0
+36,Go straight or right,120,1.0,1.0,1.0
+37,Go straight or left,60,1.0,1.0,1.0
+38,Keep right,690,1.0,1.0,1.0
+39,Keep left,90,1.0,1.0,1.0
+40,Roundabout mandatory,90,1.0,0.9889,0.9944
+41,End of no passing,60,0.9524,1.0,0.9756
+42,End of no passing by vehicles over 3.5 tons,90,0.8696,0.8889,0.8791
