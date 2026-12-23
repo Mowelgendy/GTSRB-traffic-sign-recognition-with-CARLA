@@ -1,0 +1,11 @@
+run,role,set,detector,classifier,frames,signs,found,correct,detector_recall,classifier_accuracy_on_found,end_to_end_rate,false_alarms,false_alarms_per_image,real_signs_read_correctly,real_mistakes,not_checked,det_threshold,cls_threshold,detector_md5,classifier_md5
+A,final result,Town15,round1,best_carla_v2,300,274,270,200,0.9854,0.7407,0.7299,99,0.33,93,6,0,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+B,before any CARLA training,Town15,baseline,best_gtsrb,300,274,148,137,0.5401,0.9257,0.5,91,0.3033,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+C,effect of M1-08,Town15,round1,best_carla,300,274,270,200,0.9854,0.7407,0.7299,102,0.34,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+D,comparison only,Town15,round2,best_carla_v2,300,274,274,202,1.0,0.7372,0.7372,115,0.3833,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+A,final result,Town01,round1,best_carla_v2,200,133,130,129,0.9774,0.9923,0.9699,10,0.05,9,1,0,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+B,before any CARLA training,Town01,baseline,best_gtsrb,200,133,125,73,0.9398,0.584,0.5489,5,0.025,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+C,effect of M1-08,Town01,round1,best_carla,200,133,130,128,0.9774,0.9846,0.9624,13,0.065,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+D,comparison only,Town01,round2,best_carla_v2,200,133,131,130,0.985,0.9924,0.9774,10,0.05,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+A,final result,GTSDB val,round1,best_carla_v2,235,360,344,341,0.9556,0.9913,0.9472,2,0.0085,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+B,before any CARLA training,GTSDB val,baseline,best_gtsrb,235,360,340,334,0.9444,0.9824,0.9278,2,0.0085,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf

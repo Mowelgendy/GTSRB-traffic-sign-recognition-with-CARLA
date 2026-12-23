@@ -34,6 +34,8 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `extra_report.py` | Count tables of the supplementary set (M3-11). No server needed. |
 | `blind_eval.py` | The pipeline on the blind towns, extra_val (M3-08), and the final models with `--final` (M3-13). No server needed. |
 | `blind_review.csv` | What every false alarm of `blind_eval.py` really is, checked by eye (M3-08). |
+| `final_test.py` | The final test on Town15 and Town01, once (M3-12). No server needed. |
+| `final_test_review.csv` | What every false alarm of the final pipeline really is, checked by eye (M3-12). |
 
 ## Install
 
@@ -603,6 +605,89 @@ On their own lines, never a gap:
 - **Far rectangular signs stay a known limitation**: 29 of 37 found, all 8 misses 21 to 26 m away. No third detector round is planned.
 
 Tables in `report/results/`: `m3_final_blind_before_after.csv`, `m3_final_blind_pipeline.csv`, `m3_final_blind_detector.csv`, `m3_final_blind_unknown_plates.csv`, `m3_final_blind_false_alarms.csv`. The `m3_blind_*` files of M3-08 are unchanged.
+
+## Final test (M3-12)
+
+The final numbers of the project, measured once on Town15 (300 frames) and Town01 (200 frames). The plan, `report/m3_final_test_plan.md`, was committed before the test (abdc9a2). The code was tested on extra_val first. It did not crash, and nothing was changed after the test: no training, no threshold, no other model.
+
+```powershell
+python -m carla_sim.final_test --rehearsal   # the same code on extra_val
+python -m carla_sim.final_test               # the test; a second start only rebuilds the tables from the saved outputs
+```
+
+**Final pipeline (run A):** `best_carla_r1.pt` (md5 `2e3609a303cd8010901f325a0d818cc9`) and `best_carla_v2.pt` (md5 `6e317ca80ae05ce30b6fd11365a3cf73`), thresholds 0.10 and 0.50, enhancement off.
+
+![Runs A and B on GTSDB val, Town15 and Town01](../report/figures/m3_final_test.png)
+
+### Results
+
+Signs of 16 px or more (GTSDB: all sizes). A is the final result, whatever the other runs show.
+
+| Set | Run | Signs | Detector recall | Classifier accuracy on found | End-to-end | False alarms per image, raw |
+|---|---|---|---|---|---|---|
+| **Town15** | **A: final** | 274 | 0.985 | 0.741 | **0.730** | 0.330 (99) |
+| | B: before any CARLA training | 274 | 0.540 | 0.926 | 0.500 | 0.303 (91) |
+| | C: A with the older classifier `best_carla` | 274 | 0.985 | 0.741 | 0.730 | 0.340 (102) |
+| | D: A with the round 2 detector | 274 | 1.000 | 0.737 | 0.737 | 0.383 (115) |
+| **Town01** | **A: final** | 133 | 0.977 | 0.992 | **0.970** | 0.050 (10) |
+| | B | 133 | 0.940 | 0.584 | 0.549 | 0.025 (5) |
+| | C | 133 | 0.977 | 0.985 | 0.962 | 0.065 (13) |
+| | D | 133 | 0.985 | 0.992 | 0.977 | 0.050 (10) |
+| **GTSDB val** (real photos) | **A: final** | 360 | 0.956 | 0.991 | **0.947** | 0.009 (2) |
+| | B | 360 | 0.944 | 0.982 | 0.928 | 0.009 (2) |
+
+Run A per class:
+
+| Set | Class | Label boxes | Visible signs in the town | Times driven to | Found | Read correctly | End-to-end |
+|---|---|---|---|---|---|---|---|
+| Town15 | Speed limit 30, rectangle | 52 | 100 | 13 | 50 | 49 | 0.942 |
+| Town15 | **Speed limit 50, rectangle** | 71 | 10 | 15 | 69 | **0** | **0.000** |
+| Town15 | Yield | 78 | 55 | 11 | 78 | 78 | 1.000 |
+| Town15 | Stop | 73 | 7 | 11 | 73 | 73 | 1.000 |
+| Town01 | Speed limit 30, round | 80 | 11 | 15 | 77 | 77 | 0.963 |
+| Town01 | Speed limit 60, round | 53 | 5 | 11 | 53 | 52 | 0.981 |
+
+"Times driven to" counts the approaches in these frames, so the label boxes come from far fewer separate signs than the box numbers suggest. Shape, weather and distance are in `m3_final_test_results.csv`.
+
+### What the results show
+
+- **CARLA training helped in both towns and did not cost anything on real photos.** End-to-end rose from 0.500 to 0.730 in Town15, from 0.549 to 0.970 in Town01, and from 0.928 to 0.947 on GTSDB.
+- **Speed limit 50 is not read in CARLA, and that is the main weakness.** The detector finds 69 of 71 plates, but the classifier is never sure enough. Its first guess is right for 63 of the 69, with a median confidence of 0.24, under the threshold of 0.50. So the pipeline stays silent: it announces no wrong speed for them. The round German 50 on GTSDB is read 22 of 22 times. The likely reason is that CARLA has rectangular 50 plates only in Town15 (the test town) and Town13 (it did not load), so none could be used for training.
+- **That one class explains most of the loss in Town15.** The other 203 signs are found and read 200 times (0.985). This is given as an explanation; the result stays 0.730.
+- **Effect of M1-08 (A against C):** in Town01, 0 of 30 speed limit 90 plates are read as a sign, against 3 of 30 before, all as 30. For speed limit 50, `best_carla` read 2 of 71 correctly and announced 2 as speed limit 60; `best_carla_v2` announces none of them.
+- **Missed signs of 16 px or more:** 4 in Town15 (two 30s and two 50s) and 3 in Town01, all rectangular or round speed limits 20 to 30 m away.
+
+### On their own lines
+
+| Line | Town15 | Town01 |
+|---|---|---|
+| Speed limit 50, end-to-end: A / C | 0 of 71 / 2 of 71 | none in this town |
+| Speed limits 40 and 90 read as a sign: A / C | none in this town | 0 of 30 / 3 of 30 (only 90) |
+| Plates without a type | no labels in this set | none in this town |
+| Signs of 8 to 15 px, end-to-end: A | no labels in this set | 0.153 (9 of 59) |
+
+The round 2 detector (run D) finds more small signs in Town01: 52 of 59, against 10 of 59 for round 1. It was not accepted in M2-12 because of the rectangles, and it stays a comparison.
+
+### False alarms of run A, checked by eye
+
+| | Raw | Real signs read correctly | Real mistakes | Real mistakes per image |
+|---|---|---|---|---|
+| Town15 | 99 | 93 | **6** | 0.020 |
+| Town01 | 10 | 9 | **1** | 0.005 |
+
+- **Real signs read correctly:** in Town15, 83 are roundabout and bumpy road signs, for which CARLA has no type and so no label. The others are too close, cut by the frame edge or too small to have a label.
+- **Real mistakes:** 5 times a blue sign of a shared path for bicycles and pedestrians is read as "Ahead only", once an overexposed white sign as Yield, and once the edge of a round sign as Stop.
+
+Every false alarm is in `m3_final_test_false_alarms.csv`, the verdicts are in `carla_sim/final_test_review.csv`. The runs B, C and D were not checked, so their raw numbers include real signs too.
+
+### Limits
+
+- **Town15 was already measured with older models** (M3-07 and classifier comparisons), and the synthetic plates were added because of speed limit 50 there. It was never used for training.
+- **Town01 was never run with any model before**, but it has only round speed limits 30, 60 and 90.
+- **GTSDB val is not a blind test**: it helped to choose the detector and the threshold. It is counted as in M2-06 (235 images with signs, 360 signs; one box with a broken label is left out). With that box the detector finds 345 of 361, the number of M2-07.
+- Frames of one approach look alike, so differences of a few signs between runs are within the noise.
+
+Tables in `report/results/`: `m3_final_test_summary.csv`, `m3_final_test_results.csv`, `m3_final_test_own_lines.csv`, `m3_final_test_false_alarms.csv`, `m3_final_test_runs.csv`.
 
 ## Known problems
 

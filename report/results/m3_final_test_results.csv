@@ -1,0 +1,195 @@
+run,set,detector,classifier,group_type,group,signs_in_town,times_driven_to,signs,found,correct,missed_by_detector,rejected_by_classifier,wrong_class,detector_recall,classifier_accuracy_on_found,end_to_end_rate,frames,false_alarms_background,false_alarms_wrong_class,false_alarms_not_in_gtsrb,false_alarms_per_image,det_threshold,cls_threshold,detector_md5,classifier_md5
+A,Town15,round1,best_carla_v2,all,all,,,274,270,200,4,70,0,0.9854,0.7407,0.7299,300,99,0,0,0.33,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,class,1 Speed limit 30 (rectangle),100,13,52,50,49,2,1,0,0.9615,0.98,0.9423,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,class,2 Speed limit 50 (rectangle),10,15,71,69,0,2,69,0,0.9718,0.0,0.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,class,13 Yield,55,11,78,78,78,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,class,14 Stop,7,11,73,73,73,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,shape,rectangle,,,123,119,49,4,70,0,0.9675,0.4118,0.3984,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,shape,octagon,,,73,73,73,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,shape,triangle,,,78,78,78,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,weather,clear,,,54,53,38,1,15,0,0.9815,0.717,0.7037,60,11,0,0,0.1833,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,weather,cloudy,,,57,57,45,0,12,0,1.0,0.7895,0.7895,60,23,0,0,0.3833,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,weather,rain,,,55,55,40,0,15,0,1.0,0.7273,0.7273,60,11,0,0,0.1833,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,weather,dusk,,,54,53,39,1,14,0,0.9815,0.7358,0.7222,60,36,0,0,0.6,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,weather,night,,,54,52,38,2,14,0,0.963,0.7308,0.7037,60,18,0,0,0.3,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,distance,5-10 m,,,60,60,45,0,15,0,1.0,0.75,0.75,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,distance,10-20 m,,,138,138,98,0,40,0,1.0,0.7101,0.7101,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,distance,20-30 m,,,68,64,49,4,15,0,0.9412,0.7656,0.7206,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town15,round1,best_carla_v2,distance,over 30 m,,,8,8,8,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+B,Town15,baseline,best_gtsrb,all,all,,,274,148,137,126,11,0,0.5401,0.9257,0.5,300,91,0,0,0.3033,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,class,1 Speed limit 30 (rectangle),100,13,52,0,0,52,0,0,0.0,,0.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,class,2 Speed limit 50 (rectangle),10,15,71,0,0,71,0,0,0.0,,0.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,class,13 Yield,55,11,78,78,77,0,1,0,1.0,0.9872,0.9872,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,class,14 Stop,7,11,73,70,60,3,10,0,0.9589,0.8571,0.8219,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,shape,rectangle,,,123,0,0,123,0,0,0.0,,0.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,shape,octagon,,,73,70,60,3,10,0,0.9589,0.8571,0.8219,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,shape,triangle,,,78,78,77,0,1,0,1.0,0.9872,0.9872,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,weather,clear,,,54,33,33,21,0,0,0.6111,1.0,0.6111,60,13,0,0,0.2167,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,weather,cloudy,,,57,30,30,27,0,0,0.5263,1.0,0.5263,60,17,0,0,0.2833,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,weather,rain,,,55,24,23,31,1,0,0.4364,0.9583,0.4182,60,10,0,0,0.1667,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,weather,dusk,,,54,28,28,26,0,0,0.5185,1.0,0.5185,60,35,0,0,0.5833,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,weather,night,,,54,33,23,21,10,0,0.6111,0.697,0.4259,60,16,0,0,0.2667,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,distance,5-10 m,,,60,33,33,27,0,0,0.55,1.0,0.55,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,distance,10-20 m,,,138,72,68,66,4,0,0.5217,0.9444,0.4928,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,distance,20-30 m,,,68,36,30,32,6,0,0.5294,0.8333,0.4412,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town15,baseline,best_gtsrb,distance,over 30 m,,,8,7,6,1,1,0,0.875,0.8571,0.75,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+C,Town15,round1,best_carla,all,all,,,274,270,200,4,68,2,0.9854,0.7407,0.7299,300,100,2,0,0.34,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,class,1 Speed limit 30 (rectangle),100,13,52,50,49,2,1,0,0.9615,0.98,0.9423,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,class,2 Speed limit 50 (rectangle),10,15,71,69,2,2,65,2,0.9718,0.029,0.0282,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,class,13 Yield,55,11,78,78,77,0,1,0,1.0,0.9872,0.9872,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,class,14 Stop,7,11,73,73,72,0,1,0,1.0,0.9863,0.9863,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,shape,rectangle,,,123,119,51,4,66,2,0.9675,0.4286,0.4146,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,shape,octagon,,,73,73,72,0,1,0,1.0,0.9863,0.9863,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,shape,triangle,,,78,78,77,0,1,0,1.0,0.9872,0.9872,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,weather,clear,,,54,53,39,1,12,2,0.9815,0.7358,0.7222,60,11,2,0,0.2167,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,weather,cloudy,,,57,57,45,0,12,0,1.0,0.7895,0.7895,60,23,0,0,0.3833,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,weather,rain,,,55,55,40,0,15,0,1.0,0.7273,0.7273,60,11,0,0,0.1833,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,weather,dusk,,,54,53,39,1,14,0,0.9815,0.7358,0.7222,60,37,0,0,0.6167,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,weather,night,,,54,52,37,2,15,0,0.963,0.7115,0.6852,60,18,0,0,0.3,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,distance,5-10 m,,,60,60,46,0,14,0,1.0,0.7667,0.7667,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,distance,10-20 m,,,138,138,99,0,37,2,1.0,0.7174,0.7174,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,distance,20-30 m,,,68,64,47,4,17,0,0.9412,0.7344,0.6912,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town15,round1,best_carla,distance,over 30 m,,,8,8,8,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+D,Town15,round2,best_carla_v2,all,all,,,274,274,202,0,72,0,1.0,0.7372,0.7372,300,115,0,0,0.3833,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,class,1 Speed limit 30 (rectangle),100,13,52,52,51,0,1,0,1.0,0.9808,0.9808,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,class,2 Speed limit 50 (rectangle),10,15,71,71,0,0,71,0,1.0,0.0,0.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,class,13 Yield,55,11,78,78,78,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,class,14 Stop,7,11,73,73,73,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,shape,rectangle,,,123,123,51,0,72,0,1.0,0.4146,0.4146,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,shape,octagon,,,73,73,73,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,shape,triangle,,,78,78,78,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,weather,clear,,,54,54,39,0,15,0,1.0,0.7222,0.7222,60,14,0,0,0.2333,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,weather,cloudy,,,57,57,45,0,12,0,1.0,0.7895,0.7895,60,28,0,0,0.4667,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,weather,rain,,,55,55,40,0,15,0,1.0,0.7273,0.7273,60,13,0,0,0.2167,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,weather,dusk,,,54,54,40,0,14,0,1.0,0.7407,0.7407,60,43,0,0,0.7167,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,weather,night,,,54,54,38,0,16,0,1.0,0.7037,0.7037,60,17,0,0,0.2833,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,distance,5-10 m,,,60,60,45,0,15,0,1.0,0.75,0.75,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,distance,10-20 m,,,138,138,98,0,40,0,1.0,0.7101,0.7101,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,distance,20-30 m,,,68,68,51,0,17,0,1.0,0.75,0.75,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town15,round2,best_carla_v2,distance,over 30 m,,,8,8,8,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,all,all,,,133,130,129,3,1,0,0.9774,0.9923,0.9699,200,10,0,0,0.05,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,class,1 Speed limit 30 (round),11,15,80,77,77,3,0,0,0.9625,1.0,0.9625,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,class,3 Speed limit 60 (round),5,11,53,53,52,0,1,0,1.0,0.9811,0.9811,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,shape,round,,,133,130,129,3,1,0,0.9774,0.9923,0.9699,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,weather,clear,,,25,25,25,0,0,0,1.0,1.0,1.0,40,3,0,0,0.075,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,weather,cloudy,,,23,23,23,0,0,0,1.0,1.0,1.0,40,3,0,0,0.075,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,weather,rain,,,32,31,31,1,0,0,0.9688,1.0,0.9688,40,2,0,0,0.05,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,weather,dusk,,,23,21,20,2,1,0,0.913,0.9524,0.8696,40,1,0,0,0.025,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,weather,night,,,30,30,30,0,0,0,1.0,1.0,1.0,40,1,0,0,0.025,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,distance,5-10 m,,,22,22,22,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,distance,10-20 m,,,57,57,56,0,1,0,1.0,0.9825,0.9825,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,Town01,round1,best_carla_v2,distance,20-30 m,,,54,51,51,3,0,0,0.9444,1.0,0.9444,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+B,Town01,baseline,best_gtsrb,all,all,,,133,125,73,8,51,1,0.9398,0.584,0.5489,200,3,1,1,0.025,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,class,1 Speed limit 30 (round),11,15,80,72,68,8,4,0,0.9,0.9444,0.85,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,class,3 Speed limit 60 (round),5,11,53,53,5,0,47,1,1.0,0.0943,0.0943,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,shape,round,,,133,125,73,8,51,1,0.9398,0.584,0.5489,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,weather,clear,,,25,25,12,0,13,0,1.0,0.48,0.48,40,1,0,1,0.05,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,weather,cloudy,,,23,23,14,0,9,0,1.0,0.6087,0.6087,40,0,0,0,0.0,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,weather,rain,,,32,28,19,4,9,0,0.875,0.6786,0.5938,40,1,0,0,0.025,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,weather,dusk,,,23,20,13,3,6,1,0.8696,0.65,0.5652,40,1,1,0,0.05,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,weather,night,,,30,29,15,1,14,0,0.9667,0.5172,0.5,40,0,0,0,0.0,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,distance,5-10 m,,,22,22,11,0,11,0,1.0,0.5,0.5,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,distance,10-20 m,,,57,57,33,0,23,1,1.0,0.5789,0.5789,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,Town01,baseline,best_gtsrb,distance,20-30 m,,,54,46,29,8,17,0,0.8519,0.6304,0.537,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+C,Town01,round1,best_carla,all,all,,,133,130,128,3,2,0,0.9774,0.9846,0.9624,200,10,0,3,0.065,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,class,1 Speed limit 30 (round),11,15,80,77,77,3,0,0,0.9625,1.0,0.9625,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,class,3 Speed limit 60 (round),5,11,53,53,51,0,2,0,1.0,0.9623,0.9623,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,shape,round,,,133,130,128,3,2,0,0.9774,0.9846,0.9624,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,weather,clear,,,25,25,25,0,0,0,1.0,1.0,1.0,40,3,0,1,0.1,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,weather,cloudy,,,23,23,23,0,0,0,1.0,1.0,1.0,40,3,0,0,0.075,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,weather,rain,,,32,31,31,1,0,0,0.9688,1.0,0.9688,40,2,0,0,0.05,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,weather,dusk,,,23,21,19,2,2,0,0.913,0.9048,0.8261,40,1,0,0,0.025,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,weather,night,,,30,30,30,0,0,0,1.0,1.0,1.0,40,1,0,2,0.075,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,distance,5-10 m,,,22,22,21,0,1,0,1.0,0.9545,0.9545,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,distance,10-20 m,,,57,57,56,0,1,0,1.0,0.9825,0.9825,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+C,Town01,round1,best_carla,distance,20-30 m,,,54,51,51,3,0,0,0.9444,1.0,0.9444,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+D,Town01,round2,best_carla_v2,all,all,,,133,131,130,2,1,0,0.985,0.9924,0.9774,200,10,0,0,0.05,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,class,1 Speed limit 30 (round),11,15,80,78,78,2,0,0,0.975,1.0,0.975,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,class,3 Speed limit 60 (round),5,11,53,53,52,0,1,0,1.0,0.9811,0.9811,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,shape,round,,,133,131,130,2,1,0,0.985,0.9924,0.9774,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,weather,clear,,,25,25,25,0,0,0,1.0,1.0,1.0,40,3,0,0,0.075,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,weather,cloudy,,,23,23,23,0,0,0,1.0,1.0,1.0,40,2,0,0,0.05,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,weather,rain,,,32,32,32,0,0,0,1.0,1.0,1.0,40,2,0,0,0.05,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,weather,dusk,,,23,21,20,2,1,0,0.913,0.9524,0.8696,40,1,0,0,0.025,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,weather,night,,,30,30,30,0,0,0,1.0,1.0,1.0,40,2,0,0,0.05,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,distance,5-10 m,,,22,22,22,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,distance,10-20 m,,,57,57,56,0,1,0,1.0,0.9825,0.9825,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+D,Town01,round2,best_carla_v2,distance,20-30 m,,,54,52,52,2,0,0,0.963,1.0,0.963,,,,,,0.1,0.5,2d7ea7b8acbb53cebb5f6faf61d0d61a,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,all,all,,,360,344,341,16,2,1,0.9556,0.9913,0.9472,235,1,1,0,0.0085,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,1 Speed limit 30,,,31,31,31,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,2 Speed limit 50,,,22,22,22,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,3 Speed limit 60,,,10,10,9,0,0,1,1.0,0.9,0.9,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,4 Speed limit 70,,,37,37,37,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,5 Speed limit 80,,,16,15,15,1,0,0,0.9375,1.0,0.9375,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,6 End of speed limit 80,,,2,2,2,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,7 Speed limit 100,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,8 Speed limit 120,,,10,9,9,1,0,0,0.9,1.0,0.9,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,9 No passing,,,9,9,9,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,10 No passing for vehicles over 3.5 tons,,,17,17,17,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,11 Right-of-way at next intersection,,,11,11,11,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,12 Priority road,,,31,31,30,0,1,0,1.0,0.9677,0.9677,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,13 Yield,,,31,29,29,2,0,0,0.9355,1.0,0.9355,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,14 Stop,,,10,10,10,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,15 No vehicles,,,5,5,5,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,16 Vehicles over 3.5 tons prohibited,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,17 No entry,,,4,2,2,2,0,0,0.5,1.0,0.5,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,18 General caution,,,11,9,9,2,0,0,0.8182,1.0,0.8182,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,22 Bumpy road,,,4,4,4,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,23 Slippery road,,,7,7,7,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,24 Road narrows on the right,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,25 Road work,,,10,8,8,2,0,0,0.8,1.0,0.8,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,26 Traffic signals,,,7,5,5,2,0,0,0.7143,1.0,0.7143,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,28 Children crossing,,,5,5,4,0,1,0,1.0,0.8,0.8,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,29 Bicycles crossing,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,30 Beware of ice or snow,,,2,2,2,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,31 Wild animals crossing,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,32 End of all speed and passing limits,,,5,5,5,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,33 Turn right ahead,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,34 Turn left ahead,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,35 Ahead only,,,5,5,5,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,36 Go straight or right,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,37 Go straight or left,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,38 Keep right,,,31,30,30,1,0,0,0.9677,1.0,0.9677,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,39 Keep left,,,2,1,1,1,0,0,0.5,1.0,0.5,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,40 Roundabout mandatory,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,41 End of no passing,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+A,GTSDB val,round1,best_carla_v2,class,42 End of no passing by vehicles over 3.5 tons,,,4,2,2,2,0,0,0.5,1.0,0.5,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+B,GTSDB val,baseline,best_gtsrb,all,all,,,360,340,334,20,5,1,0.9444,0.9824,0.9278,235,1,1,0,0.0085,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,1 Speed limit 30,,,31,31,31,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,2 Speed limit 50,,,22,21,21,1,0,0,0.9545,1.0,0.9545,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,3 Speed limit 60,,,10,10,9,0,0,1,1.0,0.9,0.9,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,4 Speed limit 70,,,37,36,36,1,0,0,0.973,1.0,0.973,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,5 Speed limit 80,,,16,16,15,0,1,0,1.0,0.9375,0.9375,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,6 End of speed limit 80,,,2,1,1,1,0,0,0.5,1.0,0.5,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,7 Speed limit 100,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,8 Speed limit 120,,,10,10,10,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,9 No passing,,,9,9,9,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,10 No passing for vehicles over 3.5 tons,,,17,17,17,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,11 Right-of-way at next intersection,,,11,11,11,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,12 Priority road,,,31,31,30,0,1,0,1.0,0.9677,0.9677,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,13 Yield,,,31,29,29,2,0,0,0.9355,1.0,0.9355,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,14 Stop,,,10,10,10,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,15 No vehicles,,,5,5,5,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,16 Vehicles over 3.5 tons prohibited,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,17 No entry,,,4,3,3,1,0,0,0.75,1.0,0.75,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,18 General caution,,,11,10,9,1,1,0,0.9091,0.9,0.8182,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,22 Bumpy road,,,4,4,4,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,23 Slippery road,,,7,7,7,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,24 Road narrows on the right,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,25 Road work,,,10,7,7,3,0,0,0.7,1.0,0.7,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,26 Traffic signals,,,7,6,6,1,0,0,0.8571,1.0,0.8571,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,28 Children crossing,,,5,3,2,2,1,0,0.6,0.6667,0.4,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,29 Bicycles crossing,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,30 Beware of ice or snow,,,2,2,2,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,31 Wild animals crossing,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,32 End of all speed and passing limits,,,5,5,4,0,1,0,1.0,0.8,0.8,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,33 Turn right ahead,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,34 Turn left ahead,,,3,3,3,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,35 Ahead only,,,5,5,5,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,36 Go straight or right,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,37 Go straight or left,,,1,1,1,0,0,0,1.0,1.0,1.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,38 Keep right,,,31,28,28,3,0,0,0.9032,1.0,0.9032,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,39 Keep left,,,2,1,1,1,0,0,0.5,1.0,0.5,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,40 Roundabout mandatory,,,3,2,2,1,0,0,0.6667,1.0,0.6667,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,41 End of no passing,,,1,0,0,1,0,0,0.0,,0.0,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+B,GTSDB val,baseline,best_gtsrb,class,42 End of no passing by vehicles over 3.5 tons,,,4,3,3,1,0,0,0.75,1.0,0.75,,,,,,0.1,0.5,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
