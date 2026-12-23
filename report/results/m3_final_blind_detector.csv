@@ -1,0 +1,37 @@
+detector,size,group_type,group,label_boxes,found,missed,detector_recall,median_distance_m,gap,detector_md5
+round1,16+ px,all,typed signs,432,418,14,0.9676,16.6,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,all,GTSRB classes only,350,342,8,0.9771,16.7,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,shape,round,283,277,6,0.9788,17.8,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,shape,rectangle,37,29,8,0.7838,21.1,detector gap,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,shape,octagon,112,112,0,1.0,14.0,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,sign type,30,162,154,8,0.9506,18.4,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,sign type,60,76,76,0,1.0,18.2,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,sign type,90,82,76,6,0.9268,16.0,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,sign type,stop,112,112,0,1.0,14.0,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,weather,clear,88,84,4,0.9545,17.5,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,weather,cloudy,90,88,2,0.9778,16.6,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,weather,rain,80,77,3,0.9625,15.2,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,weather,dusk,88,85,3,0.9659,17.6,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,weather,night,86,84,2,0.9767,16.9,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,distance,5-10 m,65,65,0,1.0,8.3,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,distance,10-20 m,218,218,0,1.0,14.6,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,distance,20-30 m,146,132,14,0.9041,24.0,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,distance,over 30 m,3,3,0,1.0,32.4,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,all,typed signs,122,18,104,0.1475,43.7,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,all,GTSRB classes only,109,17,92,0.156,44.2,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,shape,round,109,14,95,0.1284,45.9,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,shape,rectangle,9,1,8,0.1111,29.0,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,shape,octagon,4,3,1,0.75,38.3,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,sign type,30,95,13,82,0.1368,46.3,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,sign type,60,10,1,9,0.1,44.1,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,sign type,90,13,1,12,0.0769,36.7,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,sign type,stop,4,3,1,0.75,38.3,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,weather,clear,24,7,17,0.2917,45.0,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,weather,cloudy,19,3,16,0.1579,46.3,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,weather,rain,27,3,24,0.1111,43.2,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,weather,dusk,29,1,28,0.0345,44.8,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,weather,night,23,4,19,0.1739,37.8,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,distance,20-30 m,15,5,10,0.3333,29.0,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,distance,over 30 m,107,13,94,0.1215,47.2,,2e3609a303cd8010901f325a0d818cc9
+round1,16+ px,plates without a type,never a gap (decision of M3-13),37,7,30,0.1892,17.2,,2e3609a303cd8010901f325a0d818cc9
+round1,8-15 px,plates without a type,never a gap (decision of M3-13),96,3,93,0.0312,24.3,,2e3609a303cd8010901f325a0d818cc9

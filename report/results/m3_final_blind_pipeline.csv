@@ -1,0 +1,53 @@
+detector,classifier,size,group_type,group,signs,found,correct,missed_by_detector,rejected_by_classifier,wrong_class,detector_recall,classifier_accuracy_on_found,end_to_end_rate,frames,false_alarms_background,false_alarms_wrong_class,false_alarms_not_in_gtsrb,false_alarms_per_image,gap,note,det_threshold,cls_threshold,detector_md5,classifier_md5
+round1,best_carla,16+ px,all,all,350,342,340,8,2,0,0.9771,0.9942,0.9714,600,20,0,15,0.0583,,"false alarms: all outputs of all 600 frames; checked by eye: 19 real signs read correctly, 16 real mistakes, 0 not checked yet",0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,class,1 Speed limit 30 (rectangle),37,29,29,8,0,0,0.7838,1.0,0.7838,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,class,1 Speed limit 30 (round),125,125,124,0,1,0,1.0,0.992,0.992,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,class,3 Speed limit 60 (round),76,76,75,0,1,0,1.0,0.9868,0.9868,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,class,14 Stop,112,112,112,0,0,0,1.0,1.0,1.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,weather,clear,70,67,67,3,0,0,0.9571,1.0,0.9571,120,5,0,0,0.0417,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,weather,cloudy,75,75,75,0,0,0,1.0,1.0,1.0,120,5,0,1,0.05,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,weather,rain,66,63,62,3,1,0,0.9545,0.9841,0.9394,120,3,0,0,0.025,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,weather,dusk,68,68,67,0,1,0,1.0,0.9853,0.9853,120,2,0,6,0.0667,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,weather,night,71,69,69,2,0,0,0.9718,1.0,0.9718,120,5,0,8,0.1083,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,distance,5-10 m,49,49,49,0,0,0,1.0,1.0,1.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,distance,10-20 m,178,178,177,0,1,0,1.0,0.9944,0.9944,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,distance,20-30 m,121,113,112,8,1,0,0.9339,0.9912,0.9256,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,distance,over 30 m,2,2,2,0,0,0,1.0,1.0,1.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,all,all,109,17,16,92,1,0,0.156,0.9412,0.1468,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,class,1 Speed limit 30 (rectangle),9,1,1,8,0,0,0.1111,1.0,0.1111,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,class,1 Speed limit 30 (round),86,12,12,74,0,0,0.1395,1.0,0.1395,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,class,3 Speed limit 60 (round),10,1,0,9,1,0,0.1,0.0,0.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,class,14 Stop,4,3,3,1,0,0,0.75,1.0,0.75,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,weather,clear,19,6,5,13,1,0,0.3158,0.8333,0.2632,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,weather,cloudy,17,3,3,14,0,0,0.1765,1.0,0.1765,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,weather,rain,25,3,3,22,0,0,0.12,1.0,0.12,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,weather,dusk,25,1,1,24,0,0,0.04,1.0,0.04,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,weather,night,23,4,4,19,0,0,0.1739,1.0,0.1739,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,distance,20-30 m,13,5,5,8,0,0,0.3846,1.0,0.3846,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,distance,over 30 m,96,12,11,84,1,0,0.125,0.9167,0.1146,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla_v2,16+ px,all,all,350,342,339,8,3,0,0.9771,0.9912,0.9686,600,20,0,4,0.04,,"false alarms: all outputs of all 600 frames; checked by eye: 19 real signs read correctly, 5 real mistakes, 0 not checked yet",0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,class,1 Speed limit 30 (rectangle),37,29,29,8,0,0,0.7838,1.0,0.7838,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,class,1 Speed limit 30 (round),125,125,124,0,1,0,1.0,0.992,0.992,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,class,3 Speed limit 60 (round),76,76,74,0,2,0,1.0,0.9737,0.9737,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,class,14 Stop,112,112,112,0,0,0,1.0,1.0,1.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,weather,clear,70,67,67,3,0,0,0.9571,1.0,0.9571,120,5,0,0,0.0417,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,weather,cloudy,75,75,75,0,0,0,1.0,1.0,1.0,120,5,0,0,0.0417,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,weather,rain,66,63,61,3,2,0,0.9545,0.9683,0.9242,120,3,0,0,0.025,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,weather,dusk,68,68,67,0,1,0,1.0,0.9853,0.9853,120,2,0,4,0.05,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,weather,night,71,69,69,2,0,0,0.9718,1.0,0.9718,120,5,0,0,0.0417,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,distance,5-10 m,49,49,49,0,0,0,1.0,1.0,1.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,distance,10-20 m,178,178,176,0,2,0,1.0,0.9888,0.9888,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,distance,20-30 m,121,113,112,8,1,0,0.9339,0.9912,0.9256,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,distance,over 30 m,2,2,2,0,0,0,1.0,1.0,1.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,all,all,109,17,16,92,1,0,0.156,0.9412,0.1468,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,class,1 Speed limit 30 (rectangle),9,1,1,8,0,0,0.1111,1.0,0.1111,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,class,1 Speed limit 30 (round),86,12,12,74,0,0,0.1395,1.0,0.1395,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,class,3 Speed limit 60 (round),10,1,0,9,1,0,0.1,0.0,0.0,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,class,14 Stop,4,3,3,1,0,0,0.75,1.0,0.75,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,weather,clear,19,6,5,13,1,0,0.3158,0.8333,0.2632,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,weather,cloudy,17,3,3,14,0,0,0.1765,1.0,0.1765,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,weather,rain,25,3,3,22,0,0,0.12,1.0,0.12,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,weather,dusk,25,1,1,24,0,0,0.04,1.0,0.04,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,weather,night,23,4,4,19,0,0,0.1739,1.0,0.1739,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,distance,20-30 m,13,5,5,8,0,0,0.3846,1.0,0.3846,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,distance,over 30 m,96,12,11,84,1,0,0.125,0.9167,0.1146,,,,,,,,0.1,0.5,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
