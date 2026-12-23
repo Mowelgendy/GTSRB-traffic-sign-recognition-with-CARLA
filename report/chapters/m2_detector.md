@@ -159,14 +159,22 @@ The detector takes 93% of the time, the classifier 1.1 ms and the tracker 0.04 m
 - **Distant rectangular signs.** The final detector misses 8 of 37 rectangular speed limits in extra_val, all 20 to 30 m away. Every typed sign of at least 16 px that was closer than 20 m was found.
 - **Few physical signs.** The 37 rectangles are repeated views of only 5 signs in one town (`carla_sim/README.md`). The rates 0.784 and 0.838 are rough, and another town could give another answer.
 - **extra_val is no longer blind.** Its gaps led to round 2, and it helped to choose the epoch of round 2. It was a blind test only for round 1.
-- **Town15 is not a fresh test either.** It was already measured in M3-07 with older models: the GTSDB detector found 148 of 274 signs there (`sim_to_real.csv`), and Member 1 compared classifiers on its crops. The tracker was also reported on them once. **Only Town01 was never opened.**
+- **Town15 is not a fresh test either.** It was already measured in M3-07 with older models: the GTSDB detector found 148 of 274 signs there (`sim_to_real.csv`), and Member 1 compared classifiers on its crops. The tracker was also reported on them once. **Only Town01 was never opened before the final test.**
 - **Simulated drives are not real drives.** The tracker was tuned on simulated sequences with random misses. In a real drive, misses come in groups, for example behind a tree.
 
 ## 10. Final numbers in CARLA
 
-> **To be added from M3-12, with the result file.** Models: final detector `best_carla_r1.pt` and final classifier `best_carla_v2.pt`, thresholds 0.10 and 0.50. Round 2 is measured only as a comparison.
+The final test (M3-12) was run once by Member 3, with a plan committed before it (`report/m3_final_test_plan.md`). It uses the final detector `best_carla_r1.pt` and the final classifier `best_carla_v2.pt`, with thresholds 0.10 and 0.50. Only signs of at least 16 px count (`m3_final_test_summary.csv`, run A).
 
 | Test | Status of the town | Signs | Detector recall | End-to-end rate | False alarms per image |
 |---|---|---|---|---|---|
-| Town01 (extra_test) | never opened before | *M3-12* | *M3-12* | *M3-12* | *M3-12* |
-| Town15 (carla_full test) | measured before with older models | *M3-12* | *M3-12* | *M3-12* | *M3-12* |
+| Town01 (extra_test) | never opened before | 133 | **0.977** | **0.970** | 0.050 |
+| Town15 (carla_full test) | measured before with older models | 274 | **0.985** | **0.730** | 0.330 |
+
+**The detector works in both towns.** It missed 3 signs in Town01 and 4 in Town15, all of them speed limits 20 to 30 m away. In Town15 the GTSDB detector had found only 148 of the 274 signs (run B).
+
+**Why Town15 is lower.** The loss comes from one class, the rectangular speed limit 50. The detector finds 69 of these 71 signs, but the classifier reads none of them: its confidence always stays below 0.50, so the pipeline says nothing (`m3_final_test_results.csv`). No CARLA images of this sign were available for training. The other 203 signs in Town15 are read correctly 200 times. This explains the result but does not replace it: the end-to-end rate in Town15 is 0.730.
+
+**False alarms.** Most are real signs that have no label in CARLA. Checked by eye, only 1 of the 10 in Town01 and 6 of the 99 in Town15 are real mistakes (`m3_final_test_false_alarms.csv`).
+
+**Round 2, comparison only (run D).** With the round 2 detector, recall is 0.985 in Town01 and 1.000 in Town15, but the choice of round 1 was made before this test and does not change.
