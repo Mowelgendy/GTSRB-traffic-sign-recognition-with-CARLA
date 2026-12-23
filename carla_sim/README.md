@@ -26,7 +26,9 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `check_dataset.py` | Checks the dataset and draws the labels on some frames. No server needed. |
 | `collect_all.py` | Runs every planned drive of the full dataset (M3-04), one after another. |
 | `dataset_report.py` | Tables, figure and marking columns of the dataset report (M3-05). No server needed. |
-| `live_demo.py` | Live test: drives, runs the sign pipeline on every frame, shows and records it (M3-06). |
+| `live_demo.py` | Live demo: drives, runs the sign pipeline and the tracker on every frame, shows and records it (M3-06, M3-09). |
+| `demo_video.py` | The overlay, captions and end screen of the demo video (M3-09). No server needed. |
+| `demo_script.json` | Drives, captions and counts of the demo video (M3-09). |
 | `experiments.py` | Real models on the CARLA frames: val sweep, test, speed, false alarms (M3-07). No server needed. |
 | `test_with_dummies.py` | Runs the experiment harness with the dummy functions and checks its numbers (M3-07). |
 | `probe_signs.py` | Lists the sign-like blueprints of CARLA and tests whether signs can be placed (M3-11). |
@@ -688,6 +690,42 @@ Every false alarm is in `m3_final_test_false_alarms.csv`, the verdicts are in `c
 - Frames of one approach look alike, so differences of a few signs between runs are within the noise.
 
 Tables in `report/results/`: `m3_final_test_summary.csv`, `m3_final_test_results.csv`, `m3_final_test_own_lines.csv`, `m3_final_test_false_alarms.csv`, `m3_final_test_runs.csv`.
+
+## Demo video with the final models (M3-09)
+
+**Video:** https://drive.google.com/file/d/1sJ7eqG6Bx4WYptDfKAabuXH7_9Qoc9n2/view (3:36 min, 1920 x 1080, `m3_demo_final.mp4`, md5 `8f37c53c1a15b6fe14e011f2909935f4`, Drive folder `Carla data`). It is not in git.
+
+Three drives with the final models (`best_carla_r1.pt`, `best_carla_v2.pt`, thresholds 0.10 and 0.50), in two towns that no model was trained on. The autopilot drives; the routes were chosen because they pass many signs.
+
+| Drive | Signs passed | Read correctly | Missed | Wrong |
+|---|---|---|---|---|
+| Town15, clear day | 4 (yield 2, speed limit 30 rectangle 2) | 4 | 0 | 2 |
+| Town01, heavy rain | 4 (speed limit 60 round 2, 30 round 2) | 4 | 0 | 1 |
+| Town15, night | 8 (stop, yield 3, speed limit 30 rectangle 2, bumpy road, roundabout) | 8 | 0 | 0 |
+| **All** | **16** | **16** | **0** | **3** |
+
+Counted by eye: signs of the 43 known classes, at least 16 px wide in the 1280 x 720 picture of the models and not hidden. "Wrong" means that something else was announced as a sign; repeats within 2 seconds count once. 16 signs are a demonstration, not a measurement: the numbers of the project are in "Final test (M3-12)".
+
+What goes wrong, with a caption in the video:
+
+- **A no-stopping sign is announced as "Stop"** (Town15, clear day), once from far and once from close by, with confidence 0.50 to 0.76. It is not one of the 43 classes, so the pipeline should stay silent. At night the same kind of sign is correctly not announced.
+- **A house wall is announced as "Vehicles over 3.5 tons prohibited"** for one moment (Town01, rain, confidence 0.70).
+- **The tracker loses some signs and announces them again.** The small roundabout sign is announced four times. The video shows repeats within 2 seconds once; two far signs of the night drive still appear twice.
+- Not in these drives: US-style speed limit 50 signs, which are found but not read (0 of 71 in the final test).
+
+The speed limit 90 in the rain drive is correctly not announced.
+
+**Speed** (RTX 4060 Laptop, 1000 frames per drive): the pipeline with the tracker runs at 33 to 36 FPS while CARLA uses the same GPU. The recording loop runs at 4.6 to 4.9 FPS, under the target of 10 from M3-06: the pipeline takes about 15% of the loop, the rest is CARLA rendering in 1080p, the live window and the video file. The simulation waits for every frame, so the video plays at real speed.
+
+```powershell
+python -m tools.check_setup      # must say READY
+python -m carla_sim.live_demo --models real --route signs --map Town15 --weather clear --seconds 50
+python -m carla_sim.live_demo --models real --route signs --map Town01 --weather rain --seconds 50
+python -m carla_sim.live_demo --models real --route signs --map Town15 --weather night --seconds 50 --want stop "speed limit 50"
+python -m carla_sim.demo_video --script carla_sim/demo_script.json    # captions, end screen, one video; no CARLA needed
+```
+
+`live_demo.py` records the plain picture and what the pipeline said to `data/videos/raw/`; `demo_video.py` draws the overlay from them, so captions can be changed without driving again. The camera records 1920 x 1080 and the models get the same picture as 1280 x 720. A red light turns green when the car stops at it. The file on the Drive is the same video, converted to H.264 with ffmpeg. The first drive was planned with an earlier version of the route planner, so the first command can now choose another route.
 
 ## Known problems
 

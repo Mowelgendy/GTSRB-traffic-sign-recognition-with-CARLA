@@ -1,0 +1,143 @@
+{
+ "title": "Traffic sign recognition in CARLA",
+ "title_seconds": 8,
+ "lines": [
+  "Final models: our YOLO11n detector and our classifier for 43 German traffic signs.",
+  "Three drives in two towns that no model was trained on. The routes were chosen because they pass many signs.",
+  "The video stands still for a moment when a new sign is announced."
+ ],
+ "drives": [
+  {
+   "raw": "data/videos/raw/live_real_Town15_clear_s42.avi",
+   "title": "Drive 1: Town15, clear day",
+   "lines": [
+    "Yield signs and US-style speed limits"
+   ],
+   "captions": [
+    {
+     "from": 0.0,
+     "to": 6.5,
+     "text": "The pipeline reads every camera picture. A green box is a sign that the system has announced."
+    },
+    {
+     "from": 15.3,
+     "to": 18.6,
+     "text": "Speed limit 30 as a US-style rectangle. The detector learned this shape from CARLA pictures of other towns."
+    },
+    {
+     "from": 37.35,
+     "to": 41.0,
+     "text": "WRONG: this is a no-stopping sign, not a stop sign. It is not one of the 43 signs the classifier knows, so the system should stay silent.",
+     "pause": 4,
+     "pause_at": 37.95
+    },
+    {
+     "from": 46.3,
+     "to": 49.9,
+     "text": "The same mistake again from close by: \"no stopping\" is announced as \"Stop\"."
+    }
+   ]
+  },
+  {
+   "raw": "data/videos/raw/live_real_Town01_rain_s42.avi",
+   "title": "Drive 2: Town01, heavy rain",
+   "lines": [
+    "Round speed limits, as on German roads"
+   ],
+   "to": 38.0,
+   "captions": [
+    {
+     "from": 4.15,
+     "to": 9.0,
+     "text": "Round speed limits 60 and 30 in heavy rain."
+    },
+    {
+     "from": 10.5,
+     "to": 13.7,
+     "text": "Next comes speed limit 90. The system does not know this sign, so it should stay silent."
+    },
+    {
+     "from": 13.75,
+     "to": 14.15,
+     "text": "WRONG: for one moment, a house wall is announced as \"Vehicles over 3.5 tons prohibited\".",
+     "pause": 4
+    },
+    {
+     "from": 14.2,
+     "to": 16.5,
+     "text": "Speed limit 90 (orange box): correct, it is not announced.",
+     "pause": 2.5,
+     "pause_at": 14.8,
+     "box": [789, 308, 45, 44]
+    },
+    {
+     "from": 30.35,
+     "to": 36.5,
+     "text": "Speed limits 60 and 30 again, one behind the other. Both are read."
+    }
+   ]
+  },
+  {
+   "raw": "data/videos/raw/live_real_Town15_night_s42.avi",
+   "title": "Drive 3: Town15, night",
+   "lines": [
+    "Stop, yield, bumpy road and roundabout, in the light of the car"
+   ],
+   "to": 48.0,
+   "captions": [
+    {
+     "from": 0.0,
+     "to": 4.9,
+     "text": "Night, with the headlights on. The stop sign is read early, although leaves cover a part of it."
+    },
+    {
+     "from": 32.5,
+     "to": 34.0,
+     "text": "Speed limit 30 as a US-style rectangle, at night."
+    },
+    {
+     "from": 39.65,
+     "to": 42.9,
+     "text": "The small roundabout sign is read correctly. The tracker loses it three times and announces it again; the video shows such repeats once.",
+     "pause": 3
+    },
+    {
+     "from": 45.6,
+     "to": 47.9,
+     "text": "A no-stopping sign again (orange box). This time it is correct: no announcement.",
+     "pause": 2.5,
+     "pause_at": 46.2,
+     "box": [587, 261, 27, 52]
+    }
+   ]
+  }
+ ],
+ "counts": [
+  {
+   "drive": "Town15, clear day",
+   "passed": 4,
+   "read": 4,
+   "missed": 0,
+   "wrong": 2
+  },
+  {
+   "drive": "Town01, heavy rain",
+   "passed": 4,
+   "read": 4,
+   "missed": 0,
+   "wrong": 1
+  },
+  {
+   "drive": "Town15, night",
+   "passed": 8,
+   "read": 8,
+   "missed": 0,
+   "wrong": 0
+  }
+ ],
+ "end_lines": [
+  "Counted by eye: signs of the 43 known classes, at least 16 pixels wide in the picture of the models and not hidden. Wrong: something else was announced as a sign. Repeats within 2 seconds count once.",
+  "Known weakness that does not appear in these drives: US-style speed limit 50 signs are found but not read (0 of 71 in the final test)."
+ ],
+ "end_seconds": 14
+}
