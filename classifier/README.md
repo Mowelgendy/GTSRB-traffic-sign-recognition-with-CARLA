@@ -264,6 +264,8 @@ The last command reads all splits; for the test split look at it only once, afte
 | carla_full val, real signs read (247) | 0.984 | 0.988 | within 0.01 |
 | GTSRB validation accuracy | | 0.9963 | 0.99 or more |
 
+**GTSRB test set, run once after the model was final (M1-10):** 99.53% (59 errors of 12,630), macro F1 0.9919, 5 errors with confidence 0.50 or more. `best_carla` had 99.47% (67 errors). Nothing was changed after this run. Files: `report/results/ft_unknown/` and `report/figures/ft_unknown/`.
+
 Every point of the rule holds, so `best_carla_v2` is accepted. On extra_val every class is read as often as before (30 round 0.992, 30 rectangle 0.973, 60 round 0.974, stop 1.000). The new model is unsure on the plates it was trained to ignore: their mean confidence fell from 0.22 to about 0.04 (0.023 would be "no idea" among 43 classes).
 
 **Limits.**
