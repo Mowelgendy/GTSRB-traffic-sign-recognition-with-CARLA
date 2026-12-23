@@ -1,0 +1,25 @@
+# detector r1_mixed.pt md5 2e3609a303cd8010901f325a0d818cc9; classifier best.pt md5 6e317ca80ae05ce30b6fd11365a3cf73
+# device NVIDIA GeForce RTX 3050 Laptop GPU; torch 2.14.1+cu126; ultralytics 8.4.239; python 3.14.4; Windows
+# 300 extra_val frames of 15 drives x 3 passes, 1280 x 720, detector at 1280 px, warm-up 50 frames not counted; thresholds 0.1 and 0.5; enhancement off
+# GPU before (pstate, clock, power, temperature, driver): P0, 2010 MHz, 39.68 W, 45, 566.07; after: P0, 2017 MHz, 49.91 W, 56, 566.07
+group,frames,stage,mean_ms,median_ms,p95_ms,max_ms,fps_from_mean
+all frames,900,detect,14.93,14.732,16.413,23.559,
+all frames,900,classify,1.086,1.175,2.18,11.346,
+all frames,900,other,0.01,0.012,0.016,0.039,
+all frames,900,track,0.036,0.035,0.054,0.252,
+all frames,900,total,16.062,16.039,18.064,26.1,62.3
+frames without a detected sign,222,detect,14.362,14.109,15.937,17.541,
+frames without a detected sign,222,classify,0.0,0.0,0.0,0.0,
+frames without a detected sign,222,other,0.002,0.002,0.002,0.003,
+frames without a detected sign,222,track,0.026,0.029,0.035,0.066,
+frames without a detected sign,222,total,14.389,14.139,15.984,17.569,69.5
+frames with 1 sign,618,detect,15.093,14.857,16.538,23.559,
+frames with 1 sign,618,classify,1.427,1.213,2.197,11.346,
+frames with 1 sign,618,other,0.013,0.012,0.015,0.039,
+frames with 1 sign,618,track,0.039,0.04,0.054,0.252,
+frames with 1 sign,618,total,16.571,16.265,18.26,26.1,60.3
+frames with 2 or more signs,60,detect,15.354,15.045,17.267,21.96,
+frames with 2 or more signs,60,classify,1.597,1.402,2.394,2.905,
+frames with 2 or more signs,60,other,0.015,0.015,0.018,0.027,
+frames with 2 or more signs,60,track,0.045,0.047,0.074,0.123,
+frames with 2 or more signs,60,total,17.012,16.63,19.571,25.003,58.8
