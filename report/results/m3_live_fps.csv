@@ -1,3 +1,6 @@
 date,models,map,weather,seed,frames,mean_pipeline_ms,pipeline_fps,loop_fps,target_fps,machine
 2026-12-18 20:39,dummy,Town15,clear,42,200,0.09,10925.6,12.6,10.0,"LAPTOP-O7CA0A5P AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD"
 2026-12-18 20:42,dummy,Town15,clear,42,1200,0.09,11016.2,13.2,10.0,"LAPTOP-O7CA0A5P AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD"
+2026-12-23 21:50,real,Town15,clear,42,1000,30.53,32.8,4.9,10.0,LAPTOP-O7CA0A5P NVIDIA GeForce RTX 4060 Laptop GPU
+2026-12-23 22:04,real,Town01,rain,42,1000,28.95,34.5,4.8,10.0,LAPTOP-O7CA0A5P NVIDIA GeForce RTX 4060 Laptop GPU
+2026-12-23 22:09,real,Town15,night,42,1000,27.56,36.3,4.6,10.0,LAPTOP-O7CA0A5P NVIDIA GeForce RTX 4060 Laptop GPU
