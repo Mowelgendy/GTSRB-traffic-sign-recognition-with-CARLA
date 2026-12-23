@@ -23,9 +23,23 @@ Final models: detector `best_carla_r1.pt`, classifier `best_carla_v2.pt`.
 | Signs found **and** read correctly | 0.969 | CARLA, three towns that no model was trained on, signs of 16 px or more |
 | Announcements that were wrong | 5 on 600 frames | The same three towns, checked by eye |
 | Speed with the tracker | 62 frames per second | NVIDIA RTX 3050 Laptop GPU, without the simulator |
-| **Final test** | *added after M3-12* | CARLA, Town15 and Town01 |
 
-**Known limits:** rectangular speed limits more than 20 m away are often missed (29 of 37 found), speed limit 50 is weak in CARLA, and CARLA has few different physical signs, so the simulator numbers are rough.
+**Final test.** Run once, with all models and thresholds fixed and the plan written before. "Before" is the system trained only on real photographs, "after" is the final system.
+
+| Signs found **and** read correctly | Signs | Before | After |
+|---|---|---|---|
+| CARLA, Town01 | 133 | 54.9% | **97.0%** |
+| CARLA, Town15 | 274 | 50.0% | **73.0%** |
+| Town15 without speed limit 50 | 203 | 67.5% | 98.5% |
+| Real photographs, GTSDB (not a blind test) | 360 | 92.8% | **94.7%** |
+
+![Final test](report/figures/m3_final_test.png)
+
+**Known limits**
+
+- **Speed limit 50 is not read in CARLA (0 of 71).** CARLA has this sign as a white rectangular plate, and only in Town15 among the towns we could use, so there was none to train on. The system finds the plates but stays silent; it does not announce a wrong speed. The round European sign is read 22 of 22 times on real photographs.
+- Rectangular speed limits more than 20 m away are often missed, and read later when the car is closer.
+- CARLA has few different physical signs, so the simulator numbers are rough.
 
 The details are in the report chapters: [classifier](report/chapters/m1_classifier.md), [detector and pipeline](report/chapters/m2_detector.md), and CARLA (in progress).
 

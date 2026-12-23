@@ -205,7 +205,7 @@ The test showed something more useful: **the size of a sign matters much more th
 
 ## 8. Limits
 
-- **Speed limit 50** is learned only from GTSRB and synthetic plates. The previous classifier was usually not confident enough to announce it, and the final one may be even more careful with rectangular plates.
+- **Speed limit 50 in CARLA** is learned only from GTSRB and synthetic plates, and the final classifier is never confident enough to announce it (section 9).
 - **Small signs.** Signs under 16 pixels are read in fewer than half of the cases. In driving this means that a sign is read a little later, when the car is closer.
 - **Few physical signs.** We have many images but few different signs. The 82 images of speed limit 90 in the unseen towns show only 4 physical signs, and speed limit 40 could be checked in one town only.
 - **Two weak GTSRB classes,** described in section 4.
@@ -214,6 +214,25 @@ The test showed something more useful: **the size of a sign matters much more th
 
 ## 9. Final results in CARLA
 
-> **To be added after the final test (M3-12):** results of the final classifier in Town15 and Town01, per class, and speed limit 50 for the previous and the final classifier.
+The final test was run once, after all models and thresholds were fixed. The plan was written and saved before the test. Here the classifier works behind the final detector, so it sees the signs as the real system does.
 
-*Sources: `report/m1_unknown_decision_rule.md`, `report/results/m1_unknown_eval.csv`, `m1_unknown_training.json`, `m1_enhance_carla_crops.csv`, `m1_enhance_carla_crops_extra_val.csv`, `m3_blind_unknown_plates.csv`, `m3_blind_pipeline.csv`.*
+| Town | Class | Signs found by the detector | Read correctly |
+|---|---|---|---|
+| Town01 | Speed limit 30, round | 77 | 77 |
+| Town01 | Speed limit 60, round | 53 | 52 |
+| Town15 | Stop | 73 | 73 |
+| Town15 | Yield | 78 | 78 |
+| Town15 | Speed limit 30, rectangular | 50 | 49 |
+| Town15 | **Speed limit 50, rectangular** | 69 | **0** |
+
+"Read correctly" means the right class with a confidence of at least 0.50.
+
+**Without speed limit 50, the classifier read 329 of 331 signs correctly (99.4%).** The speed limit 90 signs of Town01 were never announced as another speed (0 of 30). The previous classifier did this 3 times.
+
+**Speed limit 50 failed completely.** The first guess of the classifier was right for 63 of the 69 plates, but the median confidence was only 0.24, so the pipeline stayed silent. No wrong speed was announced. The previous classifier announced 4 of these plates, 2 correctly and 2 as speed limit 60.
+
+There are two likely causes. The first is the missing data: we had no real example of this plate that we were allowed to train on. The second is a side effect of section 6. The rectangular 40 and 90 plates have the same design, and we trained the model to be unsure about them, which probably lowered its confidence on the 50 as well. The first guess became better than before, but the confidence became lower. We did not test this explanation.
+
+A lower threshold would let many of these plates through. We did not change it, because the threshold was fixed before the test, and a value chosen after seeing the test would no longer be a fair result. CARLA does not let us place such signs in other towns. With more time, we would make synthetic plates that look more like the real ones, or solve the loading problem of Town13, the only other town with this sign.
+
+*Sources: `report/m1_unknown_decision_rule.md`, `report/results/m1_unknown_eval.csv`, `m1_unknown_training.json`, `m1_enhance_carla_crops.csv`, `m1_enhance_carla_crops_extra_val.csv`, `m3_blind_unknown_plates.csv`, `m3_blind_pipeline.csv`, `m3_final_test_results.csv`, `m3_final_test_own_lines.csv`.*
