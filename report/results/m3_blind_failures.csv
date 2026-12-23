@@ -1,0 +1,13 @@
+detector,classifier,failure,image,weather,sign,shape,width,distance,text,detector_md5,classifier_md5
+round1,best_carla,missed,images/extra_val/Town03_rain_s6012_00020.png,rain,30,rectangle,17,20-30 m,MISSED 30,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,missed,images/extra_val/Town02_dusk_s6003_00004.png,dusk,90,round,16,20-30 m,MISSED 90,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,missed,images/extra_val/Town03_rain_s6012_00021.png,rain,30,rectangle,19,20-30 m,MISSED 30,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,missed,images/extra_val/Town10HD_dusk_s6023_00008.png,dusk,untyped,unknown,16,over 30 m,MISSED untyped,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,missed,images/extra_val/Town10HD_night_s6024_00010.png,night,untyped,unknown,22,10-20 m,MISSED untyped,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,missed,images/extra_val/Town10HD_clear_s6020_00023.png,clear,untyped,unknown,26,10-20 m,MISSED untyped,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,wrong reading,images/extra_val/Town03_night_s6014_00001.png,night,90,round,20,20-30 m,READ 90 AS Speed limit 30 0.85,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,false box,images/extra_val/Town02_night_s6004_00003.png,night,,,30,,FALSE: Vehicles over 3.5 tons prohibited 0.85,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,wrong reading,images/extra_val/Town03_night_s6014_00000.png,night,90,round,17,20-30 m,READ 90 AS Speed limit 30 0.81,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,wrong reading,images/extra_val/Town03_night_s6014_00033.png,night,90,round,20,20-30 m,READ 90 AS Speed limit 30 0.80,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,false box,images/extra_val/Town03_dusk_s6013_00004.png,dusk,,,17,,FALSE: Stop 0.79,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,wrong reading,images/extra_val/Town03_night_s6014_00034.png,night,90,round,25,10-20 m,READ 90 AS Speed limit 30 0.74,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479

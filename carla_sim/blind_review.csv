@@ -1,0 +1,36 @@
+image,box_x,box_y,class,verdict,what_it_is
+images/extra_val/Town02_clear_s6000_00001.png,915,243,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_clear_s6000_00018.png,953,227,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_clear_s6000_00028.png,1109,146,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_clear_s6000_00035.png,1137,148,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_cloudy_s6001_00004.png,1243,299,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_cloudy_s6001_00027.png,921,229,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_cloudy_s6001_00031.png,985,211,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_rain_s6002_00012.png,1033,193,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_dusk_s6003_00005.png,964,221,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_night_s6004_00003.png,0,308,16,real failure,tree trunk and wall
+images/extra_val/Town02_night_s6004_00018.png,1037,199,1,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town02_night_s6004_00023.png,1066,186,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town03_cloudy_s6011_00004.png,1224,288,3,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town03_dusk_s6013_00004.png,1262,290,14,real failure,"edge of a round red-bordered sign, almost out of the frame"
+images/extra_val/Town03_night_s6014_00038.png,19,176,13,real failure,leaves
+images/extra_val/Town10HD_clear_s6020_00037.png,469,333,9,real failure,grey round plate without a readable face
+images/extra_val/Town10HD_cloudy_s6021_00005.png,1233,207,14,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town10HD_rain_s6022_00007.png,1208,215,14,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town10HD_rain_s6022_00021.png,0,558,16,real failure,car wheel
+images/extra_val/Town10HD_night_s6024_00005.png,1235,209,14,"real sign, read correctly",no label: closer than 5 m or cut by the frame edge
+images/extra_val/Town10HD_dusk_s6023_00006.png,104,338,13,"real sign, read correctly",yield sign; the label box says only: plate without a CARLA type
+images/extra_val/Town10HD_dusk_s6023_00007.png,75,338,13,"real sign, read correctly",yield sign; the label box says only: plate without a CARLA type
+images/extra_val/Town10HD_dusk_s6023_00008.png,45,336,13,"real sign, read correctly",yield sign; the label box says only: plate without a CARLA type
+images/extra_val/Town10HD_dusk_s6023_00038.png,29,335,13,"real sign, read correctly",yield sign; the label box says only: plate without a CARLA type
+images/extra_val/Town02_dusk_s6003_00006.png,708,333,1,real failure,speed limit 90 read as 30
+images/extra_val/Town02_dusk_s6003_00021.png,743,320,1,real failure,speed limit 90 read as 30
+images/extra_val/Town02_night_s6004_00020.png,1085,334,1,real failure,speed limit 90 read as 30
+images/extra_val/Town02_night_s6004_00021.png,604,324,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_cloudy_s6011_00016.png,643,340,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_night_s6014_00000.png,670,339,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_night_s6014_00001.png,727,335,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_night_s6014_00002.png,809,328,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_night_s6014_00033.png,719,336,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_night_s6014_00034.png,789,330,1,real failure,speed limit 90 read as 30
+images/extra_val/Town03_night_s6014_00035.png,899,320,1,real failure,speed limit 90 read as 30

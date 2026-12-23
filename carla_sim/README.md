@@ -32,6 +32,8 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `probe_signs.py` | Lists the sign-like blueprints of CARLA and tests whether signs can be placed (M3-11). |
 | `collect_extra.py` | Runs every planned drive of the supplementary set (M3-11), one after another. |
 | `extra_report.py` | Count tables of the supplementary set (M3-11). No server needed. |
+| `blind_eval.py` | The current pipeline on the blind towns, extra_val (M3-08). No server needed. |
+| `blind_review.csv` | What every false alarm of `blind_eval.py` really is, checked by eye (M3-08). |
 
 ## Install
 
@@ -483,6 +485,72 @@ Neither worked, so Town01 replaced Town11 as extra_test (agreed with Member 1). 
 `--far-every K` and `--large-map` are new; with neither option a run gives the same frames as before (checked with the simulated test of M3-04: byte-identical output for a plain run and a `--far` run). `collect_extra.py` prints, after each run, a table of crops and readable crops per sign type and shape.
 
 Zip on the Drive (folder `Carla data`): `carla_extra.zip`, 1,987,462,145 bytes (1.85 GB), md5 `db7f867befe17b26e099898aa0dc1f1d`. Unzip it into `data/`; the format is described in `data/carla_extra/README.md`. Link: https://drive.google.com/file/d/1AvYIL8AN4COq0K7kqSdQlCCuNrMDsqgq/view?usp=drive_link
+
+## Blind towns: the current pipeline on extra_val (M3-08)
+
+`blind_eval.py` measures the pipeline on the 600 frames of `carla_extra` extra_val (Town02, Town03, Town10HD), towns no model has trained on. Nothing is trained and no threshold is chosen here: detection 0.10 and classification 0.50, the deployed values. extra_test (Town01) and carla_full test (Town15) were not opened.
+
+```powershell
+python -m carla_sim.blind_eval            # a few minutes on the GPU; a second run uses the saved detections
+python -m carla_sim.blind_eval --dummy    # code check without weights, writes nothing to report/
+```
+
+The weights are recognised by their md5, so the file names do not matter: detectors `best_n1280.pt` (baseline) and `best_carla_r1.pt` (round 1), classifiers `best_carla.pt` and `best_gtsrb.pt`. The decision rule, `report/m3_blind_decision_rule.md`, was committed before the first run (9f89bca). The current pipeline, round 1 + `best_carla`, decides; the other three pairs are for comparison.
+
+### Headline: label boxes of 16 px or more
+
+Recall, accuracy and end-to-end count the 350 signs with a GTSRB class (speed limits 30 and 60, stop).
+
+| Detector | Classifier | Detector recall | Classifier accuracy on found | End-to-end | False alarms per image |
+|---|---|---|---|---|---|
+| baseline | best_carla | 0.866 | 0.997 | 0.863 | 0.047 |
+| baseline | best_gtsrb | 0.866 | 0.782 | 0.677 | 0.015 |
+| **round 1** | **best_carla** | **0.977** | **0.994** | **0.971** | **0.058** |
+| round 1 | best_gtsrb | 0.977 | 0.661 | 0.646 | 0.018 |
+
+For reference, round 1 + `best_carla` on carla_full val: recall 0.996, end-to-end 0.984, false alarms 0.080. So the drop from the known towns to the blind ones is small.
+
+Per class (round 1 + `best_carla`): speed limit 30 round 0.992 end-to-end (125 signs), 30 rectangle 0.784 (37), 60 round 0.987 (76), stop 1.000 (112). No sign was read as a wrong class; every lost sign was missed by the detector (8) or read with too little confidence (2).
+
+**Boxes of 8 to 15 px, reported on their own:** recall 0.096 (21 of 218) for round 1 and 0.138 (30 of 218) for the baseline. Such signs are a median of 41 m away. Round 1 was trained on labels of at least 16 px, so it had no reason to learn smaller ones.
+
+### Gaps found with the rule
+
+| Gap (round 1 + best_carla) | Boxes | Value | Goes to |
+|---|---|---|---|
+| shape: rectangle | 37 | recall 0.784 | M2-12 |
+| plates without a type (shape "unknown" and sign type "untyped", the same boxes) | 37 | recall 0.189 | M2-12 |
+| weather: cloudy | 99 | recall 0.899 | M2-12 |
+| weather: rain | 87 | recall 0.897 | M2-12 |
+| distance: 10-20 m | 249 | recall 0.896 | M2-12 |
+| speed limit 90 read as a GTSRB class | 76 | 14.5% (11 plates) | M1-08 |
+
+No GTSRB class is under the 0.95 accuracy limit. What is behind the gaps (looked at after the run; it does not change the rule or the list):
+
+- **Rectangles are a real detector gap, for far signs.** All 8 misses are speed limit 30 plates in Town03, 16 to 23 px wide and 21 to 26 m away; nearer ones are all found. The baseline found 0 of 37. Only 5 physical signs are behind these 37 boxes, so the value is rough.
+- **Cloudy, rain and 10-20 m are not separate problems.** They fall below 0.90 because of the plates without a type. Without those plates recall is 0.978 (cloudy), 0.963 (rain) and 1.000 (10-20 m); see "typed signs only" in `m3_blind_detector.csv`.
+- **Plates without a type** are mostly small white and grey plates in Town10HD. They have no GTSRB class, so finding them would not add a correct announcement. Whether the detector should learn them is a decision for Members 1 and 2.
+- **Speed limit 90 is announced as 30: a real classifier gap, and a wrong speed.** All 11 are read as speed limit 30, with confidence 0.50 to 0.85; 8 of them are at night. `best_gtsrb` does this 0 times, but it reads almost no speed limit 60 in CARLA (3 of 76), so going back to it is not a solution. extra_val has no speed limit 40, so 40 is not measured here. The 90s come from 4 physical signs.
+- The other 6 missed typed signs are round 90 signs in Town02, 16 to 19 px wide, 23 to 28 m away.
+
+### False alarms: most are real signs without a label
+
+The raw number, 0.058 per image, is 35 outputs in 600 frames. All 35 were checked by eye (`blind_review.csv`):
+
+| What it is | Count |
+|---|---|
+| Real sign read correctly, no label: closer than 5 m or cut by the frame edge | 15 |
+| Real yield sign read correctly; its label box has no CARLA type | 4 |
+| Speed limit 90 read as 30 | 11 |
+| Something else: tree trunk, leaves, car wheel, grey round plate, edge of a round sign | 5 |
+
+So 16 are real failures: **0.027 per image**. The raw number stays in the tables. Only the current pipeline was checked; the raw numbers of the other pairs are upper bounds too.
+
+`report/figures/m3_blind_failures.png` shows 12 failure frames: 6 misses (random, seed 42) and the 6 most confident real wrong readings or false boxes, each with an enlarged view.
+
+### Files
+
+`report/results/`: `m3_blind_detector.csv`, `m3_blind_pipeline.csv`, `m3_blind_false_alarms.csv`, `m3_blind_unknown_plates.csv`, `m3_blind_gaps.csv`, `m3_blind_failures.csv`, `m3_blind_reference.csv`. Every file has the md5 of the weights.
 
 ## Planned for later
 
