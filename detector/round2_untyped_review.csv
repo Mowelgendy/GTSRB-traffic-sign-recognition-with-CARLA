@@ -1,0 +1,387 @@
+dataset,split,image,box_x,box_y,box_w,box_h,what_it_is,keep_as_sign
+carla_full,train,images/train/Town04_clear_s1000_00045.png,857,341,117,84,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_cloudy_s1001_00057.png,1022,327,127,84,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_cloudy_s1001_00058.png,831,331,122,89,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_dusk_s1003_00055.png,987,336,123,82,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_dusk_s1003_00056.png,826,323,125,91,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_night_s1004_00049.png,1027,321,126,82,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_night_s1004_00050.png,828,336,121,88,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_rain_s1002_00063.png,986,331,121,81,direction board with a 30 sign,0
+carla_full,train,images/train/Town04_rain_s1002_00064.png,826,327,123,90,direction board with a 30 sign,0
+carla_full,train,images/train/Town06_clear_s1020_00000.png,564,340,19,7,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00001.png,568,338,20,7,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00002.png,584,333,24,9,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00003.png,643,328,29,10,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00004.png,728,318,38,14,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00005.png,858,300,59,21,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00006.png,1142,252,128,40,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00020.png,539,342,16,6,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00021.png,570,339,19,7,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00022.png,619,336,22,8,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00023.png,679,331,26,10,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00024.png,754,324,33,12,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00025.png,866,312,47,16,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00026.png,1065,285,84,27,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00038.png,292,340,17,6,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00039.png,240,337,19,7,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00040.png,169,333,22,8,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00041.png,66,327,27,10,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00046.png,505,339,19,7,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00047.png,483,335,22,8,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00048.png,453,330,26,10,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00049.png,408,323,32,12,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00050.png,335,311,42,16,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00051.png,195,289,59,23,one-way plate,0
+carla_full,train,images/train/Town06_clear_s1020_00052.png,208,332,19,19,yellow diamond,0
+carla_full,train,images/train/Town06_clear_s1020_00053.png,134,327,22,22,yellow diamond,0
+carla_full,train,images/train/Town06_clear_s1020_00054.png,28,320,28,27,yellow diamond,0
+carla_full,train,images/train/Town06_cloudy_s1021_00022.png,511,340,18,6,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00023.png,490,336,21,8,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00024.png,463,332,24,9,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00025.png,423,326,30,11,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00026.png,361,316,38,14,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00027.png,247,297,53,21,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00028.png,0,253,62,36,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00037.png,698,346,17,9,white plate with green text,0
+carla_full,train,images/train/Town06_cloudy_s1021_00038.png,699,345,18,9,white plate with green text,0
+carla_full,train,images/train/Town06_cloudy_s1021_00039.png,703,344,19,10,white plate with green text,0
+carla_full,train,images/train/Town06_cloudy_s1021_00040.png,708,343,21,10,white plate with green text,0
+carla_full,train,images/train/Town06_cloudy_s1021_00052.png,149,328,21,22,yellow diamond,0
+carla_full,train,images/train/Town06_cloudy_s1021_00053.png,51,321,26,26,yellow diamond,0
+carla_full,train,images/train/Town06_cloudy_s1021_00060.png,274,339,18,6,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00061.png,214,335,21,8,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00062.png,132,330,24,10,one-way plate,0
+carla_full,train,images/train/Town06_cloudy_s1021_00063.png,11,323,29,12,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00017.png,542,341,17,6,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00018.png,579,339,19,7,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00019.png,627,335,22,8,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00020.png,691,330,26,10,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00021.png,772,323,35,12,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00022.png,890,309,51,17,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00023.png,1119,277,96,30,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00024.png,517,341,18,6,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00025.png,499,338,20,7,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00026.png,475,334,23,8,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00027.png,441,328,28,11,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00028.png,390,320,34,13,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00029.png,303,306,45,18,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00030.png,123,277,67,27,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00037.png,246,342,16,6,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00038.png,193,339,18,7,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00039.png,124,336,21,8,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00040.png,29,332,25,9,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00072.png,318,341,16,6,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00073.png,273,339,18,6,one-way plate,0
+carla_full,train,images/train/Town06_dusk_s1023_00074.png,214,335,20,8,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00005.png,697,347,16,8,white plate with green text,0
+carla_full,train,images/train/Town06_night_s1024_00006.png,698,346,18,8,white plate with green text,0
+carla_full,train,images/train/Town06_night_s1024_00007.png,701,344,20,10,white plate with green text,0
+carla_full,train,images/train/Town06_night_s1024_00008.png,706,343,21,11,white plate with green text,0
+carla_full,train,images/train/Town06_night_s1024_00019.png,535,342,17,6,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00020.png,564,340,19,6,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00021.png,613,337,21,7,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00022.png,670,332,25,9,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00023.png,742,325,32,12,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00024.png,849,314,45,15,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00025.png,1028,290,76,25,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00038.png,569,342,17,5,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00039.png,567,339,19,7,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00040.png,570,335,22,8,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00041.png,609,331,27,9,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00042.png,683,323,33,12,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00043.png,786,311,46,16,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00044.png,969,283,80,27,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00070.png,300,340,17,7,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00071.png,250,337,19,8,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00072.png,182,333,22,9,one-way plate,0
+carla_full,train,images/train/Town06_night_s1024_00073.png,86,328,26,10,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00007.png,502,341,18,6,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00008.png,482,338,20,7,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00009.png,456,334,23,9,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00010.png,418,329,29,10,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00011.png,362,321,35,13,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00012.png,268,308,47,17,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00013.png,78,281,69,26,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00015.png,568,339,20,7,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00016.png,570,335,22,8,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00017.png,613,330,27,10,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00018.png,690,323,34,12,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00019.png,799,309,48,17,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00020.png,990,279,85,29,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00024.png,251,335,17,17,yellow diamond,0
+carla_full,train,images/train/Town06_rain_s1022_00025.png,187,330,20,20,yellow diamond,0
+carla_full,train,images/train/Town06_rain_s1022_00026.png,106,325,24,24,yellow diamond,0
+carla_full,train,images/train/Town06_rain_s1022_00068.png,294,340,17,6,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00069.png,242,337,20,7,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00070.png,172,333,22,8,one-way plate,0
+carla_full,train,images/train/Town06_rain_s1022_00071.png,70,327,27,10,one-way plate,0
+carla_full,train,images/train/Town07_clear_s1030_00056.png,156,320,56,16,one-way plate,0
+carla_full,train,images/train/Town07_clear_s1030_00056.png,260,323,22,15,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_clear_s1030_00057.png,414,312,55,18,one-way plate,0
+carla_full,train,images/train/Town07_clear_s1030_00057.png,520,314,22,19,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_clear_s1030_00058.png,325,285,84,29,one-way plate,0
+carla_full,train,images/train/Town07_clear_s1030_00058.png,496,290,28,30,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00027.png,132,320,57,16,one-way plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00027.png,238,323,22,15,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00028.png,406,313,54,18,one-way plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00028.png,511,315,21,19,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00029.png,354,289,80,26,one-way plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00029.png,516,293,28,28,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_cloudy_s1031_00035.png,866,302,38,38,no right turn,0
+carla_full,train,images/train/Town07_cloudy_s1031_00036.png,932,284,50,49,no right turn,0
+carla_full,train,images/train/Town07_cloudy_s1031_00037.png,1033,258,68,66,no right turn,0
+carla_full,train,images/train/Town07_cloudy_s1031_00057.png,89,344,19,5,one-way plate,0
+carla_full,train,images/train/Town07_dusk_s1033_00049.png,748,342,16,15,no right turn,0
+carla_full,train,images/train/Town07_dusk_s1033_00049.png,765,341,18,6,one-way plate,0
+carla_full,train,images/train/Town07_night_s1034_00060.png,75,324,27,15,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_night_s1034_00061.png,297,320,51,16,one-way plate,0
+carla_full,train,images/train/Town07_night_s1034_00061.png,394,322,20,16,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_night_s1034_00062.png,404,305,62,20,one-way plate,0
+carla_full,train,images/train/Town07_night_s1034_00062.png,527,307,24,22,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_night_s1034_00063.png,270,264,28,41,back of a sign or grey plate,0
+carla_full,train,images/train/Town07_rain_s1032_00063.png,882,298,41,40,no right turn,0
+carla_full,train,images/train/Town07_rain_s1032_00064.png,945,281,52,51,no right turn,0
+carla_full,train,images/train/Town07_rain_s1032_00065.png,1054,252,71,70,no right turn,0
+carla_full,val,images/val/Town07_clear_s2020_00002.png,955,38,43,39,no right turn,0
+carla_full,val,images/val/Town07_rain_s2022_00000.png,376,278,26,35,back of a sign or grey plate,0
+carla_full,val,images/val/Town07_rain_s2022_00000.png,146,268,109,35,one-way plate,0
+carla_extra,extra_train,images/extra_train/Town04_clear_s5000_00018.png,432,337,41,45,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town04_clear_s5000_00019.png,415,328,44,50,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town04_clear_s5000_00020.png,388,324,48,57,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town04_clear_s5000_00021.png,356,319,52,65,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town04_clear_s5000_00022.png,307,313,57,74,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town04_clear_s5000_00023.png,228,295,63,89,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00000.png,296,340,14,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00001.png,253,338,16,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00002.png,185,333,17,9,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00003.png,89,327,20,11,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00017.png,408,345,10,10,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00018.png,388,344,11,11,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00019.png,365,342,12,12,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00020.png,336,340,14,14,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00021.png,302,338,15,15,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00022.png,259,335,16,17,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00023.png,203,332,19,19,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00024.png,127,327,23,22,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00025.png,20,320,28,27,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00058.png,284,344,15,5,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_clear_s5020_00059.png,242,342,17,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00014.png,698,346,17,9,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00015.png,699,345,18,9,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00016.png,703,344,19,10,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00017.png,708,343,21,10,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00018.png,387,346,13,4,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00019.png,361,344,14,5,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00020.png,328,342,15,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00021.png,286,339,17,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00022.png,231,336,19,8,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00023.png,155,332,23,9,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00024.png,46,325,27,11,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00043.png,401,345,11,10,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00044.png,380,343,12,12,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00045.png,356,341,12,13,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00046.png,326,340,13,13,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00047.png,288,337,16,16,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00048.png,241,334,18,18,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00049.png,180,330,20,20,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_cloudy_s5021_00050.png,95,325,24,23,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00017.png,689,343,22,10,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00018.png,693,341,24,12,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00019.png,249,346,8,5,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00019.png,500,349,8,9,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00019.png,698,338,26,14,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00020.png,210,345,10,5,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00020.png,487,348,9,10,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00020.png,705,336,30,15,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00021.png,164,344,11,5,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00021.png,472,346,10,12,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00021.png,714,332,34,17,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00022.png,106,342,15,6,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00022.png,454,345,11,13,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00022.png,530,350,9,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00022.png,726,328,40,20,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00050.png,301,344,17,5,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00051.png,262,342,18,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00052.png,212,340,21,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00053.png,148,337,24,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_dusk_s5023_00054.png,60,333,29,8,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00000.png,251,342,19,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00001.png,207,340,22,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00002.png,138,336,25,8,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00003.png,45,332,31,9,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00051.png,395,346,12,5,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00052.png,370,344,13,5,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00053.png,339,342,15,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00054.png,300,340,16,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00055.png,249,337,19,8,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00056.png,181,333,22,9,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00057.png,85,328,26,10,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00058.png,402,345,10,10,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_night_s5024_00059.png,381,343,12,12,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00021.png,697,346,17,9,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00022.png,698,345,18,9,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00023.png,702,344,19,10,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00024.png,707,343,21,10,white plate with green text,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00032.png,80,323,25,25,yellow diamond,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00051.png,269,338,15,7,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00052.png,208,335,17,8,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00053.png,122,329,19,10,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00058.png,462,350,9,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town06_rain_s5022_00059.png,449,349,10,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00010.png,129,351,8,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00011.png,111,351,9,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00011.png,127,351,12,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00012.png,93,350,9,4,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00012.png,110,351,13,3,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00013.png,76,350,9,4,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00013.png,93,350,14,4,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00053.png,250,321,51,16,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00053.png,347,324,19,15,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00054.png,426,309,58,19,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00054.png,538,311,23,21,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00055.png,261,276,96,32,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_dusk_s5033_00055.png,459,283,29,33,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00020.png,1206,364,18,13,"no right turn, blurred",0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00020.png,1227,363,21,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00021.png,850,347,12,10,"no right turn, blurred",0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00021.png,864,346,13,4,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00021.png,931,343,18,6,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00021.png,938,344,10,5,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_night_s5034_00021.png,1004,347,13,4,one-way or arrow plate,0
+carla_extra,extra_train,images/extra_train/Town07_rain_s5032_00034.png,199,344,8,10,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town07_rain_s5032_00035.png,179,343,8,11,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town07_rain_s5032_00036.png,159,342,9,12,back of a sign or billboard,0
+carla_extra,extra_train,images/extra_train/Town07_rain_s5032_00037.png,139,341,9,13,back of a sign or billboard,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00003.png,123,340,12,13,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00003.png,123,354,12,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00004.png,77,338,14,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00004.png,77,354,14,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00007.png,827,287,8,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00008.png,852,277,10,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00009.png,881,265,13,22,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00010.png,915,250,18,26,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00011.png,957,233,23,30,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00012.png,495,356,8,12,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00012.png,1008,211,32,37,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00017.png,393,304,8,11,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00018.png,370,298,9,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00019.png,345,293,11,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00020.png,317,286,13,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00021.png,287,279,15,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00022.png,252,272,18,20,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00023.png,175,254,26,25,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00030.png,132,354,11,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00031.png,87,339,13,14,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00031.png,87,354,13,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00032.png,54,336,15,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00032.png,54,352,15,6,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00036.png,827,287,8,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00037.png,845,280,10,17,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00038.png,857,275,11,19,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_clear_s6020_00039.png,884,264,14,22,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00005.png,383,301,8,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00006.png,359,296,10,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00007.png,333,290,11,15,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00008.png,295,282,14,17,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00009.png,249,274,18,19,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00010.png,159,262,23,22,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00011.png,1216,338,9,4,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00016.png,392,303,8,12,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00017.png,368,298,9,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00018.png,342,292,11,15,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00019.png,314,285,13,17,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00020.png,284,279,16,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00021.png,246,271,20,20,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00022.png,163,252,28,25,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00026.png,390,303,8,12,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00027.png,366,297,10,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00028.png,341,292,11,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00029.png,313,285,13,17,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00030.png,282,278,16,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00031.png,243,270,19,20,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00035.png,129,354,12,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00036.png,83,339,14,14,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00036.png,83,354,14,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00037.png,34,337,16,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00037.png,34,353,16,6,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_cloudy_s6021_00039.png,824,288,8,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00006.png,106,340,12,13,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00006.png,106,354,12,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00007.png,76,338,14,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00007.png,76,354,14,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00008.png,45,337,16,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00008.png,45,353,16,6,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00012.png,833,285,8,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00013.png,852,277,10,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00014.png,875,269,13,21,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00015.png,911,254,17,25,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00016.png,953,237,21,29,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00017.png,1024,214,31,36,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00023.png,377,300,9,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00023.png,1268,337,8,5,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00024.png,353,294,10,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00025.png,324,288,13,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00026.png,286,280,15,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00027.png,223,271,20,20,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00028.png,130,259,26,23,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00036.png,127,354,12,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00037.png,80,339,13,14,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00037.png,80,354,13,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00038.png,29,337,16,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_dusk_s6023_00038.png,29,353,17,6,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00005.png,383,301,8,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00006.png,359,296,10,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00007.png,333,290,11,15,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00008.png,304,283,14,17,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00009.png,273,276,16,19,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00010.png,223,266,22,21,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00013.png,117,340,12,13,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00013.png,117,354,12,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00014.png,70,338,14,14,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00014.png,70,353,14,6,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00017.png,830,286,8,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00018.png,856,275,10,19,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00019.png,889,263,13,22,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00020.png,926,248,18,26,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00021.png,504,356,8,12,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00021.png,970,230,25,31,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00022.png,520,356,8,12,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00022.png,1057,204,36,39,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00029.png,377,300,9,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00029.png,1268,337,8,5,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00030.png,353,294,10,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00031.png,326,288,12,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00032.png,296,282,15,17,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00033.png,264,274,18,20,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00034.png,205,262,23,22,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00038.png,99,339,13,14,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00038.png,99,354,13,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00039.png,51,337,15,15,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_night_s6024_00039.png,51,353,15,6,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00007.png,387,301,8,12,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00008.png,365,298,10,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00009.png,338,291,11,15,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00010.png,310,285,13,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00011.png,279,278,16,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00012.png,236,269,20,20,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00016.png,121,340,12,13,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00016.png,121,354,12,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00017.png,75,338,14,14,real yield sign,1
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00017.png,75,354,14,5,small plate under the yield sign,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00020.png,828,287,8,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00021.png,853,277,10,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00022.png,513,356,8,11,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00022.png,885,264,13,22,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00023.png,509,356,8,11,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00023.png,922,250,18,25,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00024.png,505,356,8,12,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00024.png,965,232,24,31,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00025.png,519,356,8,12,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00025.png,1048,207,34,38,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00030.png,377,300,9,13,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00030.png,1269,337,8,5,plate too small or blurred to name,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00031.png,352,294,11,14,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00032.png,325,288,13,16,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00033.png,296,281,15,18,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00034.png,264,274,17,19,white tow-away plate,0
+carla_extra,extra_val,images/extra_val/Town10HD_rain_s6022_00035.png,204,261,24,23,white tow-away plate,0

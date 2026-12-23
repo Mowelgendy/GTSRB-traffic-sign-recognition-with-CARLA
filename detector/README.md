@@ -19,6 +19,10 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `track.py` | M2-08 | `Tracker`: follows signs over frames, votes their class over the last N frames, announces each sign once. `--demo` for a scripted example. |
 | `test_track.py` | M2-08 | Unit tests for the tracker (flicker, missed frame, two signs, stacked signs, class flip). |
 | `track_eval.py` | M2-08 | Simulated drives with real classifier outputs on CARLA crops: chooses the window N and answers the threshold question. |
+| `finetune_carla.py`, `carla_eval.py` | M2-07 | Round 1: fine-tuning on CARLA and its evaluation on CARLA val and GTSDB val. |
+| `finetune_carla_colab.ipynb` | M2-07 | Runs round 1 on Colab. |
+| `prepare_round2.py`, `round2_untyped_review.csv` | M2-12 | Round 2 labels with typed signs only, and the verdict by eye for every untyped plate. |
+| `finetune_round2.py`, `round2_eval.py` | M2-12 | Round 2 training, and round 1 against round 2 on the acceptance rule. |
 | `experiments_colab.ipynb` | M2-04 | Runs `experiments.py` on Colab and keeps the results on Google Drive. |
 
 ## Data setup
@@ -395,14 +399,71 @@ CARLA val (300 frames) chose the best epoch and the winner. CARLA test (Town15) 
 
 **Caveat: CARLA val is not a blind test.** The best epoch was picked on it, and its Town04, Town05 and Town07 frames come from the same towns as train (other seeds). The CARLA numbers above are therefore optimistic. The blind checks are the Town15 test (M3-08) and the towns that never appear in training in `carla_extra` (Town03 has rectangles; Town01 has round signs only).
 
-**Weights:** `r1_mixed` is `Detector/best_carla_r1.pt` on the Drive. It is an interim detector, to be replaced only if the second round with `carla_extra` (M2-12) beats it on the blind towns without losing GTSDB recall. `r1_carla` is kept as `Detector/best_carla_only_r1.pt` for the record. Not committed.
+**Weights:** `r1_mixed` is `Detector/best_carla_r1.pt` on the Drive. Round 2 (M2-12, next section) did not pass its acceptance rule, so this is the **final detector**. `r1_carla` is kept as `Detector/best_carla_only_r1.pt` for the record. Not committed.
+
+## Round 2: far signs (M2-12)
+
+**Result: not accepted. Round 1 (`best_carla_r1.pt`) stays the final detector.** Round 2 is better on most measures, but it finds 31 of 37 far rectangles and the rule, committed before the training, asks for 34.
+
+**Why.** M3-08 showed that round 1 misses typed signs 20 to 30 m away in towns it never saw: 8 of 37 rectangular speed limit 30 signs (Town03) and 6 round speed limit 90 signs (Town02).
+
+```
+python -m detector.prepare_round2                 # new labels in data/carla_round2, typed signs only
+python -m detector.finetune_round2                # GPU, 94 minutes on an RTX 3050 laptop
+python -m detector.round2_eval                    # round 1 against round 2
+```
+
+`round2_eval` needs the classifier of the rule, `best_carla.pt` (md5 `52956d1dd301c16476a051d5d22d4479`). If `classifier/weights/best.pt` is already `best_carla_v2.pt`, give the old file with `--classifier`.
+
+**Training.** The recipe of `r1_mixed` (start from `best_n1280.pt`, 40 epochs, 1280 px, batch 4, seed 42, strong augmentation), with 1,200 `extra_train` frames added: 3,300 images in total. Trained on Member 1's laptop. The best epoch was 38, chosen on `carla_full` val and `extra_val` together. `extra_val` was never trained on.
+
+**Untyped plates.** Members 1 and 2 agreed that the detector should not learn plates without a CARLA type (one-way arrows, direction boards, backs of signs), because they have no GTSRB class. Every such box was checked by eye (`round2_untyped_review.csv`). 143 were removed from `carla_full` train and 107 from `extra_train`; none was a real yield sign. In `extra_val`, 17 of 133 are real yield signs. In the evaluation, untyped plates are neutral: a detection on one is neither a hit nor a false alarm. The original datasets are unchanged.
+
+**The rule** (`report/m2_round2_acceptance_rule.md`, commit `af335f7`, before the training) and the outcome (`report/results/m2_carla_round2.csv`):
+
+| Condition | Round 1 | Round 2 | Needed | Passed |
+|---|---|---|---|---|
+| `extra_val`, typed signs of 16 px or more | 418 / 432 (0.968) | 426 / 432 (0.986) | above round 1 | yes |
+| `extra_val`, rectangles of 16 px or more | 29 / 37 (0.784) | 31 / 37 (0.838) | 34 (0.90) | **no** |
+| `extra_val`, typed signs of 16 px or more at 20 to 30 m | 132 / 146 (0.904) | 140 / 146 (0.959) | above round 1 | yes |
+| `carla_full` val, typed signs | 281 / 282 (0.996) | 281 / 282 (0.996) | at most 0.01 lower | yes |
+| GTSDB val, all signs | 345 / 361 (0.956) | 341 / 361 (0.945) | at most 0.02 lower | yes |
+| `extra_val`, false alarms per image | 31 / 600 (0.052) | 34 / 600 (0.057) | at most 0.02 higher | yes |
+
+- **Fixed:** all 6 missed round speed limit 90 signs. Every round sign and stop sign of 16 px or more in `extra_val` is now found.
+- **Not fixed:** 6 of the 8 missed rectangles.
+- **GTSDB:** 4 fewer signs found, but also fewer false boxes (34 to 24 on 300 images).
+
+**Known limitation: far rectangles.** Rectangular (US-style) speed limits that are 16 to 20 px wide, 22 to 27 m away, are still missed in Town03. The other distances are fine: every typed sign closer than 20 m is found by both rounds. In a drive, such a sign is seen again as the car gets closer. The 37 rectangles come from only 5 physical signs in one town, so 0.784 and 0.838 are rough numbers.
+
+**False alarms, checked by eye.** Counted as in M3-08 (untyped plates included) they go from 35 to 44: 13 are new and 4 are gone.
+
+| What it is | Round 1 | Round 2 | Real mistake? |
+|---|---|---|---|
+| Real sign without a label (closer than 5 m or cut by the frame edge), read correctly | 15 | 15 | no |
+| Real yield sign without a CARLA type (Town10HD), read correctly | 4 | 10 | no |
+| Speed limit 90 read as 30 | 11 | 14 | yes, by the classifier |
+| Something else | 5 | 5 | yes |
+| **Total** | **35** | **44** | |
+| **Real mistakes** | **16** | **19** | |
+
+- **The 13 new ones:** 6 real yield signs that round 1 missed, 4 speed limit 90 signs read as 30, and 3 backs of stop signs in Town10HD (a grey octagon, 15 to 18 px wide) read as "No passing". Round 1 already made this last mistake once, in another frame.
+- **The 4 that are gone:** a tree trunk, leaves, a car wheel, and one speed limit 90 read as 30.
+- So the rise from 35 to 44 is mostly the detector finding more real signs. Real mistakes go from 16 to 19 (0.027 to 0.032 per image).
+- These numbers use the classifier `best_carla.pt`, as the rule says. The final classifier is now `best_carla_v2.pt` (M1-08), which was trained to reject speed limits 40 and 90. Round 2 was not measured with it here.
+
+**`extra_val` is no longer a blind test.** The gaps were found on it and it helped to choose the epoch of round 2, so the round 2 numbers above are slightly optimistic. Town01 (`extra_test`) and Town15 (`carla_full` test) were not opened. They are for M3-12, where round 2 is measured only as a comparison. There is no round 3.
 
 ## Weights
 
 Not committed. Download the file and save it as `detector/weights/best.pt` (that is the name `detect()` loads).
 
-- **Current detector: `best_n1280.pt` on the Drive** (run `n1280_strongaug` from M2-04, YOLO11n at 1280, recall 0.933 and mAP50 0.975 on GTSDB val): https://drive.google.com/file/d/1bZlh6mHKKEbvy3IZxlXcZVs-D3odIFdk/view?usp=drive_link
-- Previous baseline: `best.pt` on the Drive (run `yolo11n_960` from M2-02, mAP50 0.957). Kept for comparison: https://drive.google.com/file/d/1OWtL-6RAf_zCYB21L58x1eE_HiHa_Uet/view?usp=drive_link
-- Shared Drive folder `Detector/` (also has `m2_run.zip` and `m2_experiments.zip` with the run folders, curves and each run's weights): https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
+| File in `Detector/` on the Drive | What it is | md5 |
+|---|---|---|
+| **`best_carla_r1.pt`** | **Final detector** (M2-07, `r1_mixed`): YOLO11n at 1280 px, CARLA and GTSDB | `2e3609a303cd8010901f325a0d818cc9` |
+| [`best_carla_r2.pt`](https://drive.google.com/file/d/1hgWPaBYfQ9EBiI5uXhVd-Tzg4CF5deDt/view?usp=drive_link) | Round 2 (M2-12). **For comparison, not final.** | `2d7ea7b8acbb53cebb5f6faf61d0d61a` |
+| [`best_n1280.pt`](https://drive.google.com/file/d/1bZlh6mHKKEbvy3IZxlXcZVs-D3odIFdk/view?usp=drive_link) | M2-04, GTSDB only. Start weights of both CARLA rounds | `747c6d7075fd54bee6b5d65d070c4dbd` |
+| `best_carla_only_r1.pt` | M2-07, CARLA only. Rejected, kept for the record | |
+| [`best.pt`](https://drive.google.com/file/d/1OWtL-6RAf_zCYB21L58x1eE_HiHa_Uet/view?usp=drive_link) | M2-02, first baseline at 960 px. **Not the current detector**, although it has the name that `detect()` loads | |
 
-Note: on the Drive the new file is called `best_n1280.pt` and the old one is still `best.pt`, because files in the shared folder cannot be renamed from a member's account. Always use the link above for the current model.
+[Shared Drive folder](https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link), with `m2_run.zip` and `m2_experiments.zip` (run folders and curves) in `Detector/`. Check which detector you have with `Get-FileHash detector\weights\best.pt -Algorithm MD5`.

@@ -1,0 +1,2 @@
+run,train_set,epoch_chosen_on,start_weights,epochs,batch,imgsz,seed,train_minutes,resumed,epoch_with_highest_mAP50-95,val_mAP50-95,gpu,weights_md5,weights_bytes
+r2_mixed,"carla_full train + extra_train + gtsdb train, typed signs only","carla_full val + extra_val, typed signs",best_n1280.pt,40,4,1280,42,94.2,False,38,0.81329,NVIDIA GeForce RTX 3050 Laptop GPU,2d7ea7b8acbb53cebb5f6faf61d0d61a,5568090

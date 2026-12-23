@@ -1,0 +1,10 @@
+condition,measure,needed,round1_count,round2_count,out_of,round1,round2,passed,round1_md5,round2_md5,classifier_md5
+1,"extra_val: recall, typed signs of 16 px or more",above round 1,418,426,432,0.9676,0.9861,yes,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+2,"extra_val: recall, rectangles of 16 px or more",at least 0.90,29,31,37,0.7838,0.8378,no,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+3,"extra_val: recall, typed signs of 16 px or more at 20 to 30 m",above round 1,132,140,146,0.9041,0.9589,yes,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+4,"carla_full val: recall, typed signs",at most 0.01 below round 1,281,281,282,0.9965,0.9965,yes,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+5,"GTSDB val: recall, all signs",at most 0.02 below round 1,345,341,361,0.9557,0.9446,yes,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+6,extra_val: false alarms per image,at most 0.02 above round 1,31,34,600,0.0517,0.0567,yes,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+info,false alarms per image as counted in M3-08 (untyped plates included),,35,44,600,0.0583,0.0733,,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+info,GTSDB val: false boxes at 0.10,,34,24,300,0.1133,0.08,,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479
+result,all six conditions,,,,,,,no,2e3609a303cd8010901f325a0d818cc9,2d7ea7b8acbb53cebb5f6faf61d0d61a,52956d1dd301c16476a051d5d22d4479

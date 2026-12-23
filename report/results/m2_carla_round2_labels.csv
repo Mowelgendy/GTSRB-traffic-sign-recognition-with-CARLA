@@ -1,0 +1,5 @@
+part,dataset,split,frames,boxes_before,untyped,real_yield_kept,removed,boxes_after,frames_without_sign
+full_train,carla_full,train,1500,1529,143,0,143,1386,183
+extra_train,carla_extra,extra_train,1200,1490,107,0,107,1383,138
+full_val,carla_full,val,300,285,3,0,3,282,31
+extra_val,carla_extra,extra_val,600,687,133,17,116,571,124
