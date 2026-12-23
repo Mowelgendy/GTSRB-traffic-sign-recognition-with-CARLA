@@ -184,7 +184,7 @@ The recording is saved in `data/videos/`. [carla_sim/README.md](carla_sim/README
 | [Related work](report/chapters/related_work.md) | Member 1 |
 | [The classifier](report/chapters/m1_classifier.md) | Member 1 |
 | [The detector and the pipeline](report/chapters/m2_detector.md) | Member 2 |
-| CARLA (in progress) | Member 3 |
+| [CARLA: data, tests and demo](report/chapters/m3_carla.md) | Member 3 |
 
 Rules written **before** the results: [blind towns](report/m3_blind_decision_rule.md), [unknown signs](report/m1_unknown_decision_rule.md), [second detector training](report/m2_round2_acceptance_rule.md), [final test](report/m3_final_test_plan.md).
 
@@ -229,6 +229,6 @@ Datasets are not in git. They are needed only to repeat the training or the test
 |---|---|---|
 | Mohamed Walid ElGendy (Member 1, team leader) | [@Mowelgendy](https://github.com/Mowelgendy) | Classifier, integration, GPU trainings |
 | Joudy Ghazal (Member 2) | [@joudighazal](https://github.com/joudighazal) | Detector, pipeline, tracker |
-| Hala Elarishy (Member 3) | [@halaelarishyy](https://github.com/halaelarishyy) | CARLA: data, tests, demo |
+| Hala ElArishy (Member 3) | [@halaelarishyy](https://github.com/halaelarishyy) | CARLA: data, tests, demo |
 
 Deep learning course project, Egypt-Japan University of Science and Technology (E-JUST).
