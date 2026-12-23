@@ -32,7 +32,7 @@ CARLA has its own Python environment and its own `requirements.txt`, separate fr
 | `probe_signs.py` | Lists the sign-like blueprints of CARLA and tests whether signs can be placed (M3-11). |
 | `collect_extra.py` | Runs every planned drive of the supplementary set (M3-11), one after another. |
 | `extra_report.py` | Count tables of the supplementary set (M3-11). No server needed. |
-| `blind_eval.py` | The current pipeline on the blind towns, extra_val (M3-08). No server needed. |
+| `blind_eval.py` | The pipeline on the blind towns, extra_val (M3-08), and the final models with `--final` (M3-13). No server needed. |
 | `blind_review.csv` | What every false alarm of `blind_eval.py` really is, checked by eye (M3-08). |
 
 ## Install
@@ -552,9 +552,57 @@ So 16 are real failures: **0.027 per image**. The raw number stays in the tables
 
 `report/results/`: `m3_blind_detector.csv`, `m3_blind_pipeline.csv`, `m3_blind_false_alarms.csv`, `m3_blind_unknown_plates.csv`, `m3_blind_gaps.csv`, `m3_blind_failures.csv`, `m3_blind_reference.csv`. Every file has the md5 of the weights.
 
-## Planned for later
+## Final models on the blind towns (M3-13)
 
-- Phase 3: include the US-style signs when the models are fine-tuned on CARLA data, and report round and rectangular signs separately, before and after.
+The same measurement as M3-08 with the final classifier. Only the classifier changed: `best_carla_v2` (M1-08) was also trained to stay unsure on speed limits 40 and 90. The detector is still round 1, because round 2 was not accepted (M2-12). Thresholds stay 0.10 and 0.50, enhancement is off.
+
+```powershell
+python -m carla_sim.blind_eval --final    # needs the saved detections of the M3-08 run
+```
+
+| Part | File on the Drive | md5 |
+|---|---|---|
+| Detector | `Detector/best_carla_r1.pt` | `2e3609a303cd8010901f325a0d818cc9` |
+| Classifier before | `Classifier/best_carla.pt` | `52956d1dd301c16476a051d5d22d4479` |
+| Classifier after | `Classifier/best_carla_v2.pt` | `6e317ca80ae05ce30b6fd11365a3cf73` |
+
+Both classifiers read the same 501 crops, cut from the saved M3-08 boxes. The `best_carla` crops were classified again and gave all the M3-08 counts (246 values compared).
+
+### Before and after
+
+600 extra_val frames, label boxes of 16 px or more.
+
+| | Before (`best_carla`) | After (`best_carla_v2`) | Limit of the issue |
+|---|---|---|---|
+| Detector recall | 0.977 | 0.977 | |
+| Classifier accuracy on found signs | 0.994 | 0.991 | |
+| **End-to-end** | 0.971 (340 of 350) | **0.969** (339 of 350) | at least 0.961: pass |
+| **Found 90 plates read as a sign** | 11 of 76 (14.5%) | **0 of 76** | under 5%: pass |
+| **False alarms, raw** | 35 (0.058 per image) | **24** (0.040 per image) | not above 0.058: pass |
+| False alarms, real mistakes (checked by eye) | 16 (0.027 per image) | **5** (0.008 per image) | |
+| Speed limit 30, round (125 signs) | 0.992 | 0.992 | |
+| Speed limit 30, rectangle (37) | 0.784 | 0.784 | |
+| Speed limit 60, round (76) | 0.987 | 0.974 | |
+| Stop (112) | 1.000 | 1.000 | |
+
+The class rows are end-to-end rates.
+
+- **The speed limit 90 problem is solved here.** The highest confidence on a found 90 plate is now 0.29, well under the threshold of 0.50.
+- **The cost is one sign**: a speed limit 60 in heavy rain (Town03, 39 px) whose confidence went from 0.51 to 0.49. One sign is within the noise.
+- **False alarms:** the 19 real signs without a matching label are still there, read correctly. The 5 real mistakes are the same boxes as in M3-08: a tree trunk, leaves, a car wheel, a grey round plate and the edge of a round sign.
+
+On their own lines, never a gap:
+
+- Boxes of 8 to 15 px: end-to-end 0.147 before and after.
+- Plates without a type: 7 of 37 found (16 px or more). The detector is not meant to learn them.
+
+### Limits
+
+- **extra_val is not fully blind anymore.** No final model was trained on it and no epoch was chosen on it, but the gaps were found on it and M1-08 was accepted on it. Town15 and Town01 are the final test (M3-12); they were not opened here.
+- **Speed limit 40 is not in extra_val.** The 90 result comes from 4 physical signs.
+- **Far rectangular signs stay a known limitation**: 29 of 37 found, all 8 misses 21 to 26 m away. No third detector round is planned.
+
+Tables in `report/results/`: `m3_final_blind_before_after.csv`, `m3_final_blind_pipeline.csv`, `m3_final_blind_detector.csv`, `m3_final_blind_unknown_plates.csv`, `m3_final_blind_false_alarms.csv`. The `m3_blind_*` files of M3-08 are unchanged.
 
 ## Known problems
 

@@ -1,0 +1,9 @@
+detector,classifier,size,plates,label_boxes,found,read_as_gtsrb_conf_ge_050,share_of_found,gap,top_classes,conf_0.00_0.25,conf_0.25_0.50,conf_0.50_0.75,conf_0.75_0.90,conf_0.90_1.00,detector_md5,classifier_md5
+round1,best_carla,16+ px,speed limits 40 and 90,82,76,11,0.1447,classifier gap,Speed limit 30 11,29,36,8,3,0,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,plates without a type,37,7,2,0.2857,,Yield 2,1,4,0,1,1,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,speed limits 40 and 90,13,1,0,0.0,,,0,1,0,0,0,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,plates without a type,96,3,2,0.6667,,Yield 2,0,1,0,2,0,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla_v2,16+ px,speed limits 40 and 90,82,76,0,0.0,,,75,1,0,0,0,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,16+ px,plates without a type,37,7,2,0.2857,,Yield 2,2,3,1,0,1,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,speed limits 40 and 90,13,1,0,0.0,,,0,1,0,0,0,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73
+round1,best_carla_v2,8-15 px,plates without a type,96,3,2,0.6667,,Yield 2,0,1,0,1,1,2e3609a303cd8010901f325a0d818cc9,6e317ca80ae05ce30b6fd11365a3cf73

@@ -3,6 +3,7 @@
 No CARLA server needed. Run from the repository root (GPU recommended, CPU works):
 
     python -m carla_sim.blind_eval            # all four model pairs, then the reference run
+    python -m carla_sim.blind_eval --final    # issue M3-13: the final classifier against the one of M3-08
     python -m carla_sim.blind_eval --dummy    # code check with common/dummies.py, writes nothing to report/
 
 extra_val = Town02, Town03 and Town10HD (600 frames): no model has trained on these towns.
@@ -13,6 +14,7 @@ Models (found by their md5, so the file names do not matter):
                  round1    best_carla_r1.pt  (M2-07, carla_full train + GTSDB train)
     classifiers  best_carla  best_carla.pt / best.pt  (fine-tuned on CARLA crops)
                  best_gtsrb  best_gtsrb.pt            (GTSRB only)
+                 best_carla_v2  best_carla_v2.pt / best.pt  (M1-08, final; only with --final)
 Thresholds: the deployed ones, detection 0.10 and classification 0.50 (common/interface.py).
 Nothing is chosen on extra_val.
 
@@ -37,11 +39,20 @@ Writes to report/results/ (every file has the md5 of the weights):
     m3_blind_reference.csv       round1 + best_carla on carla_full val (for reference)
     m3_blind_gaps.csv            the gaps found with the decision rule, or "no gap"
     m3_blind_failures.csv        12 failure frames (6 misses, 6 wrong readings or false boxes)
-and report/figures/m3_blind_failures.png. Cache: data/carla_extra/experiments_cache/ (not in git).
+and report/figures/m3_blind_failures.png.
+
+--final (M3-13) runs round1 with best_carla (before) and best_carla_v2 (after) on the same saved
+detections. It first checks that best_carla gives the M3-08 counts again, and stops if it does not.
+Plates without a type are on their own line and never a gap. It leaves the m3_blind_* files alone and writes
+    m3_final_blind_before_after.csv  the main numbers, before and after, with the limits of the issue
+    m3_final_blind_pipeline.csv, m3_final_blind_detector.csv, m3_final_blind_unknown_plates.csv
+    m3_final_blind_false_alarms.csv  every false alarm of both classifiers, checked by eye
+Cache: data/carla_extra/experiments_cache/ (not in git).
 """
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import sys
 from collections import Counter, defaultdict
@@ -52,7 +63,8 @@ import numpy as np
 
 from carla_sim import experiments as ex
 from carla_sim.collect import read_csv
-from common.interface import CLASSIFICATION_THRESHOLD, DETECTION_THRESHOLD
+from common.interface import CLASSIFICATION_THRESHOLD, DETECTION_THRESHOLD, Box
+from common.utils import crop_with_margin
 
 ROOT = ex.REPO_ROOT
 T_DET, T_CLS = DETECTION_THRESHOLD, CLASSIFICATION_THRESHOLD
@@ -68,7 +80,11 @@ CLASSIFIERS = {
                                                          "classifier/weights/best.pt"]),
     "best_gtsrb": ("85543bf6381b9d76533a50900ef12adf", ["classifier/weights/best_gtsrb.pt",
                                                          "classifier/weights/best.pt"]),
+    "best_carla_v2": ("6e317ca80ae05ce30b6fd11365a3cf73", ["classifier/weights/best_carla_v2.pt",
+                                                            "classifier/weights/best.pt"]),
 }
+M3_08_CLASSIFIERS = ("best_carla", "best_gtsrb")   # a run without --final measures these two
+FINAL_CLASSIFIERS = ("best_carla", "best_carla_v2")  # --final: before, after
 CURRENT = ("round1", "best_carla")  # the pipeline that decides
 DETECTOR_GAP = (30, 0.90)           # at least 30 boxes of 16 px or more, recall below 0.90
 CLASSIFIER_GAP = (30, 0.95)         # at least 30 found boxes of 16 px or more, accuracy below 0.95
@@ -79,6 +95,13 @@ TYPES = ["30", "40", "60", "90", "stop", "yield", "untyped"]
 DISTANCES = ["5-10 m", "10-20 m", "20-30 m", "over 30 m"]
 REVIEW = ROOT / "carla_sim" / "blind_review.csv"
 CORRECT = "real sign, read correctly"
+DETECTOR_COLUMNS = ["detector", "size", "group_type", "group", "label_boxes", "found", "missed", "detector_recall",
+                    "median_distance_m", "gap", "detector_md5"]
+PIPELINE_COLUMNS = ["detector", "classifier", "size", "group_type", "group", "signs", "found", "correct",
+                    "missed_by_detector", "rejected_by_classifier", "wrong_class", "detector_recall",
+                    "classifier_accuracy_on_found", "end_to_end_rate", "frames", "false_alarms_background",
+                    "false_alarms_wrong_class", "false_alarms_not_in_gtsrb", "false_alarms_per_image", "gap", "note",
+                    "det_threshold", "cls_threshold", "detector_md5", "classifier_md5"]
 CONF_BINS = [(0.0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 0.9), (0.9, 1.01)]
 
 
@@ -92,6 +115,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--dummy", action="store_true",
                     help="code check with the dummy models; results go to a temporary folder")
     ap.add_argument("--limit", type=int, default=None, help="only the first N frames (for tests)")
+    ap.add_argument("--final", action="store_true",
+                    help="issue M3-13: round1 with best_carla (before) and best_carla_v2 (after), m3_final_blind_*.csv")
     ap.add_argument("--no-reference", action="store_true", help="skip the carla_full val reference run")
     return ap.parse_args(argv)
 
@@ -111,7 +136,7 @@ def find_weights(table: dict, dummy: bool) -> dict[str, tuple[Path, str]]:
         else:
             missing.append(f"{name}: md5 {digest}, expected at {files[0]}")
     if missing:
-        sys.exit("Weights not found (see issue M3-08 for the Drive files):\n  " + "\n  ".join(missing))
+        sys.exit("Weights not found (see issues M3-08 and M3-13 for the Drive files):\n  " + "\n  ".join(missing))
     return found
 
 
@@ -246,11 +271,11 @@ def pipeline_rows(det, clf, md5s, frames, signs, outputs, names) -> list[dict]:
     return rows
 
 
-def false_alarm_rows(det, clf, md5s, gt, outputs, names, review) -> list[dict]:
+def false_alarm_rows(det, clf, md5s, gt, outputs, names, review, top=12) -> list[dict]:
     alarms = [o for o in outputs if o["kind"] in ("background", "wrong class", "not in GTSRB")]
     alarms.sort(key=lambda o: (-o["conf"], -o["score"], o["image"]))
     rows = []
-    for rank, o in enumerate(alarms[:12], 1):
+    for rank, o in enumerate(alarms[:top], 1):
         g = gt[o["image"]][o["gt"]] if o["gt"] >= 0 else None
         x0, y0, x1, y1 = o["box"]
         rows.append({"detector": det, "classifier": clf, "rank": rank, "image": o["image"], "weather": o["weather"],
@@ -397,6 +422,150 @@ def draw_failures(args, picks: list[dict]) -> None:
                 np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]))
 
 
+# ---------------------------------------------------------------- the final models (M3-13)
+def saved_detections(args, frames, det_md5: str, classifiers: dict) -> dict:
+    """The detections saved by the M3-08 run, classified by all the given classifiers, the one of M3-08
+    included, so its numbers are really measured again. The crops are cut from the saved boxes: all classifiers
+    see the same crops and the detector does not run again. A second run reads the saved classifier outputs."""
+    path = args.data / "experiments_cache" / f"{SPLIT}_{len(frames)}_{det_md5[:8]}_{T_DET}.json"
+    if not path.exists():
+        sys.exit(f"{path} not found: run python -m carla_sim.blind_eval first (M3-08).")
+    cache = json.loads(path.read_text())
+    if cache["detector_md5"] != det_md5 or len(cache["boxes"]) != len(frames):
+        sys.exit(f"{path} belongs to another detector or other frames. Delete it and run the M3-08 step again.")
+    if all(cache["cls"].get(name, {}).get("md5") == digest for name, (_, digest) in classifiers.items()):
+        print("Using the saved classifier outputs of an earlier --final run.")
+        return cache
+    print("Cutting the crops from the saved boxes...", flush=True)
+    found = {}
+    for frame, boxes in zip(frames, cache["boxes"]):
+        boxes = [b for b in boxes if b["crop"] >= 0]  # boxes under the threshold have no crop
+        if boxes:
+            rgb = ex.read_rgb(args.data / frame["image"])
+            for b in boxes:
+                box = Box(x=b["x"], y=b["y"], w=b["w"], h=b["h"], score=b["score"])
+                found[b["crop"]] = crop_with_margin(rgb, box).copy()
+    crops = [found[i] for i in range(len(found))]
+    for name, (_, digest) in classifiers.items():
+        cache["cls"][name] = {"md5": digest, "out": ex.classify_all(SimpleNamespace(dummy=False), name, crops)}
+    path.write_text(json.dumps(cache))
+    return cache
+
+
+def same_as_m3_08(pipe_rows: list[dict], unk_rows: list[dict]) -> None:
+    """Stops unless round1 + best_carla gives the counts of the M3-08 result files again."""
+    counts = {"m3_blind_pipeline.csv": (pipe_rows, ("size", "group_type", "group"), (
+                  "signs", "found", "correct", "missed_by_detector", "rejected_by_classifier", "wrong_class",
+                  "false_alarms_background", "false_alarms_wrong_class", "false_alarms_not_in_gtsrb")),
+              "m3_blind_unknown_plates.csv": (unk_rows, ("size", "plates"), (
+                  "label_boxes", "found", "read_as_gtsrb_conf_ge_050"))}
+    checked = 0
+    for name, (new, keys, values) in counts.items():
+        old = {tuple(r[k] for k in keys): r for r in read_csv(ROOT / "report" / "results" / name)
+               if (r["detector"], r["classifier"]) == CURRENT}
+        mine = {tuple(r[k] for k in keys): r for r in new if (r["detector"], r["classifier"]) == CURRENT}
+        if old.keys() != mine.keys():
+            sys.exit(f"NOT REPRODUCED: the rows of {name} differ. Nothing was written.")
+        for key, row in old.items():
+            for v in values:
+                checked += 1
+                if str(row[v]) != str(mine[key].get(v, "")):
+                    sys.exit(f"NOT REPRODUCED: {name} {key} {v}: M3-08 {row[v]}, now {mine[key].get(v)}. "
+                             "Nothing was written.")
+    print(f"REPRODUCED: round1 + best_carla gives the M3-08 counts again ({checked} values compared).")
+
+
+def final_run(args, frames, gt, detectors, classifiers, names, review) -> None:
+    det = CURRENT[0]
+    det_md5 = detectors[det][1]
+    before, after = FINAL_CLASSIFIERS
+    if args.dummy:
+        _, _, cache = next(run_pairs(args, args.data, SPLIT, frames, gt, detectors, classifiers))
+    else:
+        ex.MODELS = {name: path for name, (path, _) in classifiers.items()}
+        cache = saved_detections(args, frames, det_md5, classifiers)
+    det_rows, pipe_rows, fa_rows, unk_rows, main_numbers = [], [], [], [], {}
+    for clf, (_, clf_md5) in classifiers.items():
+        md5s = (det_md5, clf_md5)
+        signs, outputs = ex.evaluate(frames, gt, cache, clf, T_DET, T_CLS)
+        if clf == before:  # the detector is the same for both; plates without a type on their own line
+            typed = [s for s in signs if s["type"] != "untyped"]
+            det_rows = [r for r in detector_rows(det, det_md5, typed) if r["group_type"] != "typed signs only"]
+            for r in det_rows:
+                r["group"] = "typed signs" if r["group"] == "all signs" else r["group"]
+            for size in SIZES:
+                g = [s for s in signs if s["type"] == "untyped" and s["size"] == size]
+                if g:
+                    k = sum(s["found"] for s in g)
+                    det_rows.append({"detector": det, "size": size, "group_type": "plates without a type",
+                                     "group": "never a gap (decision of M3-13)", "label_boxes": len(g), "found": k,
+                                     "missed": len(g) - k, "detector_recall": round(k / len(g), 4),
+                                     "median_distance_m": round(float(np.median([s["distance_m"] for s in g])), 1),
+                                     "gap": "", "detector_md5": det_md5})
+        rows = pipeline_rows(det, clf, md5s, frames, signs, outputs, names)
+        alarms = false_alarm_rows(det, clf, md5s, gt, outputs, names, review, top=None)
+        unknown = unknown_rows(det, clf, md5s, signs, names)
+        correct = sum(a["checked_by_eye"] == CORRECT for a in alarms)
+        unchecked = [a for a in alarms if not a["checked_by_eye"]]
+        rows[0]["note"] += (f"; checked by eye: {correct} real signs read correctly, "
+                            f"{len(alarms) - correct - len(unchecked)} real mistakes, {len(unchecked)} not checked yet")
+        head = next(r for r in rows if r["group_type"] == "all" and r["size"] == SIZES[0])
+        plates = next((r for r in unknown if r["size"] == SIZES[0] and r["plates"].startswith("speed")), None)
+        numbers = {"detector recall": head["detector_recall"],
+                   "classifier accuracy on found": head["classifier_accuracy_on_found"],
+                   "end-to-end": head["end_to_end_rate"], "false alarms": len(alarms),
+                   "false alarms per image": round(len(alarms) / len(frames), 4),
+                   "false alarms: real signs read correctly": correct,
+                   "false alarms: real mistakes": len(alarms) - correct - len(unchecked),
+                   "false alarms: not checked by eye yet": len(unchecked)}
+        if plates:
+            numbers["found 90 plates read as a sign"] = plates["read_as_gtsrb_conf_ge_050"]
+            numbers["found 90 plates read as a sign, share"] = plates["share_of_found"]
+        for r in rows:
+            if r["group_type"] == "class" and r["size"] == SIZES[0]:
+                numbers[f"end-to-end, {r['group']}"] = r["end_to_end_rate"]
+        small = next((r for r in rows if r["group_type"] == "all" and r["size"] == SIZES[1]), None)
+        if small:
+            numbers["end-to-end, 8-15 px (own line)"] = small["end_to_end_rate"]
+        main_numbers[clf] = numbers
+        pipe_rows += rows
+        fa_rows += alarms
+        unk_rows += unknown
+    if not args.dummy and not args.limit:
+        same_as_m3_08(pipe_rows, unk_rows)
+
+    limits = {"end-to-end": ("at least 0.961", lambda v: v >= 0.961),
+              "found 90 plates read as a sign, share": ("under 0.05", lambda v: v == "" or v < 0.05),
+              "false alarms": ("not above 35 (0.058 per image)", lambda v: v <= 35)}
+    table = []
+    for metric in main_numbers[after]:
+        rule, ok = limits.get(metric, ("", None))
+        value = main_numbers[after][metric]
+        table.append({"metric": metric, "before": main_numbers[before].get(metric, ""), "after": value, "limit": rule,
+                      "result": "" if ok is None else ("pass" if ok(value) else "FAIL"), "detector_md5": det_md5,
+                      "before_classifier_md5": classifiers[before][1], "after_classifier_md5": classifiers[after][1]})
+    r = args.results
+    ex.write_csv(r / "m3_final_blind_before_after.csv", table, list(table[0]))
+    ex.write_csv(r / "m3_final_blind_pipeline.csv", pipe_rows, PIPELINE_COLUMNS)
+    ex.write_csv(r / "m3_final_blind_detector.csv", det_rows, DETECTOR_COLUMNS)
+    ex.write_csv(r / "m3_final_blind_unknown_plates.csv", unk_rows, list(unk_rows[0]) if unk_rows else ["detector"])
+    ex.write_csv(r / "m3_final_blind_false_alarms.csv", fa_rows, list(fa_rows[0]) if fa_rows else ["detector"])
+
+    print(f"\n{'round1 detector, 16 px or more':46} {before:>13} {after:>14}  limit")
+    for t in table:
+        print(f"  {t['metric']:44} {t['before']!s:>13} {t['after']!s:>14}  {t['limit']} {t['result']}")
+    new = [a for a in fa_rows if a["classifier"] == after and not a["checked_by_eye"]]
+    if new:
+        print(f"\nFalse alarms of {after} that nobody has looked at yet ({len(new)}):")
+        for a in new:
+            print(f"  {a['image']} box {a['box_x']},{a['box_y']} {a['box_w']}x{a['box_h']}: {a['name']} "
+                  f"{a['confidence']} {a['true_sign']}")
+    failed = [t["metric"] for t in table if t["result"] == "FAIL"]
+    print("\n" + (f"EXPECTATION FAILED: {', '.join(failed)}. Tell Member 1 before M3-12." if failed
+                  else "All three expectations of the issue hold."))
+    print(f"Results in {r}. DONE.")
+
+
 # ---------------------------------------------------------------- main
 def run_pairs(args, data: Path, split: str, frames, gt, detectors, classifiers):
     """Detections (cached per detector) and classifier outputs; yields (det, clf, cache)."""
@@ -417,11 +586,15 @@ def main(argv=None) -> None:
         tmp = Path(tempfile.mkdtemp(prefix="m3_blind_dummy_"))
         args.results, args.figures = tmp / "results", tmp / "figures"
         print(f"Dummy models: results go to {tmp}")
-    detectors = find_weights(DETECTORS, args.dummy)
-    classifiers = find_weights(CLASSIFIERS, args.dummy)
+    detectors = find_weights({CURRENT[0]: DETECTORS[CURRENT[0]]} if args.final else DETECTORS, args.dummy)
+    use = FINAL_CLASSIFIERS if args.final else M3_08_CLASSIFIERS
+    classifiers = find_weights({name: CLASSIFIERS[name] for name in use}, args.dummy)
     names = {int(r["gtsrb_id"]): r["name"] for r in read_csv(ROOT / "common" / "class_map.csv")}
     frames, gt = load_extra(args.data, args.limit)
     review = {} if args.dummy else load_review()
+    if args.final:
+        final_run(args, frames, gt, detectors, classifiers, names, review)
+        return
     det_rows, pipe_rows, fa_rows, unk_rows, picks = [], [], [], [], []
     for det, clf, cache in run_pairs(args, args.data, SPLIT, frames, gt, detectors, classifiers):
         md5s = (detectors[det][1], classifiers[clf][1])
@@ -446,14 +619,9 @@ def main(argv=None) -> None:
 
     r = args.results
     ex.write_csv(r / "m3_blind_detector.csv", det_rows,
-                 ["detector", "size", "group_type", "group", "label_boxes", "found", "missed", "detector_recall",
-                  "median_distance_m", "gap", "detector_md5"])
+                 DETECTOR_COLUMNS)
     ex.write_csv(r / "m3_blind_pipeline.csv", pipe_rows,
-                 ["detector", "classifier", "size", "group_type", "group", "signs", "found", "correct",
-                  "missed_by_detector", "rejected_by_classifier", "wrong_class", "detector_recall",
-                  "classifier_accuracy_on_found", "end_to_end_rate", "frames", "false_alarms_background",
-                  "false_alarms_wrong_class", "false_alarms_not_in_gtsrb", "false_alarms_per_image", "gap", "note",
-                  "det_threshold", "cls_threshold", "detector_md5", "classifier_md5"])
+                 PIPELINE_COLUMNS)
     ex.write_csv(r / "m3_blind_false_alarms.csv", fa_rows, list(fa_rows[0]) if fa_rows else ["detector"])
     ex.write_csv(r / "m3_blind_unknown_plates.csv", unk_rows, list(unk_rows[0]) if unk_rows else ["detector"])
     gaps = gap_rows(det_rows, pipe_rows, unk_rows)
