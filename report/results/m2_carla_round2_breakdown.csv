@@ -1,0 +1,99 @@
+detector,data,size,group_type,group,signs,found,recall
+round1,extra_val,16+ px,all,typed signs,432,418,0.9676
+round1,extra_val,16+ px,all,untyped plates (neutral),37,7,0.1892
+round1,extra_val,16+ px,shape,round,283,277,0.9788
+round1,extra_val,16+ px,shape,rectangle,37,29,0.7838
+round1,extra_val,16+ px,shape,octagon,112,112,1.0
+round1,extra_val,16+ px,sign type,30,162,154,0.9506
+round1,extra_val,16+ px,sign type,60,76,76,1.0
+round1,extra_val,16+ px,sign type,90,82,76,0.9268
+round1,extra_val,16+ px,sign type,stop,112,112,1.0
+round1,extra_val,16+ px,weather,clear,88,84,0.9545
+round1,extra_val,16+ px,weather,cloudy,90,88,0.9778
+round1,extra_val,16+ px,weather,rain,80,77,0.9625
+round1,extra_val,16+ px,weather,dusk,88,85,0.9659
+round1,extra_val,16+ px,weather,night,86,84,0.9767
+round1,extra_val,16+ px,distance,5-10 m,65,65,1.0
+round1,extra_val,16+ px,distance,10-20 m,218,218,1.0
+round1,extra_val,16+ px,distance,20-30 m,146,132,0.9041
+round1,extra_val,16+ px,distance,over 30 m,3,3,1.0
+round1,extra_val,16+ px,type and shape,30 round,125,125,1.0
+round1,extra_val,16+ px,type and shape,30 rectangle,37,29,0.7838
+round1,extra_val,16+ px,type and shape,60 round,76,76,1.0
+round1,extra_val,16+ px,type and shape,90 round,82,76,0.9268
+round1,extra_val,8-15 px,all,typed signs,122,18,0.1475
+round1,extra_val,8-15 px,all,untyped plates (neutral),96,3,0.0312
+round1,extra_val,8-15 px,shape,round,109,14,0.1284
+round1,extra_val,8-15 px,shape,rectangle,9,1,0.1111
+round1,extra_val,8-15 px,shape,octagon,4,3,0.75
+round1,extra_val,8-15 px,sign type,30,95,13,0.1368
+round1,extra_val,8-15 px,sign type,60,10,1,0.1
+round1,extra_val,8-15 px,sign type,90,13,1,0.0769
+round1,extra_val,8-15 px,sign type,stop,4,3,0.75
+round1,extra_val,8-15 px,weather,clear,24,7,0.2917
+round1,extra_val,8-15 px,weather,cloudy,19,3,0.1579
+round1,extra_val,8-15 px,weather,rain,27,3,0.1111
+round1,extra_val,8-15 px,weather,dusk,29,1,0.0345
+round1,extra_val,8-15 px,weather,night,23,4,0.1739
+round1,extra_val,8-15 px,distance,20-30 m,15,5,0.3333
+round1,extra_val,8-15 px,distance,over 30 m,107,13,0.1215
+round1,extra_val,8-15 px,type and shape,30 round,86,12,0.1395
+round1,extra_val,8-15 px,type and shape,30 rectangle,9,1,0.1111
+round1,extra_val,8-15 px,type and shape,60 round,10,1,0.1
+round1,extra_val,8-15 px,type and shape,90 round,13,1,0.0769
+round1,carla_full val,all,all,typed signs,282,281,0.9965
+round1,carla_full val,all,all,untyped plates (neutral),3,2,0.6667
+round1,carla_full val,all,shape,round,83,82,0.988
+round1,carla_full val,all,shape,rectangle,68,68,1.0
+round1,carla_full val,all,shape,octagon,56,56,1.0
+round1,carla_full val,all,shape,triangle,40,40,1.0
+round1,carla_full val,all,shape,40 and 90,35,35,1.0
+round2,extra_val,16+ px,all,typed signs,432,426,0.9861
+round2,extra_val,16+ px,all,untyped plates (neutral),37,4,0.1081
+round2,extra_val,16+ px,shape,round,283,283,1.0
+round2,extra_val,16+ px,shape,rectangle,37,31,0.8378
+round2,extra_val,16+ px,shape,octagon,112,112,1.0
+round2,extra_val,16+ px,sign type,30,162,156,0.963
+round2,extra_val,16+ px,sign type,60,76,76,1.0
+round2,extra_val,16+ px,sign type,90,82,82,1.0
+round2,extra_val,16+ px,sign type,stop,112,112,1.0
+round2,extra_val,16+ px,weather,clear,88,85,0.9659
+round2,extra_val,16+ px,weather,cloudy,90,90,1.0
+round2,extra_val,16+ px,weather,rain,80,78,0.975
+round2,extra_val,16+ px,weather,dusk,88,88,1.0
+round2,extra_val,16+ px,weather,night,86,85,0.9884
+round2,extra_val,16+ px,distance,5-10 m,65,65,1.0
+round2,extra_val,16+ px,distance,10-20 m,218,218,1.0
+round2,extra_val,16+ px,distance,20-30 m,146,140,0.9589
+round2,extra_val,16+ px,distance,over 30 m,3,3,1.0
+round2,extra_val,16+ px,type and shape,30 round,125,125,1.0
+round2,extra_val,16+ px,type and shape,30 rectangle,37,31,0.8378
+round2,extra_val,16+ px,type and shape,60 round,76,76,1.0
+round2,extra_val,16+ px,type and shape,90 round,82,82,1.0
+round2,extra_val,8-15 px,all,typed signs,122,49,0.4016
+round2,extra_val,8-15 px,all,untyped plates (neutral),96,8,0.0833
+round2,extra_val,8-15 px,shape,round,109,43,0.3945
+round2,extra_val,8-15 px,shape,rectangle,9,2,0.2222
+round2,extra_val,8-15 px,shape,octagon,4,4,1.0
+round2,extra_val,8-15 px,sign type,30,95,39,0.4105
+round2,extra_val,8-15 px,sign type,60,10,1,0.1
+round2,extra_val,8-15 px,sign type,90,13,5,0.3846
+round2,extra_val,8-15 px,sign type,stop,4,4,1.0
+round2,extra_val,8-15 px,weather,clear,24,10,0.4167
+round2,extra_val,8-15 px,weather,cloudy,19,11,0.5789
+round2,extra_val,8-15 px,weather,rain,27,12,0.4444
+round2,extra_val,8-15 px,weather,dusk,29,4,0.1379
+round2,extra_val,8-15 px,weather,night,23,12,0.5217
+round2,extra_val,8-15 px,distance,20-30 m,15,8,0.5333
+round2,extra_val,8-15 px,distance,over 30 m,107,41,0.3832
+round2,extra_val,8-15 px,type and shape,30 round,86,37,0.4302
+round2,extra_val,8-15 px,type and shape,30 rectangle,9,2,0.2222
+round2,extra_val,8-15 px,type and shape,60 round,10,1,0.1
+round2,extra_val,8-15 px,type and shape,90 round,13,5,0.3846
+round2,carla_full val,all,all,typed signs,282,281,0.9965
+round2,carla_full val,all,all,untyped plates (neutral),3,0,0.0
+round2,carla_full val,all,shape,round,83,82,0.988
+round2,carla_full val,all,shape,rectangle,68,68,1.0
+round2,carla_full val,all,shape,octagon,56,56,1.0
+round2,carla_full val,all,shape,triangle,40,40,1.0
+round2,carla_full val,all,shape,40 and 90,35,35,1.0

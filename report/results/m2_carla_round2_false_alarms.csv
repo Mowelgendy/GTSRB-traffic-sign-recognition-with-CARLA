@@ -1,0 +1,80 @@
+detector,image,box_x,box_y,box_w,box_h,score,class,name,confidence,kind,neutral
+round1,images/extra_val/Town02_clear_s6000_00028.png,1109,146,170,174,0.3646,1,Speed limit 30,0.9562,background,0
+round1,images/extra_val/Town02_clear_s6000_00018.png,953,227,114,107,0.8449,1,Speed limit 30,0.9308,background,0
+round1,images/extra_val/Town02_cloudy_s6001_00031.png,985,211,127,120,0.8298,3,Speed limit 60,0.9272,background,0
+round1,images/extra_val/Town02_rain_s6002_00012.png,1033,193,144,133,0.754,1,Speed limit 30,0.9227,background,0
+round1,images/extra_val/Town10HD_dusk_s6023_00008.png,45,336,16,17,0.1115,13,Yield,0.9163,not in GTSRB,1
+round1,images/extra_val/Town02_clear_s6000_00001.png,915,243,99,94,0.8955,3,Speed limit 60,0.9107,background,0
+round1,images/extra_val/Town02_cloudy_s6001_00027.png,921,229,111,106,0.7979,3,Speed limit 60,0.9102,background,0
+round1,images/extra_val/Town02_night_s6004_00018.png,1037,199,139,130,0.6328,1,Speed limit 30,0.9033,background,0
+round1,images/extra_val/Town10HD_rain_s6022_00007.png,1208,215,71,96,0.7689,14,Stop,0.8941,background,0
+round1,images/extra_val/Town02_night_s6004_00023.png,1066,186,150,139,0.742,3,Speed limit 60,0.8918,background,0
+round1,images/extra_val/Town10HD_dusk_s6023_00007.png,75,338,16,14,0.2515,13,Yield,0.8852,not in GTSRB,1
+round1,images/extra_val/Town10HD_dusk_s6023_00006.png,104,338,14,15,0.1436,13,Yield,0.8781,not in GTSRB,1
+round1,images/extra_val/Town02_cloudy_s6001_00004.png,1243,299,37,49,0.8192,1,Speed limit 30,0.8561,background,0
+round1,images/extra_val/Town03_cloudy_s6011_00004.png,1224,288,55,55,0.8735,3,Speed limit 60,0.8539,background,0
+round1,images/extra_val/Town03_night_s6014_00001.png,727,335,20,19,0.7733,1,Speed limit 30,0.8517,not in GTSRB,0
+round1,images/extra_val/Town02_night_s6004_00003.png,0,308,30,40,0.1565,16,Vehicles over 3.5 tons prohibited,0.8467,background,0
+round1,images/extra_val/Town02_dusk_s6003_00005.png,964,221,116,112,0.8448,3,Speed limit 60,0.8444,background,0
+round1,images/extra_val/Town10HD_night_s6024_00005.png,1235,209,44,98,0.7189,14,Stop,0.8178,background,0
+round1,images/extra_val/Town03_night_s6014_00000.png,670,339,18,16,0.155,1,Speed limit 30,0.8053,not in GTSRB,0
+round1,images/extra_val/Town03_night_s6014_00033.png,719,336,19,18,0.7938,1,Speed limit 30,0.7969,not in GTSRB,0
+round1,images/extra_val/Town03_dusk_s6013_00004.png,1262,290,17,52,0.564,14,Stop,0.7897,background,0
+round1,images/extra_val/Town10HD_dusk_s6023_00038.png,29,335,18,19,0.1511,13,Yield,0.7515,not in GTSRB,1
+round1,images/extra_val/Town10HD_cloudy_s6021_00005.png,1233,207,46,101,0.7564,14,Stop,0.7389,background,0
+round1,images/extra_val/Town03_night_s6014_00034.png,789,330,25,24,0.8184,1,Speed limit 30,0.7356,not in GTSRB,0
+round1,images/extra_val/Town03_night_s6014_00002.png,809,328,27,25,0.8158,1,Speed limit 30,0.7053,not in GTSRB,0
+round1,images/extra_val/Town10HD_clear_s6020_00037.png,469,333,18,17,0.2163,9,No passing,0.6866,background,0
+round1,images/extra_val/Town03_cloudy_s6011_00016.png,643,340,15,15,0.2267,1,Speed limit 30,0.6506,not in GTSRB,0
+round1,images/extra_val/Town02_night_s6004_00021.png,604,324,27,26,0.8043,1,Speed limit 30,0.6441,not in GTSRB,0
+round1,images/extra_val/Town03_night_s6014_00035.png,899,320,34,31,0.865,1,Speed limit 30,0.6408,not in GTSRB,0
+round1,images/extra_val/Town02_night_s6004_00020.png,1085,334,26,21,0.464,1,Speed limit 30,0.6398,not in GTSRB,0
+round1,images/extra_val/Town02_clear_s6000_00035.png,1137,148,142,171,0.4982,3,Speed limit 60,0.5912,background,0
+round1,images/extra_val/Town03_night_s6014_00038.png,19,176,43,45,0.1406,13,Yield,0.5907,background,0
+round1,images/extra_val/Town02_dusk_s6003_00006.png,708,333,20,22,0.7914,1,Speed limit 30,0.5559,not in GTSRB,0
+round1,images/extra_val/Town10HD_rain_s6022_00021.png,0,558,65,158,0.2085,16,Vehicles over 3.5 tons prohibited,0.5437,background,0
+round1,images/extra_val/Town02_dusk_s6003_00021.png,743,320,36,33,0.9045,1,Speed limit 30,0.5004,not in GTSRB,0
+round2,images/extra_val/Town02_clear_s6000_00028.png,1114,152,165,168,0.2566,1,Speed limit 30,0.948,background,0
+round2,images/extra_val/Town02_clear_s6000_00018.png,953,226,114,109,0.8682,1,Speed limit 30,0.9349,background,0
+round2,images/extra_val/Town02_cloudy_s6001_00031.png,986,212,125,119,0.8181,3,Speed limit 60,0.9292,background,0
+round2,images/extra_val/Town02_cloudy_s6001_00027.png,923,230,108,105,0.8359,3,Speed limit 60,0.9228,background,0
+round2,images/extra_val/Town02_rain_s6002_00012.png,1034,194,144,133,0.521,1,Speed limit 30,0.917,background,0
+round2,images/extra_val/Town10HD_dusk_s6023_00008.png,45,336,17,17,0.3212,13,Yield,0.9044,not in GTSRB,1
+round2,images/extra_val/Town02_clear_s6000_00001.png,916,244,98,93,0.9374,3,Speed limit 60,0.9033,background,0
+round2,images/extra_val/Town02_night_s6004_00023.png,1068,184,151,142,0.5739,3,Speed limit 60,0.9011,background,0
+round2,images/extra_val/Town02_night_s6004_00018.png,1039,199,137,130,0.6179,1,Speed limit 30,0.895,background,0
+round2,images/extra_val/Town10HD_rain_s6022_00007.png,1208,213,71,98,0.8107,14,Stop,0.884,background,0
+round2,images/extra_val/Town10HD_dusk_s6023_00007.png,75,337,17,15,0.5065,13,Yield,0.8801,not in GTSRB,1
+round2,images/extra_val/Town02_dusk_s6003_00005.png,964,221,114,112,0.8967,3,Speed limit 60,0.8656,background,0
+round2,images/extra_val/Town02_cloudy_s6001_00004.png,1243,300,37,49,0.8177,1,Speed limit 30,0.8483,background,0
+round2,images/extra_val/Town10HD_dusk_s6023_00006.png,104,339,14,13,0.2289,13,Yield,0.8284,not in GTSRB,1
+round2,images/extra_val/Town03_cloudy_s6011_00004.png,1225,288,55,55,0.852,3,Speed limit 60,0.8195,background,0
+round2,images/extra_val/Town03_night_s6014_00000.png,671,339,16,16,0.5285,1,Speed limit 30,0.8164,not in GTSRB,0
+round2,images/extra_val/Town10HD_clear_s6020_00032.png,52,335,16,17,0.378,13,Yield,0.8078,not in GTSRB,1
+round2,images/extra_val/Town03_dusk_s6013_00004.png,1262,286,17,55,0.4663,14,Stop,0.7896,background,0
+round2,images/extra_val/Town10HD_night_s6024_00005.png,1235,207,44,102,0.7617,14,Stop,0.7879,background,0
+round2,images/extra_val/Town03_night_s6014_00033.png,719,336,19,19,0.73,1,Speed limit 30,0.7853,not in GTSRB,0
+round2,images/extra_val/Town10HD_night_s6024_00014.png,68,337,17,16,0.3128,13,Yield,0.7793,not in GTSRB,1
+round2,images/extra_val/Town03_night_s6014_00001.png,728,335,19,20,0.7967,1,Speed limit 30,0.7784,not in GTSRB,0
+round2,images/extra_val/Town10HD_dusk_s6023_00037.png,79,338,15,14,0.276,13,Yield,0.7726,not in GTSRB,1
+round2,images/extra_val/Town03_clear_s6010_00037.png,722,335,19,19,0.77,1,Speed limit 30,0.7603,not in GTSRB,0
+round2,images/extra_val/Town10HD_dusk_s6023_00038.png,28,336,18,18,0.2046,13,Yield,0.7541,not in GTSRB,1
+round2,images/extra_val/Town10HD_night_s6024_00039.png,50,337,16,15,0.215,13,Yield,0.7425,not in GTSRB,1
+round2,images/extra_val/Town03_night_s6014_00034.png,790,330,25,23,0.8593,1,Speed limit 30,0.7383,not in GTSRB,0
+round2,images/extra_val/Town10HD_rain_s6022_00017.png,75,338,15,14,0.1047,13,Yield,0.7227,not in GTSRB,1
+round2,images/extra_val/Town10HD_cloudy_s6021_00036.png,83,338,14,13,0.257,13,Yield,0.7182,not in GTSRB,1
+round2,images/extra_val/Town03_night_s6014_00002.png,809,328,26,25,0.8462,1,Speed limit 30,0.7149,not in GTSRB,0
+round2,images/extra_val/Town10HD_cloudy_s6021_00005.png,1232,207,47,103,0.78,14,Stop,0.6967,background,0
+round2,images/extra_val/Town02_night_s6004_00020.png,1086,335,25,21,0.815,1,Speed limit 30,0.6951,not in GTSRB,0
+round2,images/extra_val/Town03_cloudy_s6011_00016.png,643,340,15,15,0.4634,1,Speed limit 30,0.6506,not in GTSRB,0
+round2,images/extra_val/Town02_night_s6004_00021.png,604,324,27,26,0.8381,1,Speed limit 30,0.6441,not in GTSRB,0
+round2,images/extra_val/Town03_night_s6014_00035.png,899,320,34,31,0.8547,1,Speed limit 30,0.6408,not in GTSRB,0
+round2,images/extra_val/Town03_rain_s6012_00008.png,723,335,19,19,0.7553,1,Speed limit 30,0.636,not in GTSRB,0
+round2,images/extra_val/Town10HD_clear_s6020_00015.png,496,339,17,14,0.1444,9,No passing,0.6251,background,0
+round2,images/extra_val/Town10HD_clear_s6020_00005.png,497,338,15,15,0.1421,9,No passing,0.6071,background,0
+round2,images/extra_val/Town10HD_clear_s6020_00037.png,470,334,16,17,0.1145,9,No passing,0.5894,background,0
+round2,images/extra_val/Town10HD_rain_s6022_00038.png,495,339,18,16,0.231,9,No passing,0.5609,background,0
+round2,images/extra_val/Town02_dusk_s6003_00006.png,708,333,20,22,0.7954,1,Speed limit 30,0.5559,not in GTSRB,0
+round2,images/extra_val/Town03_night_s6014_00003.png,925,318,38,33,0.9057,1,Speed limit 30,0.5498,not in GTSRB,0
+round2,images/extra_val/Town02_clear_s6000_00035.png,1144,153,136,166,0.5342,3,Speed limit 60,0.5327,background,0
+round2,images/extra_val/Town03_dusk_s6013_00036.png,774,331,24,22,0.862,1,Speed limit 30,0.519,not in GTSRB,0
