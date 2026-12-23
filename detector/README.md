@@ -23,6 +23,7 @@ Finds traffic signs in a full RGB frame (`detect`), then crops and names each on
 | `finetune_carla_colab.ipynb` | M2-07 | Runs round 1 on Colab. |
 | `prepare_round2.py`, `round2_untyped_review.csv` | M2-12 | Round 2 labels with typed signs only, and the verdict by eye for every untyped plate. |
 | `finetune_round2.py`, `round2_eval.py` | M2-12 | Round 2 training, and round 1 against round 2 on the acceptance rule. |
+| `speed.py` | M2-09 | Speed of the final pipeline with the tracker: detect, crop, classify, track. |
 | `experiments_colab.ipynb` | M2-04 | Runs `experiments.py` on Colab and keeps the results on Google Drive. |
 
 ## Data setup
@@ -453,6 +454,32 @@ python -m detector.round2_eval                    # round 1 against round 2
 - These numbers use the classifier `best_carla.pt`, as the rule says. The final classifier is now `best_carla_v2.pt` (M1-08), which was trained to reject speed limits 40 and 90. Round 2 was not measured with it here.
 
 **`extra_val` is no longer a blind test.** The gaps were found on it and it helped to choose the epoch of round 2, so the round 2 numbers above are slightly optimistic. Town01 (`extra_test`) and Town15 (`carla_full` test) were not opened. They are for M3-12, where round 2 is measured only as a comparison. There is no round 3.
+
+## Final speed of the pipeline (M2-09)
+
+**Result: 16.1 ms per frame, or 62 frames per second,** for the final models with the tracker on an NVIDIA GeForce RTX 3050 Laptop GPU (4 GB). Measured by Member 1, because the GPU is in his laptop.
+
+```
+python -m detector.speed --detector detector/weights/best_carla_r1.pt --classifier classifier/weights/best.pt --extra ../datasets/carla_extra/carla_extra
+```
+
+The script checks the md5 of both files: the detector must be `best_carla_r1.pt` and the classifier `best_carla_v2.pt`. It stops if the laptop runs on battery.
+
+**How it was measured.** The real `run_pipeline()` and `Tracker.update()`, one frame at a time. 300 frames of 1280 x 720 from the 15 drives of `extra_val`, passed 3 times (900 measurements), detector at 1280 px, thresholds 0.10 and 0.50, enhancement off. The first 50 frames were a warm-up and are not counted. Files: `report/results/m2_speed.csv` (summary), `m2_speed_frames.csv` (every frame), `report/figures/m2_speed.png`.
+
+| Stage | Mean (ms) | Median (ms) | 95% of frames under (ms) |
+|---|---|---|---|
+| Detect (YOLO11n) | 14.93 | 14.73 | 16.41 |
+| Classify (SmallCNN, all crops in one batch) | 1.09 | 1.18 | 2.18 |
+| Cutting crops | 0.01 | 0.01 | 0.02 |
+| Track | 0.04 | 0.04 | 0.05 |
+| **Total** | **16.06** | **16.04** | **18.06** |
+
+- **The detector takes 93% of the time.** The classifier and the tracker cost almost nothing.
+- **More signs cost little:** 14.4 ms for a frame without a detected sign, 16.6 ms with one, 17.0 ms with two or more.
+- **Stable:** the three passes gave 16.0, 16.1 and 16.2 ms. All 900 measurements were under 50 ms, the time of one frame at 20 FPS.
+
+**What this number does not include:** reading images from disk, the CARLA simulator, drawing and writing the video. The live demo is therefore slower than 62 FPS. Speeds from other machines or earlier issues (M3-07, M2-07) were measured in another way and should not be compared with it.
 
 ## Weights
 
