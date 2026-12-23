@@ -2,6 +2,8 @@
 
 Finds traffic signs in a full RGB frame (`detect`), then crops and names each one with the classifier (`run_pipeline`).
 
+> **Final models of the project: detector `best_carla_r1.pt` (M2-07), classifier `best_carla_v2.pt` (M1-08).** The sections are in the order of the work. In M2-04 to M2-08, "final detector" means `best_n1280.pt` and "final classifier" means `best_carla.pt`, the best models at that time.
+
 ## Files
 
 | File | Issue | What it does |

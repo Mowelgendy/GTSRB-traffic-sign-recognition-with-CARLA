@@ -164,7 +164,7 @@ Files in `Classifier/`, each about 3.3 MB:
 |---|---|---|
 | `best_carla_v2.pt` | `ft_unknown`: the `ft_carla_cure_synth` recipe plus speed limits 40 and 90 as "unknown" (M1-08, last section) | **Final classifier for the pipeline and the live demo.** md5 `6e317ca80ae05ce30b6fd11365a3cf73`. Save it as `classifier/weights/best.pt`. |
 | `best_carla.pt` | `ft_carla_cure_synth` (fine-tuned for CARLA, see below) | The classifier before M1-08. It read 17% of the speed limit 90 plates as a sign (mostly speed limit 30). Kept for comparison. md5 `52956d1dd301c16476a051d5d22d4479`. |
-| `best.pt` | `opt_adam` (GTSRB only, 99.73% validation) | Reference for the GTSRB-only numbers (M1-06). Keep it as `classifier/weights/best_gtsrb.pt` if you want to compare. |
+| `best.pt` | `opt_adam` (GTSRB only, 99.73% validation) | Reference for the GTSRB-only numbers (M1-06). Keep it as `classifier/weights/best_gtsrb.pt`. **`finetune.py` starts from this file**, not from `best.pt`. |
 
 The same Drive folder also has `Detector/` (Member 2) and `Carla data/` (Member 3).
 

@@ -1,6 +1,6 @@
 """Fine-tune the finished classifier on GTSRB + CURE-TSR + CARLA crops (extra work, Phase 3 prep).
 
-Starts from classifier/weights/best.pt (the `opt_adam` model), NOT from scratch, with a low
+Starts from classifier/weights/best_gtsrb.pt (the `opt_adam` model, GTSRB only), NOT from scratch, with a low
 learning rate, so it learns blur, rain, darkness and CARLA-style signs without forgetting GTSRB.
 
   python -m classifier.finetune --name ft_cure --cure-raw ../datasets/CURE-TSR_raw
@@ -262,7 +262,8 @@ def plot_sources(history, start, best_epoch, path: Path, title: str, unknown_sta
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--name", required=True)
-    p.add_argument("--init", type=Path, default=Path(__file__).resolve().parent / "weights" / "best.pt")
+    p.add_argument("--init", type=Path, default=Path(__file__).resolve().parent / "weights" / "best_gtsrb.pt",
+                   help="start weights (default: classifier/weights/best_gtsrb.pt, called Classifier/best.pt on the Drive)")
     p.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="GTSRB folder")
     p.add_argument("--cure-raw", type=Path, default=None, help="CURE-TSR_raw folder (omit: no CURE)")
     p.add_argument("--cure-manifest", type=Path, default=Path("data/manifests/cure_tsr_manifest.csv"))
