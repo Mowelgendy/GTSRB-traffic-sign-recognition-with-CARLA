@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -222,16 +223,19 @@ def eval_loss_acc(model, x, y, device, use_amp):
     return run_epoch(model, loader, nn.CrossEntropyLoss(), device, use_amp=use_amp)
 
 
-def plot_sources(history, start, best_epoch, path: Path, title: str) -> None:
+def plot_sources(history, start, best_epoch, path: Path, title: str, unknown_start=None) -> None:
     """Left: training loss + validation loss of every source. Right: validation accuracy of every source.
     Epoch 0 = the model before fine-tuning. Training loss uses label smoothing, so it sits above the
-    validation losses; compare the shapes, not the heights."""
+    validation losses; compare the shapes, not the heights. With --unknown a third panel shows how many
+    held-out speed limit 40 and 90 crops still get a confidence of 0.50 or more (lower is better)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     sources = list(start["acc"])
     ep = [0] + [h["epoch"] for h in history]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.6))
+    has_unk = any(h.get("unknown_holdout") for h in history)
+    fig, axes = plt.subplots(1, 3 if has_unk else 2, figsize=(18.5 if has_unk else 12.5, 4.6))
+    a1, a2 = axes[0], axes[1]
     a1.plot([h["epoch"] for h in history], [h["train_loss"] for h in history], "k--", marker="o",
             label="train (label smoothing)")
     for i, k in enumerate(sources):
@@ -243,6 +247,15 @@ def plot_sources(history, start, best_epoch, path: Path, title: str) -> None:
             ax.axvline(best_epoch, color="gray", ls=":", label=f"best epoch ({best_epoch})")
         ax.set_xlabel("epoch (0 = before fine-tuning)"); ax.set_ylabel(yl); ax.set_title(t); ax.grid(alpha=.25)
         ax.legend(fontsize=8)
+    if has_unk:
+        a3 = axes[2]
+        pts = ([(0, 100 * unknown_start[0])] if unknown_start else []) + [(h["epoch"], 100 * h["unknown_holdout"][0]) for h in history]
+        a3.plot([x for x, _ in pts], [y for _, y in pts], marker="o", color="C3", label="held-out 40/90 with confidence >= 0.50")
+        a3.axhline(10, color="k", ls="--", lw=1, label="limit of the rule (10%)")
+        if best_epoch:
+            a3.axvline(best_epoch, color="gray", ls=":", label=f"best epoch ({best_epoch})")
+        a3.set_xlabel("epoch (0 = before fine-tuning)"); a3.set_ylabel("% of held-out 40/90 crops")
+        a3.set_title("Speed limits 40 and 90 (held-out town)"); a3.grid(alpha=.25); a3.legend(fontsize=8)
     fig.suptitle(title); fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
@@ -270,6 +283,8 @@ def main() -> None:
     p.add_argument("--unknown-holdout", default="Town05", metavar="TOWN", help="town whose 40/90 crops are never trained on (default Town05)")
     p.add_argument("--unknown-weight", type=float, default=1.0, help="weight of the unknown part of the loss (default 1.0)")
     p.add_argument("--unknown-min-width", type=int, default=16, help="only unknown crops this wide or wider (default 16)")
+    p.add_argument("--figure", type=Path, default=None, metavar="PNG",
+                   help="also save the training graph here, e.g. report/figures/m1_unknown_training.png")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--batch-size", type=int, default=128)
@@ -381,11 +396,16 @@ def main() -> None:
 
     result = dict(name=a.name, config={k: str(x) if isinstance(x, Path) else x for k, x in vars(a).items()},
                   device=str(device), sizes=counts, before=start_val, before_loss=start_loss, best_epoch=best_epoch, best_score=best,
+                  unknown_before=(list(up0) if hold_x is not None else None),
                   saved=bool(best_epoch), train_seconds=time.time() - t_start, history=history)
     (out_dir / "metrics.json").write_text(json.dumps(result, indent=2))
     if history:
         plot_sources(history, {"acc": start_val, "loss": start_loss}, best_epoch, out_dir / "curves.png",
-                     f"{a.name} (fine-tune, Adam lr {a.lr})")
+                     f"{a.name} (fine-tune, Adam lr {a.lr})", up0 if hold_x is not None else None)
+        if a.figure:
+            a.figure.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(out_dir / "curves.png", a.figure)
+            print("graph also saved in", a.figure)
     if not best_epoch:
         print("WARNING: no checkpoint saved (GTSRB validation never reached --min-gtsrb).")
     print(f"best score {best:.4f} at epoch {best_epoch} | saved in {out_dir}")
