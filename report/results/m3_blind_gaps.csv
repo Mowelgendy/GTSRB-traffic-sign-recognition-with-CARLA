@@ -1,0 +1,24 @@
+decides,detector,classifier,gap,group,boxes,value,rule,detector_md5,classifier_md5
+comparison only,baseline,,detector gap (M2-12),shape: rectangle,37,recall 0.0,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),shape: unknown,37,recall 0.0541,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),sign type: 30,162,recall 0.7407,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),sign type: 90,82,recall 0.8415,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),sign type: untyped,37,recall 0.0541,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),weather: clear,93,recall 0.8387,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),weather: cloudy,99,recall 0.7677,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),weather: rain,87,recall 0.8046,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),weather: dusk,97,recall 0.7835,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),weather: night,93,recall 0.7957,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),distance: 10-20 m,249,recall 0.8032,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+comparison only,baseline,,detector gap (M2-12),distance: 20-30 m,146,recall 0.7466,"at least 30 boxes, recall below 0.90",747c6d7075fd54bee6b5d65d070c4dbd,
+yes,round1,,detector gap (M2-12),shape: rectangle,37,recall 0.7838,"at least 30 boxes, recall below 0.90",2e3609a303cd8010901f325a0d818cc9,
+yes,round1,,detector gap (M2-12),shape: unknown,37,recall 0.1892,"at least 30 boxes, recall below 0.90",2e3609a303cd8010901f325a0d818cc9,
+yes,round1,,detector gap (M2-12),sign type: untyped,37,recall 0.1892,"at least 30 boxes, recall below 0.90",2e3609a303cd8010901f325a0d818cc9,
+yes,round1,,detector gap (M2-12),weather: cloudy,99,recall 0.899,"at least 30 boxes, recall below 0.90",2e3609a303cd8010901f325a0d818cc9,
+yes,round1,,detector gap (M2-12),weather: rain,87,recall 0.8966,"at least 30 boxes, recall below 0.90",2e3609a303cd8010901f325a0d818cc9,
+yes,round1,,detector gap (M2-12),distance: 10-20 m,249,recall 0.8956,"at least 30 boxes, recall below 0.90",2e3609a303cd8010901f325a0d818cc9,
+comparison only,baseline,best_gtsrb,classifier gap (M1-08),class: 3 Speed limit 60 (round),76,accuracy on found 0.1447,"at least 30 found boxes, accuracy below 0.95",747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+comparison only,round1,best_gtsrb,classifier gap (M1-08),class: 1 Speed limit 30 (round),125,accuracy on found 0.888,"at least 30 found boxes, accuracy below 0.95",2e3609a303cd8010901f325a0d818cc9,85543bf6381b9d76533a50900ef12adf
+comparison only,round1,best_gtsrb,classifier gap (M1-08),class: 3 Speed limit 60 (round),76,accuracy on found 0.0395,"at least 30 found boxes, accuracy below 0.95",2e3609a303cd8010901f325a0d818cc9,85543bf6381b9d76533a50900ef12adf
+comparison only,baseline,best_carla,classifier gap (M1-08),speed limits 40 and 90,69,0.1159 read as a GTSRB class with confidence >= 0.50,at least 5% of the found unknown plates,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+yes,round1,best_carla,classifier gap (M1-08),speed limits 40 and 90,76,0.1447 read as a GTSRB class with confidence >= 0.50,at least 5% of the found unknown plates,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479

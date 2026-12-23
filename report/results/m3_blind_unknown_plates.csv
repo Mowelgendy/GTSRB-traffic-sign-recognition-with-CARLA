@@ -1,0 +1,17 @@
+detector,classifier,size,plates,label_boxes,found,read_as_gtsrb_conf_ge_050,share_of_found,gap,top_classes,conf_0.00_0.25,conf_0.25_0.50,conf_0.50_0.75,conf_0.75_0.90,conf_0.90_1.00,detector_md5,classifier_md5
+baseline,best_carla,16+ px,speed limits 40 and 90,82,69,8,0.1159,classifier gap,Speed limit 30 8,43,18,6,2,0,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+baseline,best_carla,16+ px,plates without a type,37,2,2,1.0,,Yield 2,0,0,0,1,1,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+baseline,best_carla,8-15 px,speed limits 40 and 90,13,0,0,,,,0,0,0,0,0,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+baseline,best_carla,8-15 px,plates without a type,96,1,1,1.0,,Yield 1,0,0,0,1,0,747c6d7075fd54bee6b5d65d070c4dbd,52956d1dd301c16476a051d5d22d4479
+baseline,best_gtsrb,16+ px,speed limits 40 and 90,82,69,0,0.0,,,58,11,0,0,0,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+baseline,best_gtsrb,16+ px,plates without a type,37,2,2,1.0,,Yield 2,0,0,0,2,0,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+baseline,best_gtsrb,8-15 px,speed limits 40 and 90,13,0,0,,,,0,0,0,0,0,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+baseline,best_gtsrb,8-15 px,plates without a type,96,1,1,1.0,,Yield 1,0,0,0,1,0,747c6d7075fd54bee6b5d65d070c4dbd,85543bf6381b9d76533a50900ef12adf
+round1,best_carla,16+ px,speed limits 40 and 90,82,76,11,0.1447,classifier gap,Speed limit 30 11,29,36,8,3,0,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,16+ px,plates without a type,37,7,2,0.2857,,Yield 2,1,4,0,1,1,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,speed limits 40 and 90,13,1,0,0.0,,,0,1,0,0,0,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_carla,8-15 px,plates without a type,96,3,2,0.6667,,Yield 2,0,1,0,2,0,2e3609a303cd8010901f325a0d818cc9,52956d1dd301c16476a051d5d22d4479
+round1,best_gtsrb,16+ px,speed limits 40 and 90,82,76,0,0.0,,,65,11,0,0,0,2e3609a303cd8010901f325a0d818cc9,85543bf6381b9d76533a50900ef12adf
+round1,best_gtsrb,16+ px,plates without a type,37,7,2,0.2857,,Yield 2,5,0,0,2,0,2e3609a303cd8010901f325a0d818cc9,85543bf6381b9d76533a50900ef12adf
+round1,best_gtsrb,8-15 px,speed limits 40 and 90,13,1,0,0.0,,,1,0,0,0,0,2e3609a303cd8010901f325a0d818cc9,85543bf6381b9d76533a50900ef12adf
+round1,best_gtsrb,8-15 px,plates without a type,96,3,3,1.0,,Yield 3,0,0,1,1,1,2e3609a303cd8010901f325a0d818cc9,85543bf6381b9d76533a50900ef12adf
