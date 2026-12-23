@@ -1,5 +1,7 @@
 # Classifier (Member 1)
 
+> Files of single experiments that this page mentions (`m1_*.json`, `m1_curves_*`, `m1_cure_*`, validation figures, figures of `ft_carla_cure_synth`) are in the branch [`main`](https://github.com/Mowelgendy/GTSRB-traffic-sign-recognition-with-CARLA/tree/main). This branch keeps the final ones.
+
 Names a traffic sign from a crop. Input: RGB crop, any size. Output: GTSRB class id (0 to 42) and a confidence.
 
 ## Files

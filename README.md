@@ -192,7 +192,9 @@ Rules written **before** the results: [blind towns](report/m3_blind_decision_rul
 | `report/` | Chapters, figures, result tables, rules written before the tests | All |
 | `tools/` | Setup check | All |
 
-Every result table is in `report/results/`, and the README of each folder explains how to repeat each step.
+The README of each folder explains how to repeat each step.
+
+> This is the clean final version (`master`). The branch [`main`](https://github.com/Mowelgendy/GTSRB-traffic-sign-recognition-with-CARLA/tree/main) has the complete history, with the figures and tables of every experiment.
 
 ## Data
 
