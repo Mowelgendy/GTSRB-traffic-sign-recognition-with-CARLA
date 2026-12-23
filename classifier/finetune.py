@@ -14,6 +14,11 @@ Rules (same as the rest of the project):
     GTSRB can never become best.pt.
   * the best epoch is chosen by the mean accuracy over the validation sources that have at least
     --min-val images (the tiny CARLA sample is reported but does not decide).
+  * --unknown (M1-08): crops of speed limits 40 and 90, which are not GTSRB classes, are trained with a
+    uniform target over all classes, so the model stays unsure and the pipeline stays silent on them.
+    The crops of one town (--unknown-holdout) are never trained on; each epoch prints how many of them
+    still get a confidence of 0.50 or more (for the log only, it does not choose the epoch).
+    Rule and acceptance: report/m1_unknown_decision_rule.md.
 Outputs: classifier/runs/<name>/best.pt, metrics.json, curves.png (training loss + validation loss and
 accuracy for every validation source) (best.pt is never copied to
 classifier/weights/ by this script).
@@ -23,6 +28,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -31,6 +37,7 @@ import numpy as np
 import pandas as pd
 import torch
 from PIL import Image
+import torch.nn.functional as F
 from torch import nn
 from torch.utils.data import ConcatDataset, DataLoader
 
@@ -146,6 +153,62 @@ def load_carla_town(root: Path, holdout: str, cache_dir: Path):
     return out
 
 
+def load_unknown(root: Path, holdout: str, cache_dir: Path, min_width: int):
+    """Crops of speed limits 40 and 90 of carla_extra extra_train (not GTSRB classes), min_width px or more.
+    Returns (train crops, held-out crops, held-out town). The held-out town is never trained on.
+    extra_val and extra_test are never read here."""
+    b = pd.read_csv(root / "boxes.csv")
+    b = b[(b.split == "extra_train") & b.type_id.isin(["traffic.speed_limit.40", "traffic.speed_limit.90"])
+          & (b.box_w >= min_width) & b.crop_path.fillna("").str.startswith("crops/not_in_gtsrb/")]
+    if holdout not in set(b["map"]):
+        raise SystemExit(f"town {holdout} has no 40/90 crops; towns: {sorted(set(b['map']))}")
+    out = []
+    for name, d in (("train", b[b["map"] != holdout]), ("hold", b[b["map"] == holdout])):
+        d = d.sort_values("crop_path").reset_index(drop=True)
+        paths = list(d.crop_path)
+        def loader(paths=paths):
+            x = np.stack([_resize(np.asarray(Image.open(root / p).convert("RGB"))) for p in paths])
+            return x, np.full(len(paths), -1, dtype=np.int64)
+        x, _ = _cached(paths, str(root), loader, cache_dir, f"unknown_{holdout}_{name}_w{min_width}")
+        out.append(x)
+    return out[0], out[1]
+
+
+class UnknownAwareLoss(nn.Module):
+    """Cross-entropy with label smoothing for the known crops (label >= 0). Crops with label -1 (speed
+    limits 40 and 90) get a uniform target over all classes, scaled by `weight`: the model learns to be
+    unsure on them. Without any -1 label this is the same as nn.CrossEntropyLoss(label_smoothing)."""
+
+    def __init__(self, label_smoothing: float, weight: float):
+        super().__init__()
+        self.ls, self.w = label_smoothing, weight
+
+    def forward(self, logits, y):
+        logits = logits.float()
+        unk = y < 0
+        known = ~unk
+        total = logits.sum() * 0.0
+        if known.any():
+            total = total + F.cross_entropy(logits[known], y[known], label_smoothing=self.ls, reduction="sum")
+        if unk.any():
+            total = total + self.w * (-torch.log_softmax(logits[unk], dim=1).mean(dim=1)).sum()
+        return total / len(y)
+
+
+@torch.no_grad()
+def unknown_pass(model, x, device, use_amp):
+    """Held-out 40/90 crops: (share with a confidence of 0.50 or more, mean confidence). Lower is better."""
+    model.eval()
+    conf = []
+    for i in range(0, len(x), 256):
+        t = torch.from_numpy(x[i:i + 256]).permute(0, 3, 1, 2).float().div(255.0).to(device)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
+            p = torch.softmax(model(t).float(), dim=1)
+        conf.append(p.max(dim=1).values.cpu())
+    c = torch.cat(conf).numpy()
+    return float((c >= 0.5).mean()), float(c.mean())
+
+
 def load_gtsrb(root: Path):
     if not (SPLIT_DIR / "train.csv").exists():
         build_splits(root)
@@ -160,16 +223,19 @@ def eval_loss_acc(model, x, y, device, use_amp):
     return run_epoch(model, loader, nn.CrossEntropyLoss(), device, use_amp=use_amp)
 
 
-def plot_sources(history, start, best_epoch, path: Path, title: str) -> None:
+def plot_sources(history, start, best_epoch, path: Path, title: str, unknown_start=None) -> None:
     """Left: training loss + validation loss of every source. Right: validation accuracy of every source.
     Epoch 0 = the model before fine-tuning. Training loss uses label smoothing, so it sits above the
-    validation losses; compare the shapes, not the heights."""
+    validation losses; compare the shapes, not the heights. With --unknown a third panel shows how many
+    held-out speed limit 40 and 90 crops still get a confidence of 0.50 or more (lower is better)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     sources = list(start["acc"])
     ep = [0] + [h["epoch"] for h in history]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.6))
+    has_unk = any(h.get("unknown_holdout") for h in history)
+    fig, axes = plt.subplots(1, 3 if has_unk else 2, figsize=(18.5 if has_unk else 12.5, 4.6))
+    a1, a2 = axes[0], axes[1]
     a1.plot([h["epoch"] for h in history], [h["train_loss"] for h in history], "k--", marker="o",
             label="train (label smoothing)")
     for i, k in enumerate(sources):
@@ -181,6 +247,15 @@ def plot_sources(history, start, best_epoch, path: Path, title: str) -> None:
             ax.axvline(best_epoch, color="gray", ls=":", label=f"best epoch ({best_epoch})")
         ax.set_xlabel("epoch (0 = before fine-tuning)"); ax.set_ylabel(yl); ax.set_title(t); ax.grid(alpha=.25)
         ax.legend(fontsize=8)
+    if has_unk:
+        a3 = axes[2]
+        pts = ([(0, 100 * unknown_start[0])] if unknown_start else []) + [(h["epoch"], 100 * h["unknown_holdout"][0]) for h in history]
+        a3.plot([x for x, _ in pts], [y for _, y in pts], marker="o", color="C3", label="held-out 40/90 with confidence >= 0.50")
+        a3.axhline(10, color="k", ls="--", lw=1, label="limit of the rule (10%)")
+        if best_epoch:
+            a3.axvline(best_epoch, color="gray", ls=":", label=f"best epoch ({best_epoch})")
+        a3.set_xlabel("epoch (0 = before fine-tuning)"); a3.set_ylabel("% of held-out 40/90 crops")
+        a3.set_title("Speed limits 40 and 90 (held-out town)"); a3.grid(alpha=.25); a3.legend(fontsize=8)
     fig.suptitle(title); fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
@@ -202,7 +277,14 @@ def main() -> None:
     p.add_argument("--synth", type=Path, default=None,
                    help="synthetic plates .npz from dataprep.synth_plates (TRAINING only, never used for validation)")
     p.add_argument("--synth-repeat", type=int, default=1, help="repeat the synthetic plates this many times")
-    p.add_argument("--carla-repeat", type=int, default=3, help="repeat CARLA train crops this many times")
+    p.add_argument("--carla-repeat", type=int, default=3, help="repeat CARLA train crops this many times (also the unknown crops)")
+    p.add_argument("--unknown", type=Path, default=None, metavar="CARLA_EXTRA",
+                   help="carla_extra folder: train its speed limit 40 and 90 crops (not GTSRB classes) with a uniform target (M1-08)")
+    p.add_argument("--unknown-holdout", default="Town05", metavar="TOWN", help="town whose 40/90 crops are never trained on (default Town05)")
+    p.add_argument("--unknown-weight", type=float, default=1.0, help="weight of the unknown part of the loss (default 1.0)")
+    p.add_argument("--unknown-min-width", type=int, default=16, help="only unknown crops this wide or wider (default 16)")
+    p.add_argument("--figure", type=Path, default=None, metavar="PNG",
+                   help="also save the training graph here, e.g. report/figures/m1_unknown_training.png")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--batch-size", type=int, default=128)
@@ -246,6 +328,13 @@ def main() -> None:
     if a.synth:
         zs = np.load(a.synth)
         train_sets += [(zs["x"], zs["y"])] * a.synth_repeat; counts["synth_train"] = len(zs["y"])
+    hold_x = None
+    if a.unknown:
+        xu, hold_x = load_unknown(a.unknown, a.unknown_holdout, cache, a.unknown_min_width)
+        train_sets += [(xu, np.full(len(xu), -1, dtype=np.int64))] * a.carla_repeat
+        counts["unknown_train"] = len(xu); counts["unknown_holdout"] = len(hold_x)
+        print(f"unknown crops (speed limits 40 and 90, {a.unknown_min_width} px or more): train {len(xu)}, "
+              f"held out ({a.unknown_holdout}) {len(hold_x)}")
     counts.update({f"val_{k}": len(v[1]) for k, v in val_sets.items()})
     print("sizes:", counts, flush=True)
 
@@ -257,7 +346,8 @@ def main() -> None:
     ckpt = torch.load(a.init, map_location=device)
     model = build_model(ckpt["model_name"], dropout=ckpt.get("dropout", 0.3), pretrained=False)
     model.load_state_dict(ckpt["state_dict"]); model.to(device)
-    criterion = nn.CrossEntropyLoss(label_smoothing=a.label_smoothing)
+    criterion = (UnknownAwareLoss(a.label_smoothing, a.unknown_weight) if a.unknown
+                 else nn.CrossEntropyLoss(label_smoothing=a.label_smoothing))
     opt = make_optimizer("adam", model.parameters(), a.lr, None)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=a.epochs)
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
@@ -275,16 +365,20 @@ def main() -> None:
     start_val, start_loss = val_all()
     print("before fine-tuning: acc", {k: round(v, 4) for k, v in start_val.items()},
           "loss", {k: round(v, 4) for k, v in start_loss.items()}, f"score {score(start_val):.4f}", flush=True)
+    if hold_x is not None:
+        up0 = unknown_pass(model, hold_x, device, use_amp)
+        print(f"before fine-tuning: held-out 40/90 with confidence >= 0.50: {up0[0]:.3f} (mean confidence {up0[1]:.3f})", flush=True)
     history, best, best_epoch, bad = [], -1.0, 0, 0
     t_start = time.time()
     for epoch in range(1, a.epochs + 1):
         t0 = time.time()
         tr_loss, tr_acc = run_epoch(model, loader, criterion, device, opt, scaler, use_amp)
         v, vl = val_all(); sc = score(v); lr = opt.param_groups[0]["lr"]; sched.step()
+        up = unknown_pass(model, hold_x, device, use_amp) if hold_x is not None else None
         eligible = v["gtsrb"] >= a.min_gtsrb
         improved = eligible and sc > best
         history.append(dict(epoch=epoch, train_loss=tr_loss, train_acc=tr_acc, val=v, val_loss_by_source=vl,
-                            score=sc, lr=lr, eligible=eligible, seconds=time.time() - t0))
+                            score=sc, lr=lr, eligible=eligible, unknown_holdout=up, seconds=time.time() - t0))
         if improved:
             best, best_epoch, bad = sc, epoch, 0
             torch.save({"model_name": ckpt["model_name"], "dropout": ckpt.get("dropout", 0.3),
@@ -295,17 +389,23 @@ def main() -> None:
         print(f"epoch {epoch:2d}/{a.epochs} | train loss {tr_loss:.4f} | val " +
               " ".join(f"{k} {x:.4f}" for k, x in v.items()) + " | val loss " +
               " ".join(f"{k} {x:.3f}" for k, x in vl.items()) + f" | score {sc:.4f}" +
+              (f" | held-out 40/90 conf>=0.5: {up[0]:.3f}" if up else "") +
               ("" if eligible else f" | GTSRB below {a.min_gtsrb}: not saved") + (" *best*" if improved else ""), flush=True)
         if bad >= a.patience:
             print(f"early stop: no improvement for {a.patience} epochs"); break
 
     result = dict(name=a.name, config={k: str(x) if isinstance(x, Path) else x for k, x in vars(a).items()},
                   device=str(device), sizes=counts, before=start_val, before_loss=start_loss, best_epoch=best_epoch, best_score=best,
+                  unknown_before=(list(up0) if hold_x is not None else None),
                   saved=bool(best_epoch), train_seconds=time.time() - t_start, history=history)
     (out_dir / "metrics.json").write_text(json.dumps(result, indent=2))
     if history:
         plot_sources(history, {"acc": start_val, "loss": start_loss}, best_epoch, out_dir / "curves.png",
-                     f"{a.name} (fine-tune, Adam lr {a.lr})")
+                     f"{a.name} (fine-tune, Adam lr {a.lr})", up0 if hold_x is not None else None)
+        if a.figure:
+            a.figure.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(out_dir / "curves.png", a.figure)
+            print("graph also saved in", a.figure)
     if not best_epoch:
         print("WARNING: no checkpoint saved (GTSRB validation never reached --min-gtsrb).")
     print(f"best score {best:.4f} at epoch {best_epoch} | saved in {out_dir}")

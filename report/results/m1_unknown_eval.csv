@@ -1,0 +1,29 @@
+# baseline best.pt md5 52956d1dd301c16476a051d5d22d4479; new best.pt md5 6e317ca80ae05ce30b6fd11365a3cf73; pass = confidence >= 0.5 (any class); read = right class and confidence >= 0.5
+set,group,n,baseline,new,metric
+extra_val unknown 40/90,all,82,0.1707,0.0,pass
+extra_val unknown 40/90,weather clear,18,0.1111,0.0,pass
+extra_val unknown 40/90,printed 90,82,0.1707,0.0,pass
+extra_val unknown 40/90,weather cloudy,15,0.0667,0.0,pass
+extra_val unknown 40/90,weather dusk,20,0.05,0.0,pass
+extra_val unknown 40/90,weather night,15,0.6,0.0,pass
+extra_val unknown 40/90,weather rain,14,0.0714,0.0,pass
+held-out Town05 unknown 40/90,all,58,0.4483,0.0,pass
+held-out Town05 unknown 40/90,weather clear,15,0.4,0.0,pass
+held-out Town05 unknown 40/90,printed 40,43,0.5814,0.0,pass
+held-out Town05 unknown 40/90,printed 90,15,0.0667,0.0,pass
+held-out Town05 unknown 40/90,weather cloudy,9,0.4444,0.0,pass
+held-out Town05 unknown 40/90,weather dusk,10,0.6,0.0,pass
+held-out Town05 unknown 40/90,weather night,10,0.5,0.0,pass
+held-out Town05 unknown 40/90,weather rain,14,0.3571,0.0,pass
+extra_val known 30/60/stop,all,350,0.9886,0.9886,read
+extra_val known 30/60/stop,class 3 round,76,0.9737,0.9737,read
+extra_val known 30/60/stop,class 1 round,125,0.992,0.992,read
+extra_val known 30/60/stop,class 1 rectangle,37,0.973,0.973,read
+extra_val known 30/60/stop,class 14 octagon,112,1.0,1.0,read
+carla_full val known,all,247,0.9838,0.9879,read
+carla_full val known,class 1 round,33,0.9091,0.9394,read
+carla_full val known,class 3 rectangle,31,1.0,1.0,read
+carla_full val known,class 3 round,50,1.0,1.0,read
+carla_full val known,class 1 rectangle,37,1.0,1.0,read
+carla_full val known,class 14 octagon,56,1.0,1.0,read
+carla_full val known,class 13 triangle,40,0.975,0.975,read

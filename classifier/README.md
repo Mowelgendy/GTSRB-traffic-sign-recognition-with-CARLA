@@ -158,18 +158,19 @@ Validation set, final model (baseline 99.73%, 7,830 images). The thresholds are 
 
 Shared Drive folder: https://drive.google.com/drive/folders/1KQEfQ0OXF5Id-ErJ451UJvRxITddxqTJ?usp=drive_link
 
-Files in `Classifier/`, both about 3.3 MB:
+Files in `Classifier/`, each about 3.3 MB:
 
 | File | Model | Use |
 |---|---|---|
-| `best_carla.pt` | `ft_carla_cure_synth` (fine-tuned for CARLA, see below) | **Final classifier for the pipeline and the live demo.** Save it as `classifier/weights/best.pt`. |
+| `best_carla_v2.pt` | `ft_unknown`: the `ft_carla_cure_synth` recipe plus speed limits 40 and 90 as "unknown" (M1-08, last section) | **Final classifier for the pipeline and the live demo.** md5 `6e317ca80ae05ce30b6fd11365a3cf73`. Save it as `classifier/weights/best.pt`. |
+| `best_carla.pt` | `ft_carla_cure_synth` (fine-tuned for CARLA, see below) | The classifier before M1-08. It read 17% of the speed limit 90 plates as a sign (mostly speed limit 30). Kept for comparison. md5 `52956d1dd301c16476a051d5d22d4479`. |
 | `best.pt` | `opt_adam` (GTSRB only, 99.73% validation) | Reference for the GTSRB-only numbers (M1-06). Keep it as `classifier/weights/best_gtsrb.pt` if you want to compare. |
 
 The same Drive folder also has `Detector/` (Member 2) and `Carla data/` (Member 3).
 
 ## Extra: CURE-TSR, CARLA crops and the final classifier
 
-Scripts and CURE-TSR results are in [`dataprep/README.md`](../dataprep/README.md). This section is the result: the classifier that goes into the CARLA pipeline.
+Scripts and CURE-TSR results are in [`dataprep/README.md`](../dataprep/README.md). This section is the result: the classifier that went into the CARLA pipeline. Since M1-08 the final classifier is `best_carla_v2.pt` (last section); the numbers below are for the one before it.
 
 ### What was done
 
@@ -244,3 +245,37 @@ python -m dataprep.eval_carla --carla ../datasets/carla_full --weights classifie
 ```
 
 The last command reads all splits; for the test split look at it only once, after the model is chosen. CARLA dataset reference: zip MD5 `DEC3873ED5AF939D6ADF80B94C4AA15F` (2,100 frames, 1,591 crops).
+
+## M1-08: speed limits 40 and 90 must not be read as 30
+
+**Problem.** M3-08 measured the pipeline on towns no model had seen. 11 of 76 plates of speed limit 90 that the detector found were read as speed limit 30 (14.5%; limit 5%), with confidence 0.50 to 0.85, and 8 of the 11 were at night. Speed limits 40 and 90 are not GTSRB classes, so the pipeline should stay silent on them. The GTSRB-only classifier is not a solution: it never reads them as a sign, but it reads only 3 of 76 speed limit 60 signs in CARLA.
+
+**Method.** The rule was committed before the training (`report/m1_unknown_decision_rule.md`). Same recipe as `ft_carla_cure_synth` (same start weights, data, seed 42, 10 epochs), plus the 238 crops of speed limits 40 and 90 of `carla_extra` extra_train (16 px or more). For these crops the target is uniform over the 43 classes, so the model learns to be unsure. No class was added and `common/` is not changed. All 58 crops of Town05 were held out. The epoch was chosen as before (best mean validation score); extra_val and Town05 were not used to choose it. Training graph: `report/figures/m1_unknown_training.png`.
+
+**Result.** Classifier alone, on the crops of the label boxes (10% margin, 16 px or more). "Read as a sign" = confidence 0.50 or more with any class. Table: `report/results/m1_unknown_eval.csv`; training record: `report/results/m1_unknown_training.json`.
+
+| Check | `best_carla` (before) | `best_carla_v2` (new) | Rule |
+|---|---|---|---|
+| extra_val, 40/90 read as a sign (82 crops) | 0.171 | **0.000** | under 0.05 |
+| of which at night (15 crops) | 0.600 | 0.000 | |
+| Town05 held out, 40/90 read as a sign (58 crops) | 0.448 | **0.000** | under 0.10 |
+| of which speed limit 40 (43 crops) | 0.581 | 0.000 | |
+| extra_val, real signs read (350: 30, 60, stop) | 0.989 | 0.989 | within 0.01 |
+| carla_full val, real signs read (247) | 0.984 | 0.988 | within 0.01 |
+| GTSRB validation accuracy | | 0.9963 | 0.99 or more |
+
+Every point of the rule holds, so `best_carla_v2` is accepted. On extra_val every class is read as often as before (30 round 0.992, 30 rectangle 0.973, 60 round 0.974, stop 1.000). The new model is unsure on the plates it was trained to ignore: their mean confidence fell from 0.22 to about 0.04 (0.023 would be "no idea" among 43 classes).
+
+**Limits.**
+- The 82 extra_val crops come from only 4 physical speed limit 90 signs. Speed limit 40 is checked on one held-out town only (Town05), because extra_val has none.
+- Speed limit 50 is not measured here: it exists only in Town15, which stays closed until the final run (M3-12). The new model is more careful on rectangular plates, so M3-12 reports the 50 for both models.
+- This is the classifier alone. The number for the whole pipeline (detector and classifier) comes from the re-measure on the blind towns after the detector round (M2-12).
+- The plates without a CARLA type were not used (decision of M3-08).
+
+**Reproduce** (from the repository root; paths as in the section above):
+
+```powershell
+python -m classifier.finetune --name ft_unknown --carla ../datasets/carla_full --cure-raw ../datasets/CURE-TSR_raw --synth ../datasets/synth/plates_seed42.npz --p-blur 0 --p-small 0 --unknown ../datasets/carla_extra/carla_extra
+python -m classifier.unknown_eval --baseline classifier/runs/ft_carla_cure_synth/best.pt --new classifier/runs/ft_unknown/best.pt --run classifier/runs/ft_unknown --extra ../datasets/carla_extra/carla_extra --full ../datasets/carla_full
+python -m classifier.plot_run --run classifier/runs/ft_unknown --figure report/figures/m1_unknown_training.png --unknown-before 0.0
+```
