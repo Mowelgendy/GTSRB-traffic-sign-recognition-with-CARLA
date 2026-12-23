@@ -112,6 +112,14 @@ In CARLA, signs of at least 16 pixels are counted. Training on CARLA did not red
 
 **Next steps:** more realistic speed limit 50 plates for the training, teaching the classifier many more unknown signs, and a tracker that keeps small signs longer.
 
+## Related work
+
+Previous work reports 99.20% accuracy on GTSRB with a small convolutional network [1]. Our classifier reaches 99.53% with a network of similar size. Another system combines a YOLO detector with a GTSRB classifier, as we do, and reports higher results on GTSDB [2]. However, signs outside its training classes receive a random class, and tracking over several frames is left for future work [2]. We address both points. Training with a uniform target reduced the wrong announcements of speed limit 90 from 17.1% to 0%, and a tracker combines the results of several frames. Other unknown signs, such as "no stopping", remain an open problem.
+
+[1] N. Youssouf, "Traffic sign classification using CNN and detection using faster-RCNN and YOLOV4," *Heliyon*, vol. 8, no. 12, e11792, 2022. doi: [10.1016/j.heliyon.2022.e11792](https://doi.org/10.1016/j.heliyon.2022.e11792)
+
+[2] B. Suleiman, "Traffic Sign Detection and Classification for Autonomous Driving," Bachelor thesis, Dept. of Mathematics and Computer Science, Freie Universität Berlin, Germany, 2022. [Online]. Available: [mi.fu-berlin.de](https://www.mi.fu-berlin.de/inf/groups/ag-ki/Theses/Completed-theses/Bachelor-theses/2022/Suleiman/Suleiman_-Bashar_BA.pdf)
+
 ## Quick start
 
 You need Python and, for real-time speed, an NVIDIA GPU. You do not need a dataset or CARLA for this part.
@@ -173,9 +181,10 @@ The recording is saved in `data/videos/`. [carla_sim/README.md](carla_sim/README
 
 | Chapter | By |
 |---|---|
+| [Related work](report/chapters/related_work.md) | Member 1 |
 | [The classifier](report/chapters/m1_classifier.md) | Member 1 |
 | [The detector and the pipeline](report/chapters/m2_detector.md) | Member 2 |
-| CARLA (in progress) | Member 3 |
+| [CARLA: data, tests and demo](report/chapters/m3_carla.md) | Member 3 |
 
 Rules written **before** the results: [blind towns](report/m3_blind_decision_rule.md), [unknown signs](report/m1_unknown_decision_rule.md), [second detector training](report/m2_round2_acceptance_rule.md), [final test](report/m3_final_test_plan.md).
 
@@ -220,6 +229,6 @@ Datasets are not in git. They are needed only to repeat the training or the test
 |---|---|---|
 | Mohamed Walid ElGendy (Member 1, team leader) | [@Mowelgendy](https://github.com/Mowelgendy) | Classifier, integration, GPU trainings |
 | Joudy Ghazal (Member 2) | [@joudighazal](https://github.com/joudighazal) | Detector, pipeline, tracker |
-| Hala Elarishy (Member 3) | [@halaelarishyy](https://github.com/halaelarishyy) | CARLA: data, tests, demo |
+| Hala ElArishy (Member 3) | [@halaelarishyy](https://github.com/halaelarishyy) | CARLA: data, tests, demo |
 
 Deep learning course project, Egypt-Japan University of Science and Technology (E-JUST).
